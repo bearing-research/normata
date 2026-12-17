@@ -1,4 +1,6 @@
 import random
+import re
+import time
 
 import pytest
 from lxml import etree
@@ -213,11 +215,27 @@ def test_agrees_with_lxml(tmp_path):
         ("<GL_Account_Number>", "x<GL_Account_Number>"),  # text inside a row
         ("</GL_Trial_Balance>", "</GL_Trial_Balance>x"),  # text between rows
         ("</GL>", "x</GL>"),  # text after the last row
+        ("<Fiscal_Year>2021<", "<Fiscal_Year xsi:nil='yes'>2021<"),  # xsi:nil not an xs:boolean
+        ("<Fiscal_Year>2021<", "<Fiscal_Year xsi:nil=' false '>2021<"),  # any xsi:nil on an element not nillable
+        ("<Bill_Date>2014-03-01<", "<Bill_Date xsi:nil='0'>2014-03-01<"),  # xsi:nil false on a nillable one: valid
+        ("<GL_Trial_Balance>", "<GL_Trial_Balance xsi:nil='false'>"),  # rows are not nillable
+        ("<Fiscal_Year>2021<", "<Fiscal_Year xsi:foo='1'>2021<"),  # an xsi attribute the XSD does not allow
+        ("<Fiscal_Year>2021<", "<Fiscal_Year xsi:type='Nope'>2021<"),  # an undefined type
+        (
+            "<Fiscal_Year>2021<",
+            "<Fiscal_Year xmlns:q='http://www.w3.org/2001/XMLSchema' xsi:type='q:decimal'>2021<",
+        ),  # a type not derived from the declared one
+        (
+            "<Balance_As_Of_Date>2021-10-31<",
+            "<Balance_As_Of_Date xmlns:q='http://www.w3.org/2001/XMLSchema' xsi:type='q:date'>2021-10-31<",
+        ),  # the declared built-in type itself: valid
+        ("<Fiscal_Year>2021</Fiscal_Year>", "<Fiscal_Year xmlns=''>2021</Fiscal_Year>"),  # a value in no namespace
+        ("<Fiscal_Year>2021</Fiscal_Year>", "<x:Fiscal_Year xmlns:x='urn:x'>2021</x:Fiscal_Year>"),  # or another
     ],
 )
 @pytest.mark.parametrize("lxml_check", [False, True])
 def test_content_agrees_with_lxml(tmp_path, old, new, lxml_check):
-    """Comments, attributes and stray text: normata's own checks agree with lxml, with or without lxml's run."""
+    """Comments, attributes, xsi:nil and xsi:type, namespaces and stray text: normata's own checks agree with lxml, with or without lxml's run."""
     text = sources.read("example", "GL").decode("utf-8")
     assert old in text
     p = tmp_path / "GL.xml"
@@ -225,4 +243,20 @@ def test_content_agrees_with_lxml(tmp_path, old, new, lxml_check):
     valid = etree.XMLSchema(etree.fromstring(sources.read("xsd", "GL"))).validate(etree.parse(str(p)))
     r = validate.validate([p], lxml_check=lxml_check)
     assert r.conforms == valid, r.findings
+    assert not [f for f in r.findings if f.code == "xsd"]
+
+
+def test_many_bad_rows_stay_linear(tmp_path):
+    """lxml's errors are matched to normata's rows by a sorted lookup: a column missing from every row of a large file
+    does not make the run quadratic (8,000 rows took 19 s before)."""
+    text = sources.read("example", "GL").decode("utf-8")
+    m = re.search(r"<GL_Details>.*?</GL_Details>", text, re.S)
+    assert m
+    row = re.sub(r"<Bill_Date>[^<]*</Bill_Date>", "", m.group(0), count=1)
+    p = tmp_path / "GL.xml"
+    p.write_text(text.replace(m.group(0), row * 4000, 1), encoding="utf-8")
+    start = time.perf_counter()
+    r = validate.validate([p])
+    assert time.perf_counter() - start < 10
+    assert r.files[0].errors == 4000
     assert not [f for f in r.findings if f.code == "xsd"]

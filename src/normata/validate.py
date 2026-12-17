@@ -16,6 +16,7 @@ Findings are counted in full; each (file, entity, element, code) keeps its first
 
 from __future__ import annotations
 
+import bisect
 import collections
 from collections.abc import Iterable, Iterator
 from dataclasses import asdict, dataclass, field
@@ -29,6 +30,7 @@ from normata.values import check_text, check_xsd
 
 XSI = "http://www.w3.org/2001/XMLSchema-instance"
 XSI_NIL = f"{{{XSI}}}nil"
+XS = "http://www.w3.org/2001/XMLSchema"
 
 ERROR, WARNING, NOTE = "error", "warning", "note"
 
@@ -295,12 +297,28 @@ class Validator:
                                 ERROR, "content", "elements inside a value", file, el.sourceline, row.entity, row.number
                             ),
                         )
-                    elif depth == 3 and row is not None:
-                        self._attributes(res, el, file, row)
+                    elif depth == 3 and row is not None and schema is not None:
+                        q = etree.QName(el)
+                        fld = next((f for f in schema.entities.get(row.entity, ()) if f.name == q.localname), None)
+                        self._attributes(res, el, file, row, fld, value=True)
+                        if q.namespace != schema.namespace:
+                            self._add(
+                                res,
+                                Finding(
+                                    ERROR,
+                                    "namespace",
+                                    f"{q.localname} is not in the XSD's namespace",
+                                    file,
+                                    el.sourceline,
+                                    row.entity,
+                                    row.number,
+                                    q.localname,
+                                ),
+                            )
                     continue
                 # end
                 if depth == 3 and row is not None:
-                    nil = el.get(XSI_NIL, "").strip() in ("true", "1")
+                    nil = " ".join(el.get(XSI_NIL, "").split()) in ("true", "1")
                     # the element's own character content: comments and processing instructions split it
                     text = (el.text or "") + "".join(c.tail or "" for c in el)
                     row.values.append(Value(etree.QName(el).localname, text, nil, el.sourceline or 0))
@@ -328,22 +346,49 @@ class Validator:
         except etree.XMLSyntaxError as e:
             self._add(res, Finding(ERROR, "syntax", str(e), file, e.lineno))
 
-    def _attributes(self, res: FileResult, el, file: str, row: Row | None) -> None:
-        """The XSDs declare no attributes: only xsi: attributes (nil, schemaLocation, …) may appear."""
-        for name in el.attrib:
-            if etree.QName(name).namespace != XSI:
-                self._add(
-                    res,
-                    Finding(
-                        ERROR,
-                        "attribute",
-                        f"attribute {etree.QName(name).localname} on {etree.QName(el).localname} is not in the XSD",
-                        file,
-                        el.sourceline,
-                        row.entity if row else None,
-                        row.number if row else None,
-                    ),
-                )
+    def _attributes(
+        self, res: FileResult, el, file: str, row: Row | None, fld: xsd.Field | None = None, value: bool = False
+    ) -> None:
+        """The XSDs declare no attributes. Of the xsi: attributes, schemaLocation and noNamespaceSchemaLocation may
+        appear anywhere; xsi:nil only on a value, as an xs:boolean, and only where the element is nillable (checked
+        with the value when it is true); xsi:type only on a value whose type is a built-in one without facets, naming
+        that same type (normata does not follow type substitution, so any other xsi:type is reported, as lxml
+        reports a type not derived from the declared one)."""
+        where = etree.QName(el).localname
+        entity, number = (row.entity, row.number) if row else (None, None)
+
+        def bad(code: str, msg: str) -> None:
+            elem = where if value else None
+            self._add(res, Finding(ERROR, code, msg, file, el.sourceline, entity, number, elem))
+
+        for name, val in el.attrib.items():
+            q = etree.QName(name)
+            if q.namespace != XSI:
+                bad("attribute", f"attribute {q.localname} on {where} is not in the XSD")
+            elif q.localname in ("schemaLocation", "noNamespaceSchemaLocation"):
+                continue
+            elif q.localname == "nil":
+                v = " ".join(val.split())
+                if not value:
+                    bad("nil", f"xsi:nil on {where}, which is not nillable")
+                elif v not in ("true", "false", "1", "0"):
+                    bad("nil", f"xsi:nil={val!r} on {where} is not an xs:boolean")
+                elif v in ("false", "0") and fld is not None and not fld.nillable:
+                    bad("nil", f"xsi:nil on {where}, which is not nillable")
+            elif q.localname == "type" and value and fld is not None and self._same_type(el, val, fld):
+                continue
+            else:
+                bad("attribute", f"xsi:{q.localname} on {where} is not allowed here")
+
+    @staticmethod
+    def _same_type(el, val: str, fld: xsd.Field) -> bool:
+        """Whether xsi:type names the field's own built-in type, which has no facets."""
+        if any(
+            x is not None for x in (fld.length, fld.min_length, fld.max_length, fld.total_digits, fld.fraction_digits)
+        ):
+            return False
+        prefix, _, local = val.strip().rpartition(":")
+        return el.nsmap.get(prefix or None) == XS and f"xs:{local}" == fld.base
 
     def _stray(
         self, res: FileResult, texts, file: str, line: int | None, entity: str | None, number: int | None
@@ -522,9 +567,11 @@ class Validator:
             res.xsd_valid = False
             return
         res.xsd_valid = schema.validate(doc)
+        starts = [a for a, _ in spans]  # rows come in file order, so their spans are sorted
         for e in schema.error_log:
             line = e.line
-            if line in error_lines or any(a <= line <= b for a, b in spans):
+            i = bisect.bisect_right(starts, line) - 1
+            if line in error_lines or (i >= 0 and line <= spans[i][1]):
                 continue
             self._add(res, Finding(ERROR, "xsd", e.message, str(path), line))
 
