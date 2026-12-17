@@ -11,7 +11,7 @@ from typing import Annotated
 
 import typer
 
-from normata import registry, report, sources, spec, validate, xsd
+from normata import policy, registry, report, sources, spec, validate, xsd
 
 app = typer.Typer(no_args_is_help=True, add_completion=False, help=__doc__)
 
@@ -66,13 +66,30 @@ def validate_cmd(
     examples: Annotated[int, typer.Option(help="Findings kept per entity, element and code")] = 20,
     lxml: Annotated[bool, typer.Option(help="Also validate each whole file with lxml against the XSD")] = True,
     notes: Annotated[bool, typer.Option(help="List the text-versus-XSD notes in the text report")] = False,
+    decides: Annotated[
+        str, typer.Option(help="Which source's breaches are errors: xsd, text or both (the others are warnings)")
+    ] = "xsd",
+    level: Annotated[
+        list[str] | None,
+        typer.Option(
+            "--set",
+            help="Override a severity: KEY=error|warning|ignore, KEY being id:code, an element id, a code, xsd or text",
+        ),
+    ] = None,
 ) -> None:
-    """Check files against the official XSD (errors) and the standard text (warnings). Exit 1 if any error."""
+    """Check files against the official XSD and the standard text. Exit 1 if any error.
+
+    By default a breach of the XSD is an error and a breach of the text a warning; --decides and --set change that.
+    """
     for f in files:
         if not f.is_file():
             _fail(f"{f}: no such file")
     try:
-        r = validate.validate(files, examples=examples, lxml_check=lxml)
+        rule = policy.Policy.parse(decides, level or [])
+    except policy.PolicyError as e:
+        _fail(str(e))
+    try:
+        r = validate.validate(files, examples=examples, lxml_check=lxml, policy=rule)
     except sources.SourceError as e:
         _fail(str(e))
     text = {

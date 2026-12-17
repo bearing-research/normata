@@ -24,6 +24,7 @@ from pathlib import Path
 from lxml import etree
 
 from normata import sources, spec, xsd
+from normata.policy import DEFAULT, Policy
 from normata.values import check_text, check_xsd
 
 XSI = "http://www.w3.org/2001/XMLSchema-instance"
@@ -34,7 +35,7 @@ ERROR, WARNING, NOTE = "error", "warning", "note"
 
 @dataclass
 class Finding:
-    severity: str  # error (the XSD), warning (the standard text), note
+    severity: str  # error, warning or note; by the policy, from the basis
     code: str
     message: str
     file: str
@@ -45,6 +46,7 @@ class Finding:
     element_id: str | None = None
     value: str | None = None
     key: str | None = None  # the row's primary key, for finding it in the source system
+    basis: str | None = None  # xsd or text: what the value breaches; None for notes
 
 
 @dataclass
@@ -70,6 +72,7 @@ class Report:
     findings: list[Finding] = field(default_factory=list)  # examples, at most `examples` per group
     notes: list[Finding] = field(default_factory=list)
     counts: dict[tuple[str, str, str], Count] = field(default_factory=dict)  # (file, entity, element)
+    policy: Policy = DEFAULT
 
     @property
     def errors(self) -> int:
@@ -81,12 +84,13 @@ class Report:
 
     @property
     def conforms(self) -> bool:
-        """No errors: every file follows its XSD."""
+        """No errors under the policy (by default: every file follows its XSD)."""
         return self.errors == 0
 
     def to_dict(self) -> dict:
         return {
             "conforms": self.conforms,
+            "policy": self.policy.describe(),
             "errors": self.errors,
             "warnings": self.warnings,
             "files": [asdict(f) for f in self.files],
@@ -137,24 +141,36 @@ class _Keys:
 
 
 class Validator:
-    def __init__(self, examples: int = 20, lxml_check: bool = True):
+    def __init__(self, examples: int = 20, lxml_check: bool = True, policy: Policy = DEFAULT):
         self.examples = examples
         self.lxml_check = lxml_check
-        self.report = Report()
+        self.policy = policy
+        self.report = Report(policy=policy)
         self._kept: collections.Counter = collections.Counter()
         self._keys = _Keys()
         self._noted: set[tuple[str, str]] = set()
         self._error_lines: set[int] = set()  # lines of the current file where normata found an XSD error
+        self._xsd_found = 0  # XSD breaches normata found, whatever severity the policy gives them
 
     # -- recording ---------------------------------------------------------------------------------------------------
 
     def _add(self, res: FileResult, f: Finding, n: int = 1) -> None:
-        """Record a finding that occurs n times (n > 1: a foreign key value missing on n rows, f its first)."""
+        """Record a finding that occurs n times (n > 1: a foreign key value missing on n rows, f its first).
+
+        Checks create findings as ERROR for a breach of the XSD and WARNING for a breach of the standard's text; that
+        is kept as the finding's basis, and the policy sets its severity.
+        """
+        f.basis = "xsd" if f.severity == ERROR else "text"
+        if f.basis == "xsd":
+            self._xsd_found += 1
+            if f.line is not None:
+                self._error_lines.add(f.line)
+        f.severity = self.policy.level(f.basis, f.code, f.element_id)
+        if f.severity == "ignore":
+            return
         k = (f.file, f.entity or "", f.element or "")
         c = self.report.counts.setdefault(k, Count())
         if f.severity == ERROR:
-            if f.line is not None:
-                self._error_lines.add(f.line)
             res.errors += n
             c.errors[f.code] += n
         elif f.severity == WARNING:
@@ -486,9 +502,9 @@ class Validator:
             self._keys.present.add(row.entity)
             for b in sp.bindings:
                 self.report.counts.setdefault((str(path), row.entity, b.field.name), Count()).rows += 1
-            before = res.errors
+            before = self._xsd_found
             self._check_row(res, sp, row, str(path))
-            if res.errors > before:
+            if self._xsd_found > before:
                 spans.append((row.line, row.end_line))
         if self.lxml_check and res.format is not None:
             self._lxml(path, res, set(self._error_lines), spans)
@@ -517,6 +533,15 @@ class Validator:
                 unchecked.add((file, ent, fld, ref_ent))
                 continue
             have = self._keys.targets.get((ref_ent, ref_fld), set())
+            fmt = by_file[file].format
+            eid = next(
+                (
+                    b.element.id
+                    for b in (spec.entity(fmt, ent).bindings if fmt else ())
+                    if b.field.name == fld and b.element is not None
+                ),
+                None,
+            )
             for val, (n, row, line) in vals.items():
                 if val not in have:
                     self._add(
@@ -531,7 +556,7 @@ class Validator:
                             ent,
                             row,
                             fld,
-                            None,
+                            eid,
                             val,
                         ),
                         n,
@@ -551,5 +576,7 @@ class Validator:
             )
 
 
-def validate(paths: Iterable[str | Path], examples: int = 20, lxml_check: bool = True) -> Report:
-    return Validator(examples, lxml_check).validate(paths)
+def validate(
+    paths: Iterable[str | Path], examples: int = 20, lxml_check: bool = True, policy: Policy = DEFAULT
+) -> Report:
+    return Validator(examples, lxml_check, policy).validate(paths)

@@ -57,6 +57,7 @@ uv tool install git+https://github.com/bearing-research/normata   # or: pip inst
 normata fetch                         # the official XSDs and examples, checked by hash
 normata validate GL.xml BAS.xml       # a conformance report; exit status 1 if any error
 normata validate GL.xml -f json -o report.json
+normata validate GL.xml --decides text  # which source's breaches are errors: xsd (default), text or both
 normata conflicts SALE                # where the standard's text and its XSD disagree
 normata show GL_Trial_Balance         # an entity's elements: XSD type, the text's element, keys
 normata show 010107001                # an element, and the tables that use it
@@ -96,7 +97,7 @@ it).
 
 ## How a file is checked
 
-**The XSD decides.** A file conforms when it follows the official XSD; every breach is an **error**. normata checks
+**By default the XSD decides.** A file conforms when it follows the official XSD; every breach is an **error**. normata checks
 everything the XSD requires while it reads the file, so files of any size fit in memory: the root element and its
 namespace, the order of the entities, each row's elements (missing, unexpected, repeated, out of order), `xsi:nil`,
 and each value's type, length, total digits and decimal places. It then validates the whole file with lxml against
@@ -113,6 +114,12 @@ differences). Where the text asks for more than the XSD, the report says so as a
 - `duplicate-key`: a row repeats another's primary key (keys are in the text only);
 - `foreign-key`: a value has no row to refer to among the files given (validate related files together; a key whose
   target is in none of them is listed as not checked).
+
+**Which source is right is not settled**, so this rule is a setting, not part of the checks. Every finding records
+its basis (`xsd` or `text`), and `--decides text` (text errors, XSD warnings) or `--decides both` (both errors)
+changes the rule for a whole run. `--set KEY=error|warning|ignore` overrides it more narrowly, the most specific key
+winning: an element and code (`010101005:length=error`), an element id, a code (`duplicate-key=error`), or a basis
+(`text=ignore`). The report states the rule it used. From Python, pass `normata.policy.Policy` to `validate`.
 
 Where the two differ in kind, such as a time written `YYYYMMDDThhmmss` in the text and `xs:time` in the XSD, the
 value is checked against the XSD alone and the difference is listed once as a note (`--notes`).

@@ -31,10 +31,17 @@ def _where(f: Finding) -> str:
     return " ".join(p for p in parts if p)
 
 
+def _rule(r: Report) -> str:
+    p = r.policy
+    rule = {"xsd": "the XSD decides, the text warns", "text": "the text decides, the XSD warns", "both": "both decide"}
+    extra = ", ".join(f"{k}={v}" for k, v in p.overrides.items())
+    return rule[p.decides] + (f"; {extra}" if extra else "")
+
+
 def as_text(r: Report, notes: bool = False) -> str:
     lines = []
     verdict = "CONFORMS" if r.conforms else "DOES NOT CONFORM"
-    lines.append(f"{verdict}: {r.errors} errors (XSD), {r.warnings} warnings (standard text)")
+    lines.append(f"{verdict}: {r.errors} errors, {r.warnings} warnings ({_rule(r)})")
     for f in r.files:
         rows = sum(f.rows.values())
         lxml = {True: "valid", False: "invalid", None: "not run"}[f.xsd_valid]
@@ -60,7 +67,7 @@ def as_text(r: Report, notes: bool = False) -> str:
         for f in r.findings:
             val = f" value={f.value!r}" if f.value else ""
             key = f" key={f.key}" if f.key else ""
-            lines.append(f"  {f.severity:7} {f.code:14} {_where(f)}: {f.message}{val}{key}")
+            lines.append(f"  {f.severity:7} {f.basis or '':4} {f.code:14} {_where(f)}: {f.message}{val}{key}")
     if notes and r.notes:
         lines.append("")
         lines.append("Notes (where the standard text and the XSD differ, and keys not checked):")

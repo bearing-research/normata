@@ -4,6 +4,7 @@ import pytest
 from lxml import etree
 
 from normata import sources, validate, xsd
+from normata.policy import Policy, PolicyError
 
 pytestmark = pytest.mark.usefixtures("official")
 XSI_NIL = "{http://www.w3.org/2001/XMLSchema-instance}nil"
@@ -75,6 +76,54 @@ def test_text_only_breach_is_a_warning(example):
     assert r.conforms
     w = [f for f in r.findings if f.severity == "warning" and f.element == "JE_Header_Description"]
     assert [f.code for f in w] == ["required"]
+
+
+def test_policy_switches_which_source_decides(example):
+    """The basis stays with each finding; the policy alone decides what is an error."""
+    p = example("GL")
+
+    def change(root):
+        root.find(".//{*}GL_Details/{*}JE_Header_Description").text = ""  # breaches the text
+        _first_value(root, "GL_Trial_Balance", "Balance_As_Of_Date").text = "2021/10/31"  # breaches the XSD
+
+    _rewrite(p, change)
+
+    def levels(policy):
+        r = validate.validate([p], lxml_check=False, policy=policy)
+        got = {(f.basis, f.code): f.severity for f in r.findings if f.code in ("required", "type")}
+        return r.conforms, got
+
+    assert levels(Policy()) == (False, {("text", "required"): "warning", ("xsd", "type"): "error"})
+    assert levels(Policy("text")) == (False, {("text", "required"): "error", ("xsd", "type"): "warning"})
+    assert levels(Policy("both")) == (False, {("text", "required"): "error", ("xsd", "type"): "error"})
+    # the most specific override wins: element and code, element, code, basis
+    eid = validate.validate([p], lxml_check=False).findings
+    desc = next(f.element_id for f in eid if f.code == "required")
+    ok = Policy.parse("both", ["xsd=warning", "required=ignore", f"{desc}:required=warning"])
+    assert levels(ok)[1] == {("text", "required"): "warning", ("xsd", "type"): "warning"}
+    assert levels(Policy.parse("xsd", ["text=ignore"])) == (False, {("xsd", "type"): "error"})
+
+
+@pytest.mark.parametrize("policy", [Policy("text"), Policy.parse("xsd", ["xsd=warning"])])
+def test_policy_keeps_lxml_explained(example, policy):
+    """Which of lxml's errors normata explains does not depend on the policy."""
+    p = example("GL")
+
+    def drop(root):
+        el = _first_value(root, "GL_Trial_Balance", "Fiscal_Year")
+        el.getparent().remove(el)
+
+    _rewrite(p, drop)
+    r = validate.validate([p], policy=policy)
+    assert [f.code for f in r.findings if f.basis == "xsd"] == ["missing"]
+
+
+@pytest.mark.parametrize(
+    ("decides", "settings"), [("neither", []), ("xsd", ["type"]), ("xsd", ["type=fatal"]), ("xsd", ["Bad Key=error"])]
+)
+def test_policy_refused(decides, settings):
+    with pytest.raises(PolicyError):
+        Policy.parse(decides, settings)
 
 
 def test_foreign_keys_across_files(official):

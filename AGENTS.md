@@ -16,9 +16,11 @@ conforming and broken test files, and converters from spreadsheets by a mapping 
 2. **Do not ship the standards' prose, XSDs or example files.** The element list carries ids, names, types,
    representations, constraints, sources and keys only. Official files are downloaded at run time and checked by
    SHA-256 (`src/normata/data/sources.json`); never weaken that check or bundle the files.
-3. **The XSD decides** (owner, 17 December 2026). A breach of the official XSD is an error; where the standard text is
-   stricter or different, the report adds a warning naming both. Keep normata's own checks in agreement with lxml
-   (`tests/test_validate.py::test_agrees_with_lxml`).
+3. **The XSD decides, by default** (owner, 17 December 2026). A breach of the official XSD is an error; where the
+   standard text is stricter or different, the report adds a warning naming both. The owner cannot tell yet which
+   source is right and expects to change this, so it is a policy (`src/normata/policy.py`, `--decides`, `--set`), not
+   part of the checks: every finding keeps its basis (`xsd` or `text`), and no check may decide its own severity.
+   Keep normata's own checks in agreement with lxml (`tests/test_validate.py::test_agrees_with_lxml`).
 4. **Not affiliated with CICPA.** Keep the README's statement.
 5. **Be exact about what has been shown.** Mark anything not tested on real files as such.
 
