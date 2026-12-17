@@ -309,10 +309,14 @@ BALANCES = {
 }
 
 
-def test_header_merged_across_columns_names_its_first(tmp_path):
+def test_header_merged_across_columns_wants_a_letter(tmp_path):
     p = tmp_path / "底稿.xlsx"
     _balances(p)
-    res = apply.convert(mapping.Mapping.model_validate(BALANCES), [p])
+    with pytest.raises(apply.MappingError, match="'项目' is one cell merged over columns C, D; name the column"):
+        apply.convert(mapping.Mapping.model_validate(BALANCES), [p])
+    m = json.loads(json.dumps(BALANCES))
+    m["tables"][0]["elements"].update(GL_Account_Name="C", GL_Account_Description="F")
+    res = apply.convert(mapping.Mapping.model_validate(m), [p])
     assert res.issues == []
     assert [(v["GL_Account_Number"], v["GL_Account_Name"], v["GL_Account_Description"]) for _, v in res.rows] == [
         ("100101", "现金-人民币", "6546.6"),
@@ -330,5 +334,40 @@ def test_equal_headers_in_separate_cells_stay_ambiguous(tmp_path):
     _balances(p, merge=False)
     m = json.loads(json.dumps(BALANCES))
     del m["tables"][0]["elements"]["GL_Account_Description"]
-    with pytest.raises(apply.MappingError, match="header '项目' is in columns C, D"):
+    with pytest.raises(apply.MappingError, match="header '项目' is in columns C, D$"):
         apply.convert(mapping.Mapping.model_validate(m), [p])
+
+
+def test_skipped_row_does_not_fill_down(tmp_path):
+    p = tmp_path / "序时账.xlsx"
+    wb = xlsxwriter.Workbook(str(p))
+    ws = wb.add_worksheet("1月")
+    for c, h in enumerate(["科目编码", "摘要"]):
+        ws.write(0, c, h)
+    ws.write_string(1, 0, "1001")
+    ws.write(1, 1, "a")
+    ws.write(2, 0, "现金小计")
+    ws.write(3, 1, "b")  # 科目编码 blank: takes 1001, not the subtotal
+    wb.close()
+    m = {
+        "format": "BAS",
+        "tables": [
+            {
+                "entity": "BAS_Chart_Of_Accounts",
+                "fill_down": ["科目编码"],
+                "skip": [{"column": "科目编码", "pattern": "小计"}],
+                "elements": {"GL_Account_Number": "科目编码", "GL_Account_Name": "摘要"},
+            }
+        ],
+    }
+    res = apply.convert(mapping.Mapping.model_validate(m), [p])
+    assert [(v["GL_Account_Number"], v["GL_Account_Name"]) for _, v in res.rows] == [("1001", "a"), ("1001", "b")]
+
+
+def test_pattern_with_an_empty_first_group_is_an_issue(tmp_path):
+    p = tmp_path / "序时账.xlsx"
+    _journal(p, rows=[("2025-01-01", "记-1", "x", "1001", "5", None)])
+    m = json.loads(json.dumps(MAPPING))
+    m["tables"][0]["elements"]["Journal_Number"] = {"column": "凭证号", "pattern": r"^(\d+)?-"}
+    res = apply.convert(mapping.Mapping.model_validate(m), [p])
+    assert ("序时账.xlsx/1月!B4", "Journal_Number") in {(i.ref, i.element) for i in res.issues}

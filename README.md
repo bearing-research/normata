@@ -26,7 +26,9 @@ the standards themselves on [cicpa.org.cn](https://www.cicpa.org.cn/).
 | T/CICPA 0113 | 税项 | TAX |
 | T/CICPA 0114 | 租赁 | LEASE |
 
-GB/T 24589 (财经信息技术 会计核算软件数据接口) is not covered yet.
+GB/T 24589 (财经信息技术 会计核算软件数据接口) is not covered. Its current part 1 (GB/T 24589.1—2024, in force
+since 1 July 2025) is not free to read: the national standards portal shows no text for it, so there is no source to
+build its element list from by hash, as there is for CICPA's standards. It waits on the text.
 
 ### What normata ships, and what it downloads
 
@@ -111,8 +113,7 @@ stops the conversion, naming the row and element.
 
 `normata convert` turns the spreadsheets a client actually sends (xlsx, xls, xlsb, ods, csv) into a CICPA file by a
 mapping, a JSON file that says, for each entity, which file and sheets hold its rows, where the header is (one or two
-rows, merged cells included; a header merged across several columns names the first of them, where a merged cell
-keeps its value), which rows to skip (subtotals, carried-forward lines), and where each element comes
+rows, merged cells included; a header that covers several columns must be named by letter), which rows to skip (subtotals, carried-forward lines), and where each element comes
 from: a column by header or letter, a template of several columns, a constant, a debit and a credit column (amount,
 signed amount or side), or a line number within a group such as a voucher. Values are read by rule, never guessed: a
 cell that cannot be read as its element's type is reported with its file, sheet and cell, and no file is written
@@ -184,14 +185,17 @@ Converters: tested on spreadsheets made up for the tests (two-row headers, merge
 credit columns, dates written several ways, amounts as text, a sheet per month), and once on a real audit working-paper
 workbook for cash, masked, which is not in this repository (17 December 2026): its account listing to period balances and
 a chart of accounts, its cut-off tests to voucher lines, its confirmation summary to bank accounts, 213 rows, every
-amount read (the four balance totals equal the workbook's own), no cell unreadable. That trial found one gap, fixed:
-a header merged across two columns (项目 over C:D) was refused as ambiguous. What such a workbook cannot give is the
-point of the report: the voucher lines name accounts by name, not code, and most 必选 elements are absent. Not yet
+amount read (the four balance totals equal the workbook's own), no cell unreadable. It found that a header merged across two columns (项目 over C:D) was refused with a message
+that did not say why; it now says so and asks for the column's letter, since the other column may hold values of its
+own, as a bank account number does there. A review of that change found two older faults, fixed: a skipped subtotal
+row passed its text down to the rows below it under `fill_down`, and a pattern whose optional group did not take part
+left the value empty without an issue. What such a workbook cannot give is the point of the report:
+its voucher lines name accounts by name, not code, and most 必选 elements are absent. Not yet
 tried on real exports from accounting software.
 
 Not yet shown: that every key row of the standards was parsed (the build checks that each key table is numbered 1..n
 and names only elements of its table, but there is no independent count; one foreign key, 特定要素ID in 0113's
-电子发票特定要素映射表, refers to any of ten tables and is reported as not checked); anything about GB/T 24589.
+电子发票特定要素映射表, refers to any of ten tables and is reported as not checked); GB/T 24589 (above).
 
 ## How the element list is made
 
