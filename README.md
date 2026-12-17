@@ -32,8 +32,31 @@ GB/T 24589 (财经信息技术 会计核算软件数据接口) is not covered ye
 
 normata ships the **element list** only: each data element's identifier, Chinese and English name, data type,
 representation, 必选/可选 and source, and each table's columns in order with their primary and foreign keys
-(2,457 elements, 265 tables, in `src/normata/data/`). It does not reproduce the standards' prose (the 说明 of each
-element, or any other text).
+(2,457 elements, 265 tables). It does not reproduce the standards' prose (the 说明 of each element, or any other
+text).
+
+The element list is a [Frictionless Data Package](https://datapackage.org/) (v2),
+`src/normata/data/datapackage.json`: one resource per entity, whose Table Schema lists the XSD's elements in order
+with their types, `required`, lengths, primary key and foreign keys, and, as extra properties, what Table Schema
+cannot say (`xsd:totalDigits`, `xsd:fractionDigits`, `xsd:length`) and the standard's own element (`cicpa:id`,
+`cicpa:zh`, `cicpa:type`, `cicpa:repr`, `cicpa:constraint`, `cicpa:source`, `cicpa:standard`). Decimal digits are
+the XSD's, kept apart from `cicpa:repr`, because the text's representation and the XSD disagree in places.
+`src/normata/package.py` describes it in full. It is the one source normata's other schemas are generated from:
+
+```
+normata export -o schemas/           # all 17 formats; or name some: normata export -o schemas/ GL BAS
+```
+
+writes `datapackage.json`, `xsd/GL.xsd` (in CICPA's shape, without its documentation text), `json-schema/GL/<entity>.json`
+(JSON Schema 2020-12 for one row: each value the text the XML holds, so decimals stay exact, null where nil) and,
+with `normata[parquet]`, `GL/<entity>.parquet`, where the package's resources point (no rows, the Arrow schema:
+decimal(p,s) from the XSD's digits). The tests check that, for every format, the package reads into the same facts as CICPA's XSD, the generated
+XSD does too and accepts CICPA's example, it and CICPA's XSD give the same verdict on 184 synthetic files
+broken one change at a time, the JSON Schemas accept every example row and refuse exactly the values the validator
+refuses in those files, and the Parquet files `to-parquet` writes have the exported Arrow schemas. Known gap: a
+JSON Schema pattern checks a date's day against its month and leap years only for years 1 to 9999, as the validator
+does. The package passes frictionless-py 5.21's descriptor validation; it was not checked against the v2 profile at
+datapackage.org, which was out of reach.
 
 CICPA's official XSDs (文件输出格式) and example files (实例) are not in this repository. `normata fetch` downloads
 them from the notices that issued them, checks each archive and each file against the SHA-256 recorded in
@@ -149,11 +172,11 @@ and names only elements of its table, but there is no independent count; one for
 
 ## How the element list is made
 
-`normata build` rebuilds it from the standards' PDFs (`normata fetch --kind all`) and the XSDs, with poppler's
+`normata build` rebuilds the package from the standards' PDFs (`normata fetch --kind all`) and the XSDs, with poppler's
 `pdftotext -layout`: chapter 6 gives each element's attributes (the 说明 prose is read past, never kept), chapter 7
 each table's elements in order and its keys, matched in order to the XSD's entities; each foreign key is resolved to
-the table and element the standard names (`src/normata/build.py` says how). `--output DIR` writes the two CSV files;
-`--check` compares them with the ones normata ships, and the tests run it when pdftotext is installed. The PDFs are
+the table and element the standard names (`src/normata/build.py` says how). `--output FILE` writes the package;
+`--check` compares it with the one normata ships, and the tests run it when pdftotext is installed. The PDFs are
 not in this repository.
 
 Moving this into the package (17 December 2026) corrected 11 key rows that the first, one-off scripts had missed or

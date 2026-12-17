@@ -1,16 +1,16 @@
 """The element list of T/CICPA 0101–0114: each data element's identifier, names, type, representation and constraint,
 and each table's columns in order with their keys.
 
-Only these facts are shipped (src/normata/data/), not the standards' prose. They were read from the published PDFs
-(`normata build`, `normata.build`) and are the text's side of every comparison with the XSDs. A column's foreign key names the entity
-and element it refers to where the text's wording could be resolved (`normata.build`); ref_text keeps the
-text's own wording either way.
+Only these facts are shipped, not the standards' prose, in the Data Package src/normata/data/datapackage.json
+(normata.package describes it). They are read from the published PDFs by `normata build` (normata.build) and are the
+text's side of every comparison with the XSDs. A column's foreign key names the entity and element it refers to where
+the text's wording could be resolved; ref_text keeps the text's own wording either way.
 """
 
 from __future__ import annotations
 
-import csv
 import functools
+import json
 import re
 from dataclasses import dataclass
 from importlib import resources
@@ -111,34 +111,39 @@ class Registry:
         return sorted({t.standard for (x, _), t in self.tables.items() if x == xsd})
 
 
-def data_text() -> dict[str, str]:
-    """The shipped element list's two files, as text."""
-    d = resources.files("normata.data")
-    return {n: d.joinpath(n).read_text(encoding="utf-8") for n in ("elements.csv", "tables.csv")}
+PACKAGE = "datapackage.json"
 
 
-def _rows(name: str) -> list[dict[str, str]]:
-    with resources.files("normata.data").joinpath(name).open(encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+def package_text() -> str:
+    """The shipped Data Package descriptor, as text."""
+    return resources.files("normata.data").joinpath(PACKAGE).read_text(encoding="utf-8")
 
 
 @functools.cache
-def load() -> Registry:
-    elements = {
-        r["id"]: Element(
-            id=r["id"],
-            zh=re.sub(r"\s+", "", r["zh"]),
-            en=r["en"],
-            type=r["type"],
-            repr=r["repr"],
-            required=r["constraint"] == "必选",
-            source=r["source"],
-            standard=r["standard"],
-        )
-        for r in _rows("elements.csv")
-    }
-    grouped: dict[tuple[str, str], list[dict[str, str]]] = {}
-    for r in _rows("tables.csv"):
+def descriptor() -> dict:
+    """The shipped Data Package descriptor (normata.package describes it)."""
+    return json.loads(package_text())
+
+
+def element_from(r: dict) -> Element:
+    return Element(
+        id=r["id"],
+        zh=re.sub(r"\s+", "", r["zh"]),
+        en=r["en"],
+        type=r["type"],
+        repr=r["repr"],
+        required=r["constraint"] == "必选",
+        source=r["source"],
+        standard=r["standard"],
+    )
+
+
+def from_rows(elements: list[dict], columns: list[dict]) -> Registry:
+    """A registry from flat rows: elements (id, zh, en, type, repr, constraint, source, standard) and table columns
+    (standard, xsd, entity, caption, position, element_id, primary_key, foreign_key, ref_xsd, ref_entity,
+    ref_element_id, ref_text; flags as "1" or "")."""
+    grouped: dict[tuple[str, str], list[dict]] = {}
+    for r in columns:
         grouped.setdefault((r["xsd"], r["entity"]), []).append(r)
     tables = {}
     for key, rows in grouped.items():
@@ -156,4 +161,31 @@ def load() -> Registry:
             for r in rows
         )
         tables[key] = Table(rows[0]["standard"], key[0], key[1], rows[0]["caption"], cols)
-    return Registry(elements, tables)
+    return Registry({e["id"]: element_from(e) for e in elements}, tables)
+
+
+@functools.cache
+def load() -> Registry:
+    """The element list, from the shipped Data Package: its element definitions and each resource's text table."""
+    d = descriptor()
+    columns = []
+    for res in d["resources"]:
+        for c in res.get("cicpa:columns", ()):
+            ref = c.get("ref", {})
+            columns.append(
+                {
+                    "standard": res["cicpa:standard"],
+                    "xsd": res["cicpa:format"],
+                    "entity": res["cicpa:entity"],
+                    "caption": res["cicpa:caption"],
+                    "position": c["position"],
+                    "element_id": c["id"],
+                    "primary_key": "1" if c.get("primaryKey") else "",
+                    "foreign_key": "1" if c.get("foreignKey") else "",
+                    "ref_xsd": ref.get("format", ""),
+                    "ref_entity": ref.get("entity", ""),
+                    "ref_element_id": ref.get("id", ""),
+                    "ref_text": c.get("refText", ""),
+                }
+            )
+    return from_rows(d["cicpa:elements"], columns)

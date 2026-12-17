@@ -23,7 +23,7 @@ from collections.abc import Iterator
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from normata import spec, xmlfile, xsd
+from normata import xmlfile, xsd
 
 try:
     import pyarrow as pa
@@ -59,14 +59,10 @@ def arrow_type(f: xsd.Field) -> pa.DataType:
 
 
 def arrow_schema(schema: xsd.Schema, entity: str) -> pa.Schema:
-    sp = spec.entity(schema.name, entity)
-    fields = []
-    for b in sp.bindings:
-        meta = {"xsd_type": b.field.base}
-        if b.element is not None:
-            meta |= {"element_id": b.element.id, "zh": b.element.zh}
-        fields.append(pa.field(b.field.name, arrow_type(b.field), nullable=True, metadata=meta))
-    return pa.schema(fields, metadata={"format": schema.name, "namespace": schema.namespace, "entity": entity})
+    """An entity's Arrow schema, as the package describes it (the same facts as the official XSD's)."""
+    from normata import export
+
+    return export.arrow_schema(schema.name, entity)
 
 
 def _value(f: xsd.Field, v: str | None):

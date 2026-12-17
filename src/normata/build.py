@@ -1,4 +1,4 @@
-"""Rebuild the element list (data/elements.csv, data/tables.csv) from the standards' PDFs and the official XSDs.
+"""Rebuild the element list (data/datapackage.json, normata.package) from the standards' PDFs and the official XSDs.
 
 For maintainers: run when CICPA issues or reissues a standard, after recording its files in data/sources.json.
 `normata fetch --kind all` downloads the PDFs (checked by hash); this module reads them with poppler's `pdftotext
@@ -20,15 +20,13 @@ and an empty ref_entity; the validator reports it as not checked.
 from __future__ import annotations
 
 import collections
-import csv
-import io
 import re
 import shutil
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-from normata import sources, xsd
+from normata import package, registry, sources, xsd
 
 # the XSDs issued with each standard, in the order its chapter 7 lists their tables
 XSDS = {
@@ -342,16 +340,12 @@ def build(parsed: dict[str, Parsed]) -> tuple[list[dict], list[dict], int]:
     return sorted(els.values(), key=lambda e: e["id"]), out, unresolved
 
 
-def _csv(fields: list[str], rows: list[dict]) -> str:
-    buf = io.StringIO()
-    w = csv.DictWriter(buf, fields, lineterminator="\n")
-    w.writeheader()
-    w.writerows(rows)
-    return buf.getvalue()
-
-
-def run(root: Path | None = None) -> tuple[str, str, int]:
-    """The element list's two CSV files, as text, from the cached PDFs and XSDs; and the unresolved key count."""
+def run(root: Path | None = None) -> tuple[str, int]:
+    """The Data Package descriptor, as text, from the cached PDFs and XSDs; and the unresolved key count."""
     parsed = {s: parse(pdf_text(sources.path("standard", s, root))) for s in XSDS}
-    els, tables, unresolved = build(parsed)
-    return _csv(ELEMENT_FIELDS, els), _csv(TABLE_FIELDS, tables), unresolved
+    els, columns, unresolved = build(parsed)
+    # the registry keeps 约束条件 as a flag, so anything else would be written as 可选 unseen
+    odd = sorted({e["constraint"] for e in els} - {"必选", "可选"})
+    if odd:
+        raise BuildError(f"约束条件 not read: {', '.join(map(repr, odd))}")
+    return package.dumps(package.make(registry.from_rows(els, columns))), unresolved

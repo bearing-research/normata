@@ -14,7 +14,7 @@ import re
 from dataclasses import dataclass
 
 from normata import registry, xsd
-from normata.registry import Column, Element
+from normata.registry import Column, Element, Registry
 from normata.values import comparable
 
 # The text writes the business-segment levels as one column, Business_Segment_X (010107011, "X" the level); the 2026
@@ -38,6 +38,7 @@ class ForeignKey:
     ref_entity: str | None  # the entity referred to (BAS_User), None where the text could not be resolved
     ref_field: str | None  # its field (XSD name)
     ref_text: str
+    ref_xsd: str | None = None  # the XSD whose entity is referred to
 
 
 @dataclass(frozen=True)
@@ -66,11 +67,10 @@ class EntitySpec:
         return {b.field.name: b for b in self.bindings}
 
 
-def _field_name(xsd_name: str, entity: str, element_id: str | None) -> str | None:
+def _field_name(reg: Registry, xsd_name: str, entity: str, element_id: str | None) -> str | None:
     """The XSD name of a text element in an entity, if the XSD has it."""
     if element_id is None:
         return None
-    reg = registry.load()
     el = reg.elements.get(element_id)
     if el is None:
         return None
@@ -81,9 +81,8 @@ def _field_name(xsd_name: str, entity: str, element_id: str | None) -> str | Non
     return None
 
 
-def _ref_xsd(entity: str, preferred: str | None) -> str | None:
+def _ref_xsd(reg: Registry, entity: str, preferred: str | None) -> str | None:
     """An XSD that defines entity, preferring the one the text names (0108 restates 0101 tables under their names)."""
-    reg = registry.load()
     found = [x for (x, e) in reg.tables if e == entity]
     if preferred in found:
         return preferred
@@ -92,7 +91,11 @@ def _ref_xsd(entity: str, preferred: str | None) -> str | None:
 
 @functools.cache
 def entity(xsd_name: str, entity_name: str) -> EntitySpec:
-    reg = registry.load()
+    return entity_of(registry.load(), xsd_name, entity_name)
+
+
+def entity_of(reg: Registry, xsd_name: str, entity_name: str) -> EntitySpec:
+    """An entity's spec from a given element list (`normata build` joins a list not yet shipped with the XSDs)."""
     schema = xsd.official(xsd_name)
     fields = schema.entities[entity_name]
     table = reg.table(xsd_name, entity_name)
@@ -123,11 +126,15 @@ def entity(xsd_name: str, entity_name: str) -> EntitySpec:
     for c in cols:
         if not c.foreign_key or c.position not in names:
             continue
-        ref_field = None
+        ref_field = rx = None
         if c.ref_entity and c.ref_element_id:
-            rx = _ref_xsd(c.ref_entity, c.ref_xsd)
-            ref_field = _field_name(rx, c.ref_entity, c.ref_element_id) if rx else None
-        fks.append(ForeignKey(names[c.position], c.ref_entity if ref_field else None, ref_field, c.ref_text))
+            rx = _ref_xsd(reg, c.ref_entity, c.ref_xsd)
+            ref_field = _field_name(reg, rx, c.ref_entity, c.ref_element_id) if rx else None
+        fks.append(
+            ForeignKey(
+                names[c.position], c.ref_entity if ref_field else None, ref_field, c.ref_text, rx if ref_field else None
+            )
+        )
     return EntitySpec(
         xsd_name, entity_name, table.caption if table else None, tuple(bindings), text_only, pk, tuple(fks)
     )

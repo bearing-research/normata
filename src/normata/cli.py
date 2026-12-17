@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 import sys
 from enum import StrEnum
 from pathlib import Path
@@ -328,35 +329,66 @@ def xsd_type(f: xsd.Field) -> str:
     return f.base + (f"[{','.join(facets)}]" if facets else "")
 
 
+@app.command("export")
+def export_cmd(
+    output: Annotated[Path, typer.Option("--output", "-o", help="Directory to write into")],
+    formats: Annotated[list[str] | None, typer.Argument(help="Formats (GL, BAS, …); default: all 17")] = None,
+) -> None:
+    """Write the schemas generated from the element list: datapackage.json, xsd/GL.xsd, json-schema/GL/<entity>.json and,
+    with normata[parquet] installed, GL/<entity>.parquet (no rows: its schema), where the package's resources point."""
+    from normata import export, package
+
+    names = [f.upper() for f in formats] if formats else package.formats()
+    unknown = [n for n in names if n not in package.formats()]
+    if unknown:
+        _fail(f"unknown format {', '.join(unknown)}; formats: {', '.join(package.formats())}")
+    try:
+        import pyarrow.parquet as pq
+    except ImportError:
+        pq = None
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "datapackage.json").write_text(registry.package_text(), encoding="utf-8")
+    for n in names:
+        (output / "xsd").mkdir(exist_ok=True)
+        (output / "xsd" / f"{n}.xsd").write_bytes(export.xsd_bytes(n))
+        for ent in package.schema(n).order:
+            js = output / "json-schema" / n / f"{ent}.json"
+            js.parent.mkdir(parents=True, exist_ok=True)
+            js.write_text(json.dumps(export.json_schema(n, ent), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            if pq is not None:
+                pf = output / n / f"{ent}.parquet"  # the resource's path in datapackage.json
+                pf.parent.mkdir(parents=True, exist_ok=True)
+                schema = export.arrow_schema(n, ent)
+                pq.write_table(schema.empty_table(), pf)
+    typer.echo(f"{len(names)} formats written to {output}" + ("" if pq else " (no Parquet: pyarrow not installed)"))
+
+
 @app.command("build")
 def build_cmd(
-    output: Annotated[
-        Path | None, typer.Option("--output", "-o", help="Write elements.csv and tables.csv into this directory")
-    ] = None,
+    output: Annotated[Path | None, typer.Option("--output", "-o", help="Write datapackage.json here")] = None,
     check: Annotated[
-        bool, typer.Option(help="Compare with the element list this normata ships; exit 1 if different")
+        bool, typer.Option(help="Compare with the package this normata ships; exit 1 if different")
     ] = False,
 ) -> None:
-    """Rebuild the element list from the standards' PDFs and the XSDs (maintainers; needs `normata fetch --kind all`
-    and poppler's pdftotext)."""
+    """Rebuild the element list (a Data Package) from the standards' PDFs and the XSDs (maintainers; needs `normata
+    fetch --kind all` and poppler's pdftotext)."""
     if output is None and not check:
-        _fail("give --output DIR, --check, or both")
+        _fail("give --output FILE, --check, or both")
     try:
-        elements, tables, unresolved = build.run()
+        text, unresolved = build.run()
     except (build.BuildError, sources.SourceError) as e:
         _fail(str(e))
     if output is not None:
-        output.mkdir(parents=True, exist_ok=True)
-        (output / "elements.csv").write_text(elements, encoding="utf-8")
-        (output / "tables.csv").write_text(tables, encoding="utf-8")
-    n_el, n_col = elements.count("\n") - 1, tables.count("\n") - 1
-    typer.echo(f"{n_el} elements, {n_col} table columns, {unresolved} foreign keys not resolved")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(text, encoding="utf-8")
+    d = json.loads(text)
+    typer.echo(
+        f"{len(d['cicpa:elements'])} elements, {len(d['resources'])} resources, {unresolved} foreign keys not resolved"
+    )
     if check:
-        shipped = registry.data_text()
-        differ = [n for n, got in (("elements.csv", elements), ("tables.csv", tables)) if shipped[n] != got]
-        if differ:
-            _fail(f"differs from the shipped element list: {', '.join(differ)}", 1)
-        typer.echo("same as the shipped element list")
+        if registry.package_text() != text:
+            _fail("differs from the shipped package", 1)
+        typer.echo("same as the shipped package")
 
 
 def main() -> None:

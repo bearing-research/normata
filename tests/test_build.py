@@ -71,7 +71,7 @@ def test_rebuild_matches_shipped(official):
     sources.fetch(("standard",))
     r = CliRunner().invoke(app, ["build", "--check"])
     assert r.exit_code == 0, r.output
-    assert "same as the shipped element list" in r.output
+    assert "same as the shipped package" in r.output
 
 
 def test_build_needs_an_action():
