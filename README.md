@@ -60,7 +60,18 @@ normata validate GL.xml -f json -o report.json
 normata conflicts SALE                # where the standard's text and its XSD disagree
 normata show GL_Trial_Balance         # an entity's elements: XSD type, the text's element, keys
 normata show 010107001                # an element, and the tables that use it
+normata to-parquet GL.xml -o gl/      # one typed Parquet file per entity (pip install 'normata[parquet]')
+normata from-parquet gl/ --format GL -o GL.xml
 ```
+
+From Python, `normata.xmlfile.read` streams a file's rows and `normata.xmlfile.write` writes rows (str, int,
+Decimal, bool, date, time, datetime) in the XSD's order, with xsi:nil for a missing nillable value and an empty
+element for a missing required one, so validation shows what is missing rather than normata making it up.
+
+Parquet is a working copy for analysis; the XML stays the normative form. Columns are typed by the XSD (decimals with
+its digits, dates, times, timestamps without time zone, booleans), and each column's metadata carries the element's
+identifier and Chinese name. A value its type cannot hold (a time zone, more than six decimal places of a second)
+stops the conversion, naming the row and element.
 
 ## How a file is checked
 
@@ -91,12 +102,13 @@ value and the row's primary key. Counts cover every finding; the report keeps th
 
 ## Status
 
-Built: the element list, fetching the official files by hash, the validator and its report (text, JSON, CSV), and
-the conflict list. Tested on CICPA's 17 example files (all conform) and on 200 random breakages of them, where
+Built: the element list, fetching the official files by hash, the validator and its report (text, JSON, CSV), the
+conflict list, reading and writing XML, and Parquet both ways (the 17 examples go to Parquet and back with the same
+values, and still conform). Tested on CICPA's 17 example files (all conform) and on 200 random breakages of them, where
 normata's own checks find an error exactly when lxml finds the file invalid.
 
-Next: writing files from rows, Parquet output, synthetic conforming and deliberately broken test files, and
-converters from the spreadsheets clients actually send.
+Next: synthetic conforming and deliberately broken test files, and converters from the spreadsheets clients
+actually send.
 
 Not yet shown: that every key row of the standards was parsed (there is no independent count; 4 of 1,079 foreign
 keys could not be resolved to a table and are reported as not checked); anything about GB/T 24589.

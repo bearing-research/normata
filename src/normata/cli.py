@@ -161,6 +161,38 @@ def show(
             typer.echo(f"  {f.name}: {xsd_type(f)}{' nillable' if f.nillable else ''} | {text}{flags}")
 
 
+@app.command("to-parquet")
+def to_parquet_cmd(
+    file: Annotated[Path, typer.Argument(help="An XML file in a CICPA format (validate it first)")],
+    out_dir: Annotated[Path, typer.Option("--output", "-o", help="Directory for <entity>.parquet files")],
+) -> None:
+    """Write each entity of an XML file as a typed Parquet file (needs normata[parquet])."""
+    from normata import parquet, xmlfile
+
+    try:
+        counts = parquet.to_parquet(file, out_dir)
+    except (parquet.ConversionError, xmlfile.ReadError, sources.SourceError, OSError) as e:
+        _fail(str(e))
+    for e, n in counts.items():
+        typer.echo(f"{out_dir / (e + '.parquet')}: {n} rows")
+
+
+@app.command("from-parquet")
+def from_parquet_cmd(
+    in_dir: Annotated[Path, typer.Argument(help="A directory of <entity>.parquet files")],
+    format_name: Annotated[str, typer.Option("--format", help="The CICPA format to write (GL, BAS, …)")],
+    output: Annotated[Path, typer.Option("--output", "-o", help="The XML file to write")],
+) -> None:
+    """Write Parquet files made by to-parquet (or alike) back as one XML file (needs normata[parquet])."""
+    from normata import parquet, xmlfile
+
+    try:
+        n = parquet.from_parquet(in_dir, format_name, output)
+    except (parquet.ConversionError, xmlfile.WriteError, sources.SourceError, OSError) as e:
+        _fail(str(e))
+    typer.echo(f"{output}: {n} rows")
+
+
 def xsd_type(f: xsd.Field) -> str:
     facets = [
         f"{k}={v}"
