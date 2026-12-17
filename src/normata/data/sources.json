@@ -1,0 +1,376 @@
+{
+ "packages": [
+  {
+   "id": "2023-format",
+   "kind": "xsd",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202303/t20230327_64020.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202303/W020231122336414624334.zip",
+   "sha256": "1d9c371d3959540ea8f95567c723d731a1adcf23bab5f43f6d9132d22c44c54b",
+   "files": {
+    "BANK": {
+     "member": "附件5：文件输出格式/BANK.xsd",
+     "sha256": "e2080bba549924d161a3ff1905ae0992e9b3cc806f6ed94a05bda6161060cd8f"
+    },
+    "BAS": {
+     "member": "附件5：文件输出格式/BAS.xsd",
+     "sha256": "674570a84723b9b7ae485a974cad5bbaea9a14a6a2e2811f1949c244f50f0a9c"
+    },
+    "GL": {
+     "member": "附件5：文件输出格式/GL.xsd",
+     "sha256": "32b86b6c5e9721318a3cc19253a15a65235c6994188323477826fca54e789069"
+    },
+    "SALE": {
+     "member": "附件5：文件输出格式/SALE.xsd",
+     "sha256": "027fb36562325949275d4a755dc791078fe179dd123fc2dbfd1d26c43176e5f8"
+    }
+   }
+  },
+  {
+   "id": "2023-examples",
+   "kind": "example",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202303/t20230327_64020.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202303/W020231122336414627169.zip",
+   "sha256": "97e44a38ad837f559a0459821904d5e48c28c9738b90db6b560c2b80e16f499f",
+   "files": {
+    "BANK": {
+     "member": "附件6：实例/BANK.xml",
+     "sha256": "42f83234c5bf195515e1e75a83fa7c77e3175ac27ec2cbc3b58eb885f6ba0dec"
+    },
+    "BAS": {
+     "member": "附件6：实例/BAS.xml",
+     "sha256": "809e3738b51fe4950008c18c3f3b3c509870bc9d8bc7180164febbe5004d5224"
+    },
+    "GL": {
+     "member": "附件6：实例/GL.xml",
+     "sha256": "9450718e36f51e93ba49615b19f95fea695583682f700c82b6d446a088011bfb"
+    },
+    "SALE": {
+     "member": "附件6：实例/SALE.xml",
+     "sha256": "1d140d560a4c0d3d738f9fa84013092b27cbd9c6def9a1b875f03a5aee873b0e"
+    }
+   }
+  },
+  {
+   "id": "2024-format",
+   "kind": "xsd",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202412/t20241210_65178.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202412/W020250818334181828407.zip",
+   "sha256": "20b82d457892408cd3f80b046fcae72efd5e9751dc834c638ff99e41e2aafe52",
+   "files": {
+    "ECBANK": {
+     "member": "附件5：文件输出格式/ECBANK.XSD",
+     "sha256": "04b0baff5a7fae25253789452b53ad8e25224b951194e1317eb00024f7f7b8d4"
+    },
+    "ECBAS": {
+     "member": "附件5：文件输出格式/ECBAS.XSD",
+     "sha256": "7087596134d7641d22215ec95b800df0e60d4a823f47ed91c652ba07c080fbf2"
+    },
+    "ECRC": {
+     "member": "附件5：文件输出格式/ECRC.XSD",
+     "sha256": "7136de9ce8238e8653547d945dfac9f50b869e4d00e1d9614e94e9c4be700997"
+    },
+    "ECSALE": {
+     "member": "附件5：文件输出格式/ECSALE.XSD",
+     "sha256": "076b73e51d980fcf8a34a288013dbe358c19674208bf24d19bbae639f7daeeee"
+    },
+    "PAYABLE": {
+     "member": "附件5：文件输出格式/PAYABLE.XSD",
+     "sha256": "996bf8b5d8379f73bf62a463b1d06a31dd3db6d39c1739c0bad8b01e5a0f0799"
+    },
+    "PURCHASE": {
+     "member": "附件5：文件输出格式/PURCHASE.XSD",
+     "sha256": "fea79d9fff1df9a8cebcb2532682c45fbf443ae48e3c9545c3d265d0f05653c2"
+    },
+    "RECEIVABLE": {
+     "member": "附件5：文件输出格式/RECEIVABLE.XSD",
+     "sha256": "f7a1c4e09503f49048a7c833deef5a92d62aeda267d1aebc97284e266e83f7c1"
+    }
+   }
+  },
+  {
+   "id": "2024-examples",
+   "kind": "example",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202412/t20241210_65178.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202412/W020250818334181838094.zip",
+   "sha256": "1d04beb0f91a75313e86d32d9a4243b4e2de3a79b4085b9293ca8879dc04008b",
+   "files": {
+    "ECBANK": {
+     "member": "附件6：实例/ECBANK.XML",
+     "sha256": "fccb8da77886615decad6e10c3f31873c9920d8dfcc0c74c16526131343feda7"
+    },
+    "ECBAS": {
+     "member": "附件6：实例/ECBAS.XML",
+     "sha256": "6a76c3541f9b8917264e9eeecca032f41e3fe439a799aa0eb7e58b14cabcbc93"
+    },
+    "ECRC": {
+     "member": "附件6：实例/ECRC.XML",
+     "sha256": "55cdf1d39650c9a362b318f3b845bf8c3f78678e7f191be07a900fa37c586742"
+    },
+    "ECSALE": {
+     "member": "附件6：实例/ECSALE.XML",
+     "sha256": "082f94d35f932af6fdc410429583092f87c639409249efe7cad713ce5340ae46"
+    },
+    "PAYABLE": {
+     "member": "附件6：实例/PAYABLE.XML",
+     "sha256": "67b97a2972231a16b01427147c565d5ee45c73c7957e8162898c44338d455e0c"
+    },
+    "PURCHASE": {
+     "member": "附件6：实例/PURCHASE.XML",
+     "sha256": "bb3897e5d86734a105f1fc573a6c21993dfe0723d7eca96dbe4e4f58043da5bd"
+    },
+    "RECEIVABLE": {
+     "member": "附件6：实例/RECEIVABLE.XML",
+     "sha256": "c06bf3167e0809061c5e6dab094f405967855553dd7629aaf1246c8c75bf1757"
+    }
+   }
+  },
+  {
+   "id": "2026-format",
+   "kind": "xsd",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202610/t20261010_66113.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202610/W020261010587232730153.zip",
+   "sha256": "d39b73781b19b172aedfb2b36728ec4039e6e7b4b473cf00940119b64b6689b7",
+   "files": {
+    "FUNDSBORROWINGS": {
+     "member": "附件5：文件输出格式/FUNDSBORROWINGS.xsd",
+     "sha256": "8592a4594b4a979a80ecd48c1467587fd1aad2915e971eea0acede4d48f7ac12"
+    },
+    "INVENTORY": {
+     "member": "附件5：文件输出格式/INVENTORY.xsd",
+     "sha256": "117bded5a8323927a805f0a6a8900c7716acb815667ad4ffb65d87e39b302ebb"
+    },
+    "LEASE": {
+     "member": "附件5：文件输出格式/LEASE.xsd",
+     "sha256": "a754aadeb46460be90fc452b7f30fa7187b4a295e3d0dcdf116c53e5386ba926"
+    },
+    "PAYROLL": {
+     "member": "附件5：文件输出格式/PAYROLL.xsd",
+     "sha256": "9dd1a7cc868b993bfbc57bd4f0b764c80bfb290ce8bb77b60e1a1d8a55650fe3"
+    },
+    "PPE": {
+     "member": "附件5：文件输出格式/PPE.xsd",
+     "sha256": "94ba040f6457ff32db735c837cb1c53de65e9a2aa5127c90ed77326bcac6e3af"
+    },
+    "TAX": {
+     "member": "附件5：文件输出格式/TAX.xsd",
+     "sha256": "c9db511ef87fa02aa10e3a858239be8c23fe6b488e1a7d75b448916fe6f40299"
+    }
+   }
+  },
+  {
+   "id": "2026-examples",
+   "kind": "example",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202610/t20261010_66113.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202610/W020261010587232734563.zip",
+   "sha256": "8f65fa2f14ee82689cd6563968dbab718002e8584b532d69892e6fdc0371db04",
+   "files": {
+    "FUNDSBORROWINGS": {
+     "member": "附件6：实例/FUNDSBORROWINGS.xml",
+     "sha256": "ef85b09ee64fbd7f14571c7f2ed4a900a54603337ce2ed69ae1a0f86c86bb1b6"
+    },
+    "INVENTORY": {
+     "member": "附件6：实例/INVENTORY.xml",
+     "sha256": "577b3f78a8959c934b334d654907fc598297409b72f0595539fd0f0a4d35f1e4"
+    },
+    "LEASE": {
+     "member": "附件6：实例/LEASE.xml",
+     "sha256": "61272e189879061504a15e540b1a36e6b0113701cddf1b2e01f122601b1cc7e3"
+    },
+    "PAYROLL": {
+     "member": "附件6：实例/PAYROLL.xml",
+     "sha256": "56c5903c5e85f74e1c43a8171ee367585a48cd2c4a8f2de9cc5957bee619e6ef"
+    },
+    "PPE": {
+     "member": "附件6：实例/PPE.XML",
+     "sha256": "38576e374b0cc8683cde432e1864a7f33fbc5212f4e82250c9cd6a4c8e50ac50"
+    },
+    "TAX": {
+     "member": "附件6：实例/TAX.xml",
+     "sha256": "3040581d054ab23343e980fe6a3164dbe6e733947aae7b77e4a538fc7571c547"
+    }
+   }
+  },
+  {
+   "id": "T/CICPA 0101",
+   "kind": "standard",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202303/t20230327_64020.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202303/W020231122336414538656.pdf",
+   "sha256": "78fcb9298ea90dfda0767b0135f22bcf726715e47ef291c1d6780ace43def6f2",
+   "files": {
+    "0101": {
+     "member": "",
+     "sha256": "78fcb9298ea90dfda0767b0135f22bcf726715e47ef291c1d6780ace43def6f2"
+    }
+   }
+  },
+  {
+   "id": "T/CICPA 0102",
+   "kind": "standard",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202303/t20230327_64020.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202303/W020231122336414564007.pdf",
+   "sha256": "5f438ee4261fe7bac5c943504cabf78307bdb8c2973ee1795a26f94af60a0708",
+   "files": {
+    "0102": {
+     "member": "",
+     "sha256": "5f438ee4261fe7bac5c943504cabf78307bdb8c2973ee1795a26f94af60a0708"
+    }
+   }
+  },
+  {
+   "id": "T/CICPA 0103",
+   "kind": "standard",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202303/t20230327_64020.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202303/W020231122336414582112.pdf",
+   "sha256": "daa7cadf6086c9e14586db331a3241087a8f85f042887ab7543c5a7cacbad1f1",
+   "files": {
+    "0103": {
+     "member": "",
+     "sha256": "daa7cadf6086c9e14586db331a3241087a8f85f042887ab7543c5a7cacbad1f1"
+    }
+   }
+  },
+  {
+   "id": "T/CICPA 0104",
+   "kind": "standard",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202303/t20230327_64020.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202303/W020231122336414602168.pdf",
+   "sha256": "0d07d8e28b636752cb66ffacec20260f91e650f107ca4f2185b55bf538c9e362",
+   "files": {
+    "0104": {
+     "member": "",
+     "sha256": "0d07d8e28b636752cb66ffacec20260f91e650f107ca4f2185b55bf538c9e362"
+    }
+   }
+  },
+  {
+   "id": "T/CICPA 0105",
+   "kind": "standard",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202412/t20241210_65178.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202412/W020250818334181717683.pdf",
+   "sha256": "96f807568fcf04794f15a08dd955ff2acaee7350b58d3c2a51e69df8f05b9c72",
+   "files": {
+    "0105": {
+     "member": "",
+     "sha256": "96f807568fcf04794f15a08dd955ff2acaee7350b58d3c2a51e69df8f05b9c72"
+    }
+   }
+  },
+  {
+   "id": "T/CICPA 0106",
+   "kind": "standard",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202412/t20241210_65178.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202412/W020250818334181747595.pdf",
+   "sha256": "571ba8ed9bce781425c72c0fb54f44add332fa66fecde1ae75f433fe1832b4a2",
+   "files": {
+    "0106": {
+     "member": "",
+     "sha256": "571ba8ed9bce781425c72c0fb54f44add332fa66fecde1ae75f433fe1832b4a2"
+    }
+   }
+  },
+  {
+   "id": "T/CICPA 0107",
+   "kind": "standard",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202412/t20241210_65178.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202412/W020250818334181767090.pdf",
+   "sha256": "b41cfd90e05b762fa7120aae5e347babc52d7f12c915284af24a4e35e5938ae4",
+   "files": {
+    "0107": {
+     "member": "",
+     "sha256": "b41cfd90e05b762fa7120aae5e347babc52d7f12c915284af24a4e35e5938ae4"
+    }
+   }
+  },
+  {
+   "id": "T/CICPA 0108",
+   "kind": "standard",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202412/t20241210_65178.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202412/W020250821553761994603.pdf",
+   "sha256": "d9f8e0f42fc593373a960c87d3e4f23bb1ef1ebf90d77149176593495587b2dc",
+   "files": {
+    "0108": {
+     "member": "",
+     "sha256": "d9f8e0f42fc593373a960c87d3e4f23bb1ef1ebf90d77149176593495587b2dc"
+    }
+   }
+  },
+  {
+   "id": "T/CICPA 0109",
+   "kind": "standard",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202610/t20261010_66113.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202610/W020261010587232575793.pdf",
+   "sha256": "0df6a7b8fe7b860f5d8d8cfe2f2dbbd57a954e362b85d9abfd6337dc112f92cc",
+   "files": {
+    "0109": {
+     "member": "",
+     "sha256": "0df6a7b8fe7b860f5d8d8cfe2f2dbbd57a954e362b85d9abfd6337dc112f92cc"
+    }
+   }
+  },
+  {
+   "id": "T/CICPA 0110",
+   "kind": "standard",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202610/t20261010_66113.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202610/W020261010587232603870.pdf",
+   "sha256": "e6d868517b6022f83a291be8e4e5fa20c593958311719c55b1a5f9dba62776d4",
+   "files": {
+    "0110": {
+     "member": "",
+     "sha256": "e6d868517b6022f83a291be8e4e5fa20c593958311719c55b1a5f9dba62776d4"
+    }
+   }
+  },
+  {
+   "id": "T/CICPA 0111",
+   "kind": "standard",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202610/t20261010_66113.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202610/W020261010587232624047.pdf",
+   "sha256": "32c630df1e5dba63a805e5854c12c0b23e1de99cbed3685717e1d97ccec29d8c",
+   "files": {
+    "0111": {
+     "member": "",
+     "sha256": "32c630df1e5dba63a805e5854c12c0b23e1de99cbed3685717e1d97ccec29d8c"
+    }
+   }
+  },
+  {
+   "id": "T/CICPA 0112",
+   "kind": "standard",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202610/t20261010_66113.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202610/W020261010587232642003.pdf",
+   "sha256": "dcfe3b0fef064578a2b4d17741e567f845c755c607afc2bc6672ec6acdd97dff",
+   "files": {
+    "0112": {
+     "member": "",
+     "sha256": "dcfe3b0fef064578a2b4d17741e567f845c755c607afc2bc6672ec6acdd97dff"
+    }
+   }
+  },
+  {
+   "id": "T/CICPA 0113",
+   "kind": "standard",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202610/t20261010_66113.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202610/W020261010587232675957.pdf",
+   "sha256": "bc8c4abe08708d4a96d7e6151d5e69c2b9a58a70489aafa974a038fd95357519",
+   "files": {
+    "0113": {
+     "member": "",
+     "sha256": "bc8c4abe08708d4a96d7e6151d5e69c2b9a58a70489aafa974a038fd95357519"
+    }
+   }
+  },
+  {
+   "id": "T/CICPA 0114",
+   "kind": "standard",
+   "notice": "https://www.cicpa.org.cn/xxfb/tzgg/202610/t20261010_66113.html",
+   "url": "https://www.cicpa.org.cn/xxfb/tzgg/202610/W020261010587232701073.pdf",
+   "sha256": "e46587c050c7458586d961990cd3e6138bd8094f2b8fc690aad8686cf754e302",
+   "files": {
+    "0114": {
+     "member": "",
+     "sha256": "e46587c050c7458586d961990cd3e6138bd8094f2b8fc690aad8686cf754e302"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+name: CI
+
+# Tests. Linting is in pre-commit.yml. The tests need CICPA's official XSDs, example files and standards' PDFs, which
+# normata does not ship: they are downloaded from cicpa.org.cn once and cached, keyed by the hashes recorded in
+# sources.json. poppler's pdftotext lets the tests rebuild the element list from the PDFs and compare it.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.14"]
+    name: test (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    env:
+      NORMATA_CACHE: ${{ github.workspace }}/.normata-cache
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache@v6
+        with:
+          path: .normata-cache
+          key: cicpa-${{ hashFiles('src/normata/data/sources.json') }}
+      - run: sudo apt-get install -y --no-install-recommends poppler-utils
+      - run: uv sync --locked --python ${{ matrix.python }}
+      - run: uv run normata fetch --kind all
+      - run: uv run pytest -ra
