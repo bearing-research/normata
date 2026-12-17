@@ -1,4 +1,4 @@
-"""CICPA's official files: the XSDs ("文件输出格式") and example XML files ("实例") issued with each notice.
+"""CICPA's official files: the XSDs ("文件输出格式"), example XML files ("实例") and the standards' PDFs.
 
 normata does not ship them. `fetch` downloads each package from cicpa.org.cn, checks the archive and every file in it
 against the SHA-256 recorded in data/sources.json, and keeps the files in a cache directory (NORMATA_CACHE, else the
@@ -6,7 +6,10 @@ platform's cache directory). Every read checks the file's hash again, so a cache
 CICPA reissues a package the hashes no longer match and `fetch` refuses it: a new release of normata records the new
 files after the element list has been compared with them.
 
-Where the machine cannot reach cicpa.org.cn, `fetch(from_dir=...)` takes the same zip files downloaded by hand.
+Where the machine cannot reach cicpa.org.cn, `fetch(from_dir=...)` takes the same files downloaded by hand.
+
+The PDFs (kind `standard`) are only needed to rebuild the element list (`normata.build`); a package of that kind is
+the PDF itself, not a zip.
 """
 
 from __future__ import annotations
@@ -34,21 +37,21 @@ class SourceError(Exception):
 @dataclass(frozen=True)
 class OfficialFile:
     name: str  # BAS, GL, … (the XSD's root element and file name, upper case)
-    member: str  # path inside the zip
+    member: str  # path inside the zip; empty where the package is the file itself
     sha256: str
 
 
 @dataclass(frozen=True)
 class Package:
     id: str  # 2023-format
-    kind: str  # xsd or example
+    kind: str  # xsd, example or standard
     notice: str  # the CICPA notice page that links it
     url: str
     sha256: str
     files: tuple[OfficialFile, ...]
 
     @property
-    def zip_name(self) -> str:
+    def file_name(self) -> str:
         return PurePosixPath(self.url).name
 
 
@@ -85,8 +88,12 @@ def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+KINDS = ("xsd", "example", "standard")
+_SUFFIX = {"xsd": "xsd", "example": "xml", "standard": "pdf"}
+
+
 def _path(kind: str, name: str, root: Path | None = None) -> Path:
-    return (root or cache_dir()) / kind / f"{name}.{'xsd' if kind == 'xsd' else 'xml'}"
+    return (root or cache_dir()) / kind / f"{name}.{_SUFFIX[kind]}"
 
 
 def _write(path: Path, data: bytes) -> None:
@@ -113,19 +120,24 @@ def _download(url: str) -> bytes:
 def _unpack(pkg: Package, data: bytes, root: Path | None) -> list[Path]:
     if _sha256(data) != pkg.sha256:
         raise SourceError(
-            f"{pkg.zip_name} ({pkg.id}) does not match its recorded SHA-256; CICPA may have reissued it "
+            f"{pkg.file_name} ({pkg.id}) does not match its recorded SHA-256; CICPA may have reissued it "
             f"(see {pkg.notice}). This normata release only uses the files it was checked against."
         )
+    if not pkg.files[0].member:  # the package is the file
+        (f,) = pkg.files
+        p = _path(pkg.kind, f.name, root)
+        _write(p, data)
+        return [p]
     out = []
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         by_base = {PurePosixPath(i.filename).name.upper(): i for i in z.infolist()}
         for f in pkg.files:
             info = by_base.get(PurePosixPath(f.member).name.upper())
             if info is None:
-                raise SourceError(f"{pkg.zip_name} has no {f.member}")
+                raise SourceError(f"{pkg.file_name} has no {f.member}")
             body = z.read(info)
             if _sha256(body) != f.sha256:
-                raise SourceError(f"{f.member} in {pkg.zip_name} does not match its recorded SHA-256")
+                raise SourceError(f"{f.member} in {pkg.file_name} does not match its recorded SHA-256")
             p = _path(pkg.kind, f.name, root)
             _write(p, body)
             out.append(p)
@@ -144,7 +156,7 @@ def fetch(
         if all(_cached(pkg.kind, f, root) for f in pkg.files):
             continue
         if from_dir is not None:
-            local = Path(from_dir) / pkg.zip_name
+            local = Path(from_dir) / pkg.file_name
             if not local.exists():
                 raise SourceError(f"{local} not found (download {pkg.url}, linked from {pkg.notice})")
             data = local.read_bytes()

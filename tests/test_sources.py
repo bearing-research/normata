@@ -62,6 +62,29 @@ def test_missing_from_cache(tmp_path, toy):
 
 def test_recorded_packages():
     pkgs = sources.packages()
-    assert {p.kind for p in pkgs} == {"xsd", "example"}
+    assert {p.kind for p in pkgs} == {"xsd", "example", "standard"}
     assert len(sources.names("xsd")) == 17
+    assert sources.names("standard") == [f"01{n:02d}" for n in range(1, 15)]
     assert all(p.url.startswith("https://www.cicpa.org.cn/") for p in pkgs)
+
+
+def test_single_file_package(tmp_path, monkeypatch):
+    """A standard's PDF is a package of its own, not a zip."""
+    body = b"%PDF-1.7 made up"
+    (tmp_path / "0199.pdf").write_bytes(body)
+    h = hashlib.sha256(body).hexdigest()
+    pkg = sources.Package(
+        "T/CICPA 0199",
+        "standard",
+        "https://example.invalid/notice.html",
+        "https://example.invalid/0199.pdf",
+        h,
+        (sources.OfficialFile("0199", "", h),),
+    )
+    monkeypatch.setattr(sources, "packages", lambda: (pkg,))
+    root = tmp_path / "cache"
+    assert [p.name for p in sources.fetch(("standard",), from_dir=tmp_path, root=root)] == ["0199.pdf"]
+    assert sources.read("standard", "0199", root) == body
+    (tmp_path / "0199.pdf").write_bytes(body + b" changed")
+    with pytest.raises(sources.SourceError, match="reissued"):
+        sources.fetch(("standard",), from_dir=tmp_path, root=tmp_path / "other")

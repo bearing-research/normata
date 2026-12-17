@@ -25,7 +25,7 @@ def test_foreign_keys_resolved():
     cols = [c for t in registry.load().tables.values() for c in t.columns if c.foreign_key]
     unresolved = [c for c in cols if c.ref_entity is None]
     assert len(cols) > 1000
-    assert len(unresolved) == 4
+    assert [c.element_id for c in unresolved] == ["011313001"]  # refers to any of ten tables
     assert all(c.ref_text for c in unresolved)
 
 

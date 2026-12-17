@@ -2,8 +2,8 @@
 and each table's columns in order with their keys.
 
 Only these facts are shipped (src/normata/data/), not the standards' prose. They were read from the published PDFs
-(tools/registry/) and are the text's side of every comparison with the XSDs. A column's foreign key names the entity
-and element it refers to where the text's wording could be resolved (tools/build_registry.py); ref_text keeps the
+(`normata build`, `normata.build`) and are the text's side of every comparison with the XSDs. A column's foreign key names the entity
+and element it refers to where the text's wording could be resolved (`normata.build`); ref_text keeps the
 text's own wording either way.
 """
 
@@ -109,6 +109,12 @@ class Registry:
 
     def standards_of(self, xsd: str) -> list[str]:
         return sorted({t.standard for (x, _), t in self.tables.items() if x == xsd})
+
+
+def data_text() -> dict[str, str]:
+    """The shipped element list's two files, as text."""
+    d = resources.files("normata.data")
+    return {n: d.joinpath(n).read_text(encoding="utf-8") for n in ("elements.csv", "tables.csv")}
 
 
 def _rows(name: str) -> list[dict[str, str]]:

@@ -40,7 +40,8 @@ them from the notices that issued them, checks each archive and each file agains
 `src/normata/data/sources.json`, and keeps them in a cache (`NORMATA_CACHE`, else the platform's cache directory).
 Every later read checks the hash again. If CICPA reissues a file, its hash no longer matches and normata refuses it
 until a release has been checked against the new one. Without internet access, download the six zip files by hand
-and run `normata fetch --from DIR`.
+and run `normata fetch --from DIR`. `normata fetch --kind standard` (or `--kind all`) also downloads the standards'
+fourteen PDFs the same way; only `normata build` needs them.
 
 | Notice | Standards | Files |
 |---|---|---|
@@ -142,15 +143,22 @@ Converters: tested on spreadsheets made up for the tests (two-row headers, merge
 credit columns, dates written several ways, amounts as text, a sheet per month). Not yet tried on real exports from accounting
 software.
 
-Not yet shown: that every key row of the standards was parsed (there is no independent count; 4 of 1,079 foreign
-keys could not be resolved to a table and are reported as not checked); anything about GB/T 24589.
+Not yet shown: that every key row of the standards was parsed (the build checks that each key table is numbered 1..n
+and names only elements of its table, but there is no independent count; one foreign key, 特定要素ID in 0113's
+电子发票特定要素映射表, refers to any of ten tables and is reported as not checked); anything about GB/T 24589.
 
-## How the element list was made
+## How the element list is made
 
-`tools/registry/` holds the scripts that read chapters 6 (element descriptions) and 7 (table structures) of each
-standard from `pdftotext -layout` output and compared them with the XSDs; `tools/build_registry.py` writes
-`src/normata/data/` from their output, leaving out the description prose and resolving each foreign key to the table
-and element it names. The standards' PDFs are not in this repository.
+`normata build` rebuilds it from the standards' PDFs (`normata fetch --kind all`) and the XSDs, with poppler's
+`pdftotext -layout`: chapter 6 gives each element's attributes (the 说明 prose is read past, never kept), chapter 7
+each table's elements in order and its keys, matched in order to the XSD's entities; each foreign key is resolved to
+the table and element the standard names (`src/normata/build.py` says how). `--output DIR` writes the two CSV files;
+`--check` compares them with the ones normata ships, and the tests run it when pdftotext is installed. The PDFs are
+not in this repository.
+
+Moving this into the package (17 December 2026) corrected 11 key rows that the first, one-off scripts had missed or
+left unresolved, where a name or a referred-to table wraps across lines in the PDF (0110, 0112, 0113, 0114) or a
+table is referred to under its 风控 heading (0108). All are now checked except 0113's 特定要素ID (above).
 
 ## Development
 

@@ -11,7 +11,7 @@ from typing import Annotated
 
 import typer
 
-from normata import policy, registry, report, sources, spec, validate, xsd
+from normata import build, policy, registry, report, sources, spec, validate, xsd
 
 app = typer.Typer(no_args_is_help=True, add_completion=False, help=__doc__)
 
@@ -25,6 +25,7 @@ class Output(StrEnum):
 class Kind(StrEnum):
     xsd = "xsd"
     example = "example"
+    standard = "standard"
     all = "all"
 
 
@@ -42,13 +43,18 @@ def _write(text: str, output: Path | None) -> None:
 
 @app.command()
 def fetch(
-    kind: Annotated[Kind, typer.Option(help="Which official files to fetch")] = Kind.all,
+    kind: Annotated[
+        Kind | None,
+        typer.Option(
+            help="Which official files to fetch (default: XSDs and examples; standard: the PDFs; all: every one)"
+        ),
+    ] = None,
     from_dir: Annotated[
-        Path | None, typer.Option("--from", help="Take the zip files from this directory instead of cicpa.org.cn")
+        Path | None, typer.Option("--from", help="Take the files from this directory instead of cicpa.org.cn")
     ] = None,
 ) -> None:
-    """Download CICPA's official XSDs and example files, check their SHA-256 and keep them in the cache."""
-    kinds = ("xsd", "example") if kind == Kind.all else (kind.value,)
+    """Download CICPA's official files, check their SHA-256 and keep them in the cache."""
+    kinds = {None: ("xsd", "example"), Kind.all: sources.KINDS}.get(kind) or (str(kind),)
     try:
         written = sources.fetch(kinds, from_dir)
     except sources.SourceError as e:
@@ -320,6 +326,37 @@ def xsd_type(f: xsd.Field) -> str:
         if v is not None
     ]
     return f.base + (f"[{','.join(facets)}]" if facets else "")
+
+
+@app.command("build")
+def build_cmd(
+    output: Annotated[
+        Path | None, typer.Option("--output", "-o", help="Write elements.csv and tables.csv into this directory")
+    ] = None,
+    check: Annotated[
+        bool, typer.Option(help="Compare with the element list this normata ships; exit 1 if different")
+    ] = False,
+) -> None:
+    """Rebuild the element list from the standards' PDFs and the XSDs (maintainers; needs `normata fetch --kind all`
+    and poppler's pdftotext)."""
+    if output is None and not check:
+        _fail("give --output DIR, --check, or both")
+    try:
+        elements, tables, unresolved = build.run()
+    except (build.BuildError, sources.SourceError) as e:
+        _fail(str(e))
+    if output is not None:
+        output.mkdir(parents=True, exist_ok=True)
+        (output / "elements.csv").write_text(elements, encoding="utf-8")
+        (output / "tables.csv").write_text(tables, encoding="utf-8")
+    n_el, n_col = elements.count("\n") - 1, tables.count("\n") - 1
+    typer.echo(f"{n_el} elements, {n_col} table columns, {unresolved} foreign keys not resolved")
+    if check:
+        shipped = registry.data_text()
+        differ = [n for n, got in (("elements.csv", elements), ("tables.csv", tables)) if shipped[n] != got]
+        if differ:
+            _fail(f"differs from the shipped element list: {', '.join(differ)}", 1)
+        typer.echo("same as the shipped element list")
 
 
 def main() -> None:

@@ -272,7 +272,7 @@ requires-dist = [
     { name = "lxml", specifier = ">=6.0" },
     { name = "pyarrow", marker = "extra == 'parquet'", specifier = ">=22" },
     { name = "pydantic", marker = "extra == 'convert'", specifier = ">=2.11" },
-    { name = "python-calamine", marker = "extra == 'convert'", specifier = ">=0.5" },
+    { name = "python-calamine", marker = "extra == 'convert'", specifier = ">=0.10" },
     { name = "typer", specifier = ">=0.20" },
 ]
 provides-extras = ["parquet", "convert"]
@@ -283,7 +283,7 @@ dev = [
     { name = "pyarrow", specifier = ">=22" },
     { name = "pydantic", specifier = ">=2.11" },
     { name = "pytest", specifier = ">=9.0" },
-    { name = "python-calamine", specifier = ">=0.5" },
+    { name = "python-calamine", specifier = ">=0.10" },
     { name = "ruff", specifier = ">=0.17" },
     { name = "ty", specifier = ">=1.0" },
     { name = "types-lxml", specifier = ">=2026.2.16" },

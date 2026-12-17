@@ -2864,7 +2864,7 @@ T/CICPA 0108,ECRC,RC_RCM_Login,设备登录日志表,12,010813011,,,,,,
 T/CICPA 0108,ECRC,RC_RCM_Login,设备登录日志表,13,010813012,,,,,,
 T/CICPA 0108,ECRC,RC_RCM_Login,设备登录日志表,14,010813013,,,,,,
 T/CICPA 0108,ECRC,RC_Browser,用户浏览日志表,1,010814001,1,,,,,
-T/CICPA 0108,ECRC,RC_Browser,用户浏览日志表,2,010813003,,1,,,,风控-设备登录日志 / 设备ID
+T/CICPA 0108,ECRC,RC_Browser,用户浏览日志表,2,010813003,,1,ECRC,RC_RCM_Login,010813003,风控-设备登录日志 / 设备ID
 T/CICPA 0108,ECRC,RC_Browser,用户浏览日志表,3,010105001,,1,BAS,BAS_Customer,010105001,公共基础-客户 / 客户ID
 T/CICPA 0108,ECRC,RC_Browser,用户浏览日志表,4,010814002,,,,,,
 T/CICPA 0108,ECRC,RC_Browser,用户浏览日志表,5,010814003,,,,,,
@@ -3055,7 +3055,7 @@ T/CICPA 0109,INVENTORY,INV_Aging,存货库龄表,15,010107011,,,,,,
 T/CICPA 0109,INVENTORY,INV_Aging,存货库龄表,16,010908004,,,,,,
 T/CICPA 0110,PPE,PPE_Type,固定资产类别设置表,1,011001001,1,,,,,
 T/CICPA 0110,PPE,PPE_Type,固定资产类别设置表,2,011001002,,,,,,
-T/CICPA 0110,PPE,PPE_Type,固定资产类别设置表,3,011001003,,1,,,,固定资产类别编码
+T/CICPA 0110,PPE,PPE_Type,固定资产类别设置表,3,011001003,,1,PPE,PPE_Type,011001001,固定资产-固定资产类别设置 / 固定资产类别编码
 T/CICPA 0110,PPE,PPE_Master,固定资产卡片表,1,011002001,1,,,,,
 T/CICPA 0110,PPE,PPE_Master,固定资产卡片表,2,011002002,,,,,,
 T/CICPA 0110,PPE,PPE_Master,固定资产卡片表,3,011002003,,,,,,
@@ -3482,7 +3482,7 @@ T/CICPA 0112,FUNDSBORROWINGS,Bank_Reconciliation_Statement,银行存款余额调
 T/CICPA 0112,FUNDSBORROWINGS,Bank_Reconciliation_Statement,银行存款余额调节表,31,010105046,,1,BAS,BAS_User,010104001,公共基础-用户 / 用户ID
 T/CICPA 0112,FUNDSBORROWINGS,Bank_Reconciliation_Statement,银行存款余额调节表,32,010107011,,,,,,
 T/CICPA 0112,FUNDSBORROWINGS,Bank_Reconciliation_Statement,银行存款余额调节表,33,010301011,,,,,,
-T/CICPA 0112,FUNDSBORROWINGS,Outstanding_Items_In_BRS,银行存款余额调节未达账项明细表,1,011206001,,,,,,
+T/CICPA 0112,FUNDSBORROWINGS,Outstanding_Items_In_BRS,银行存款余额调节未达账项明细表,1,011206001,,1,FUNDSBORROWINGS,Bank_Reconciliation_Statement,011206001,资金及借款-银行存款余额调节 / 银行存款余额调节ID
 T/CICPA 0112,FUNDSBORROWINGS,Outstanding_Items_In_BRS,银行存款余额调节未达账项明细表,2,011207001,1,,,,,
 T/CICPA 0112,FUNDSBORROWINGS,Outstanding_Items_In_BRS,银行存款余额调节未达账项明细表,3,011202001,,,,,,
 T/CICPA 0112,FUNDSBORROWINGS,Outstanding_Items_In_BRS,银行存款余额调节未达账项明细表,4,010421008,,,,,,
@@ -3664,7 +3664,7 @@ T/CICPA 0112,FUNDSBORROWINGS,Entrusted_Loan_Contract,委托贷款合同表,23,01
 T/CICPA 0112,FUNDSBORROWINGS,Entrusted_Loan_Contract,委托贷款合同表,24,011213008,,,,,,
 T/CICPA 0112,FUNDSBORROWINGS,Entrusted_Loan_Contract,委托贷款合同表,25,011213009,,,,,,
 T/CICPA 0112,FUNDSBORROWINGS,Entrusted_Loan_Contract,委托贷款合同表,26,011213010,,,,,,
-T/CICPA 0112,FUNDSBORROWINGS,EL_Disbursement_Details,委托贷款放款明细表,1,011213001,,,,,,
+T/CICPA 0112,FUNDSBORROWINGS,EL_Disbursement_Details,委托贷款放款明细表,1,011213001,,1,FUNDSBORROWINGS,Entrusted_Loan_Contract,011213001,资金及借款-委托贷款合同 / 委托贷款合同ID
 T/CICPA 0112,FUNDSBORROWINGS,EL_Disbursement_Details,委托贷款放款明细表,2,011213002,,,,,,
 T/CICPA 0112,FUNDSBORROWINGS,EL_Disbursement_Details,委托贷款放款明细表,3,011211001,1,,,,,
 T/CICPA 0112,FUNDSBORROWINGS,EL_Disbursement_Details,委托贷款放款明细表,4,011211002,,,,,,
@@ -3674,7 +3674,7 @@ T/CICPA 0112,FUNDSBORROWINGS,EL_Disbursement_Details,委托贷款放款明细表
 T/CICPA 0112,FUNDSBORROWINGS,EL_Disbursement_Details,委托贷款放款明细表,8,011211004,,,,,,
 T/CICPA 0112,FUNDSBORROWINGS,EL_Disbursement_Details,委托贷款放款明细表,9,011211005,,,,,,
 T/CICPA 0112,FUNDSBORROWINGS,EL_Disbursement_Details,委托贷款放款明细表,10,011213010,,,,,,
-T/CICPA 0112,FUNDSBORROWINGS,EL_Repayment_Details,委托贷款还款明细表,1,011213001,,,,,,
+T/CICPA 0112,FUNDSBORROWINGS,EL_Repayment_Details,委托贷款还款明细表,1,011213001,,1,FUNDSBORROWINGS,Entrusted_Loan_Contract,011213001,资金及借款-委托贷款合同 / 委托贷款合同ID
 T/CICPA 0112,FUNDSBORROWINGS,EL_Repayment_Details,委托贷款还款明细表,2,011213002,,,,,,
 T/CICPA 0112,FUNDSBORROWINGS,EL_Repayment_Details,委托贷款还款明细表,3,011212001,1,1,BANK,Bank_Transaction,010421017,银行流水-银行流水 / 交易流水号
 T/CICPA 0112,FUNDSBORROWINGS,EL_Repayment_Details,委托贷款还款明细表,4,011212002,,,,,,
@@ -3907,8 +3907,8 @@ T/CICPA 0113,TAX,Tax_Invoice_Specific_Railway_Passenger_Transport_Services,电�
 T/CICPA 0113,TAX,Tax_Invoice_Specific_Railway_Passenger_Transport_Services,电子发票特定要素铁路旅客运输服务表,12,011311004,,,,,,
 T/CICPA 0113,TAX,Tax_Invoice_Specific_Tax_On_Difference_Basis,电子发票特定要素差额征税表,1,011313001,1,,,,,
 T/CICPA 0113,TAX,Tax_Invoice_Specific_Tax_On_Difference_Basis,电子发票特定要素差额征税表,2,011312001,,,,,,
-T/CICPA 0113,TAX,Tax_Invoice_Specific_Mapping,电子发票特定要素映射表,1,011301013,1,1,,,,发票号码
-T/CICPA 0113,TAX,Tax_Invoice_Specific_Mapping,电子发票特定要素映射表,2,011313001,,,,,,
+T/CICPA 0113,TAX,Tax_Invoice_Specific_Mapping,电子发票特定要素映射表,1,011301013,1,1,TAX,Tax_Invoice_Header,011301013,税项-电子发票基本要素通用信息 / 发票号码
+T/CICPA 0113,TAX,Tax_Invoice_Specific_Mapping,电子发票特定要素映射表,2,011313001,1,1,,,,税项-电子发票特定要素建筑服务/电子发票特定要素不动产销售/电子发票特定要素不动产经营租赁服务/电子发票特定要素代收车船税/电子发票特定要素货物运输服务/电子发票特定要素旅客运输服务/电子发票特定要素通行费/电子发票特定要素航空旅客运输服务/电子发票特定要素铁路旅客运输服务/电子发票特定要素差额征税 / 特定要素ID
 T/CICPA 0113,TAX,Tax_Type,税项类型表,1,010118001,1,1,BAS,BAS_Tax,010118001,公共基础-税项 / 税项类型编码
 T/CICPA 0113,TAX,Tax_Type,税项类型表,2,011314001,,,,,,
 T/CICPA 0113,TAX,Tax_Type,税项类型表,3,011314002,,,,,,
@@ -4561,7 +4561,7 @@ T/CICPA 0114,LEASE,ROU_Type,使用权资产类别设置表,3,011405003,,,,,,
 T/CICPA 0114,LEASE,ROU_Master,使用权资产卡片表,1,011406001,1,,,,,
 T/CICPA 0114,LEASE,ROU_Master,使用权资产卡片表,2,011406002,,,,,,
 T/CICPA 0114,LEASE,ROU_Master,使用权资产卡片表,3,011406003,,,,,,
-T/CICPA 0114,LEASE,ROU_Master,使用权资产卡片表,4,011405001,,1,,,,使用权资产类别编码
+T/CICPA 0114,LEASE,ROU_Master,使用权资产卡片表,4,011405001,,1,LEASE,ROU_Type,011405001,租赁-使用权资产类别设置 / 使用权资产类别编码
 T/CICPA 0114,LEASE,ROU_Master,使用权资产卡片表,5,011406004,,,,,,
 T/CICPA 0114,LEASE,ROU_Master,使用权资产卡片表,6,011402001,,1,LEASE,Details_Of_Lease_In_Contract,011402001,租赁-租入合同明细 / 租入合同行ID
 T/CICPA 0114,LEASE,ROU_Master,使用权资产卡片表,7,011401014,,1,BAS,BAS_Supplier,010106001,公共基础-供应商 / 供应商ID
@@ -4590,8 +4590,8 @@ T/CICPA 0114,LEASE,ROU_Master,使用权资产卡片表,29,011406022,,,,,,
 T/CICPA 0114,LEASE,ROU_Master,使用权资产卡片表,30,011406023,,,,,,
 T/CICPA 0114,LEASE,ROU_Master,使用权资产卡片表,31,010205023,,1,BAS,BAS_Currency,010112001,公共基础-币种 / 币种编码
 T/CICPA 0114,LEASE,ROU_Master,使用权资产卡片表,32,011406024,,1,BAS,BAS_Chart_Of_Accounts,010107001,公共基础-会计科目 / 会计科目编号
-T/CICPA 0114,LEASE,ROU_Master,使用权资产卡片表,33,011406025,,,,,,
-T/CICPA 0114,LEASE,ROU_Master,使用权资产卡片表,34,011406026,,,,,,
+T/CICPA 0114,LEASE,ROU_Master,使用权资产卡片表,33,011406025,,1,BAS,BAS_Chart_Of_Accounts,010107001,公共基础-会计科目 / 会计科目编号
+T/CICPA 0114,LEASE,ROU_Master,使用权资产卡片表,34,011406026,,1,BAS,BAS_Chart_Of_Accounts,010107001,公共基础-会计科目 / 会计科目编号
 T/CICPA 0114,LEASE,ROU_Master,使用权资产卡片表,35,011406027,,1,BAS,BAS_Chart_Of_Accounts,010107001,公共基础-会计科目 / 会计科目编号
 T/CICPA 0114,LEASE,ROU_Master,使用权资产卡片表,36,011406028,,,,,,
 T/CICPA 0114,LEASE,ROU_Master,使用权资产卡片表,37,010105044,,1,BAS,BAS_User,010104001,公共基础-用户 / 用户ID
@@ -4616,7 +4616,7 @@ T/CICPA 0114,LEASE,ROU_Depreciation_Method,使用权资产折旧方法表,6,0101
 T/CICPA 0114,LEASE,ROU_Depreciation,使用权资产折旧表,1,011406001,1,1,LEASE,ROU_Master,011406001,租赁-使用权资产卡片 / 使用权资产ID
 T/CICPA 0114,LEASE,ROU_Depreciation,使用权资产折旧表,2,010108001,1,1,BAS,BAS_Accounting_Period,010108001,公共基础-会计期间 / 会计年度
 T/CICPA 0114,LEASE,ROU_Depreciation,使用权资产折旧表,3,010108002,1,1,BAS,BAS_Accounting_Period,010108002,公共基础-会计期间 / 会计期间
-T/CICPA 0114,LEASE,ROU_Depreciation,使用权资产折旧表,4,011408001,,,,,,
+T/CICPA 0114,LEASE,ROU_Depreciation,使用权资产折旧表,4,011408001,,1,LEASE,ROU_Depreciation_Method,011408001,租赁-使用权资产折旧方法 / 折旧方法ID
 T/CICPA 0114,LEASE,ROU_Depreciation,使用权资产折旧表,5,011408002,,,,,,
 T/CICPA 0114,LEASE,ROU_Depreciation,使用权资产折旧表,6,011409001,,,,,,
 T/CICPA 0114,LEASE,ROU_Depreciation,使用权资产折旧表,7,011406011,,,,,,

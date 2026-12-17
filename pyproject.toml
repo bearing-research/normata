@@ -17,7 +17,7 @@ dev = [
     "pyarrow>=22",
     "pydantic>=2.11",
     "pytest>=9.0",
-    "python-calamine>=0.5",
+    "python-calamine>=0.10",
     "ruff>=0.17",
     "ty>=1.0",
     "types-lxml>=2026.2.16",
@@ -37,13 +37,12 @@ parquet = [
 ]
 convert = [
     "pydantic>=2.11",
-    "python-calamine>=0.5",
+    "python-calamine>=0.10",
 ]
 
 [tool.ruff]
 line-length = 120
 target-version = "py312"
-extend-exclude = ["tools/registry"]
 
 [tool.ruff.lint]
 select = ["E9", "F", "B", "I", "UP"]
@@ -51,8 +50,6 @@ select = ["E9", "F", "B", "I", "UP"]
 [tool.ty.environment]
 python-version = "3.12"
 
-[tool.ty.src]
-exclude = ["tools/registry"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
