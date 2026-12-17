@@ -1,4 +1,3 @@
-import copy
 import csv
 import datetime as dt
 import json
@@ -124,9 +123,11 @@ def test_convert_messy_journal(tmp_path, journal):
 
 
 def test_line_numbers_across_sheets(journal):
-    m = copy.deepcopy(MAPPING)
-    m["tables"][0]["elements"]["Journal_Line_Number"]["line_number"]["per_sheet"] = False
-    res = apply.convert(mapping.Mapping.model_validate(m), [journal])
+    m = mapping.Mapping.model_validate(MAPPING)
+    numbering = m.tables[0].sources()["Journal_Line_Number"].line_number
+    assert numbering is not None
+    numbering.per_sheet = False
+    res = apply.convert(m, [journal])
     assert [v["Journal_Line_Number"] for _, v in res.rows[4:]] == ["3", "4"]
 
 
