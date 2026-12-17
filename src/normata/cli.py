@@ -222,6 +222,75 @@ def synth(
         _fail(str(e))
 
 
+@app.command()
+def convert(
+    mapping_file: Annotated[Path, typer.Argument(help="A mapping (JSON); `normata mapping-schema` describes it")],
+    files: Annotated[list[Path], typer.Argument(help="The spreadsheets (.xlsx .xls .xlsb .ods .csv)")],
+    output: Annotated[Path, typer.Option("--output", "-o", help="The XML file to write")],
+    lineage: Annotated[Path | None, typer.Option(help="Write each row's source cells here (CSV)")] = None,
+    force: Annotated[bool, typer.Option(help="Write the file even if some cells could not be read")] = False,
+) -> None:
+    """Convert spreadsheets to a CICPA XML file by a mapping, then validate it (needs normata[convert])."""
+    from pydantic import ValidationError
+
+    from normata import xmlfile
+    from normata.convert import apply, mapping, workbook
+
+    try:
+        m = mapping.load(mapping_file)
+        res = apply.convert(m, files)
+    except (ValidationError, apply.MappingError, workbook.UnreadableWorkbook, sources.SourceError, OSError) as e:
+        _fail(str(e))
+    typer.echo(f"{len(res.rows)} rows read, {len(res.skipped)} rows skipped, {len(res.issues)} cells not read")
+    for i in res.issues[:50]:
+        typer.echo(f"  {i.ref} {i.entity}.{i.element}: {i.message}")
+    if len(res.issues) > 50:
+        typer.echo(f"  … {len(res.issues) - 50} more")
+    if res.issues and not force:
+        _fail("nothing written: correct the mapping or the cells, or use --force", 1)
+    try:
+        apply.write(res, output)
+    except (xmlfile.WriteError, OSError) as e:
+        _fail(str(e))
+    if lineage is not None:
+        with open(lineage, "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["entity", "row", "source"])
+            w.writerows(res.lineage)
+    r = validate.validate([output])
+    typer.echo(f"{output}: " + report.as_text(r).splitlines()[0])
+    if not r.conforms:
+        raise typer.Exit(1)
+
+
+@app.command("mapping-schema")
+def mapping_schema() -> None:
+    """Print the JSON Schema of a conversion mapping."""
+    from normata.convert import mapping
+
+    sys.stdout.write(mapping.json_schema() + "\n")
+
+
+@app.command()
+def sheets(
+    file: Annotated[Path, typer.Argument(help="A spreadsheet")],
+    rows: Annotated[int, typer.Option(help="Rows shown per sheet")] = 8,
+) -> None:
+    """Show each sheet's first rows with column letters, to help write a mapping (needs normata[convert])."""
+    from normata.convert import workbook
+
+    try:
+        book = workbook.read(str(file))
+    except workbook.UnreadableWorkbook as e:
+        _fail(str(e))
+    for s in book.sheets:
+        typer.echo(f"== {s.name} ({s.height} rows, {s.width} columns)")
+        typer.echo("      " + " | ".join(workbook.col_letter(i) for i in range(s.width)))
+        for r in range(1, min(rows, s.height) + 1):
+            cells = ["" if v is None else str(v) for v in s.rows[r - 1]]
+            typer.echo(f"{r:5} " + " | ".join(cells))
+
+
 def xsd_type(f: xsd.Field) -> str:
     facets = [
         f"{k}={v}"

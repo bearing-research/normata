@@ -62,6 +62,9 @@ normata show GL_Trial_Balance         # an entity's elements: XSD type, the text
 normata show 010107001                # an element, and the tables that use it
 normata to-parquet GL.xml -o gl/      # one typed Parquet file per entity (pip install 'normata[parquet]')
 normata from-parquet gl/ --format GL -o GL.xml
+normata sheets ledger.xlsx            # each sheet's first rows with column letters (pip install 'normata[convert]')
+normata mapping-schema                # the JSON Schema of a conversion mapping
+normata convert map.json ledger.xlsx -o GL.xml --lineage cells.csv
 ```
 
 From Python, `normata.xmlfile.read` streams a file's rows and `normata.xmlfile.write` writes rows (str, int,
@@ -80,6 +83,16 @@ Parquet is a working copy for analysis; the XML stays the normative form. Column
 its digits, dates, times, timestamps without time zone, booleans), and each column's metadata carries the element's
 identifier and Chinese name. A value its type cannot hold (a time zone, more than six decimal places of a second)
 stops the conversion, naming the row and element.
+
+`normata convert` turns the spreadsheets a client actually sends (xlsx, xls, xlsb, ods, csv) into a CICPA file by a
+mapping, a JSON file that says, for each entity, which file and sheets hold its rows, where the header is (one or two
+rows, merged cells included), which rows to skip (subtotals, carried-forward lines), and where each element comes
+from: a column by header or letter, a template of several columns, a constant, a debit and a credit column (amount,
+signed amount or side), or a line number within a group such as a voucher. Values are read by rule, never guessed: a
+cell that cannot be read as its element's type is reported with its file, sheet and cell, and no file is written
+unless `--force`. The output is then validated like any other file. `--lineage` writes the source cells of every
+value. A mapping is written once per software layout, by a person or an agent (`normata mapping-schema` describes
+it).
 
 ## How a file is checked
 
@@ -118,7 +131,9 @@ normata's own checks find an error exactly when lxml finds the file invalid.
 Synthetic files: generated for all 17 formats together they conform with no warnings, and each broken copy
 produces exactly the findings its manifest lists (checked for several seeds and sizes in the tests).
 
-Next: converters from the spreadsheets clients actually send.
+Converters: tested on spreadsheets made up for the tests (two-row headers, merged cells, subtotal rows, debit and
+credit columns, dates written several ways, amounts as text, a sheet per month). Not yet tried on real exports from accounting
+software.
 
 Not yet shown: that every key row of the standards was parsed (there is no independent count; 4 of 1,079 foreign
 keys could not be resolved to a table and are reported as not checked); anything about GB/T 24589.

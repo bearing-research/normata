@@ -5,8 +5,8 @@ Read this before changing anything.
 ## What this is
 
 Tools for the CICPA audit data standards T/CICPA 0101–0114: the element list, fetching the official XSDs and examples
-by hash, a validator with a report by entity, row and element, and (coming) a writer, Parquet output, synthetic test
-files and converters from spreadsheets.
+by hash, a validator with a report by entity, row and element, a reader and writer, Parquet both ways, synthetic
+conforming and broken test files, and converters from spreadsheets by a mapping (`normata.convert`).
 
 ## Rules
 
