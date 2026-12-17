@@ -54,10 +54,5 @@ python-version = "3.12"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["official: needs CICPA's official XSD and example files (downloaded once into the cache)"]
-filterwarnings = [
-    "error::DeprecationWarning",
-    "error::PendingDeprecationWarning",
-    "error::FutureWarning",
-    "error::ResourceWarning",
-    "error::pytest.PytestUnraisableExceptionWarning",
-]
+# every warning fails the test: fix it, never filter it out
+filterwarnings = ["error"]

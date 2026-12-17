@@ -30,5 +30,5 @@ conforming and broken test files, and converters from spreadsheets by a mapping 
 
 Python ≥ 3.12, uv (`uv.lock` committed), Typer for the command line, lxml for XML. All linting through pre-commit
 (ruff, ruff-format, ty); keep the hook revs equal to `uv.lock`. Absolute imports. Specific exception types, never a
-bare `Exception`. Tests fail on deprecation and resource warnings: fix them. Code, comments and docs in English;
+bare `Exception`. Tests fail on any warning: fix it, never filter it out. Code, comments and docs in English;
 element names in Chinese where the standards give them.
