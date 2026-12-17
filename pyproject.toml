@@ -1,0 +1,53 @@
+[project]
+name = "normata"
+version = "0.0.1"
+description = "Read, validate, write and convert files under the CICPA audit data standards (T/CICPA 0101-0114)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+    "lxml>=6.0",
+    "typer>=0.20",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.4",
+    "pytest>=9.0",
+    "ruff>=0.17",
+    "ty>=1.0",
+    "types-lxml>=2026.2.16",
+]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[project.scripts]
+normata = "normata.cli:main"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["tools/registry"]
+
+[tool.ruff.lint]
+select = ["E9", "F", "B", "I", "UP"]
+
+[tool.ty.environment]
+python-version = "3.12"
+
+[tool.ty.src]
+exclude = ["tools/registry"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["official: needs CICPA's official XSD and example files (downloaded once into the cache)"]
+filterwarnings = [
+    "error::DeprecationWarning",
+    "error::PendingDeprecationWarning",
+    "error::FutureWarning",
+    "error::ResourceWarning",
+    "error::pytest.PytestUnraisableExceptionWarning",
+]

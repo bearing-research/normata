@@ -1,1 +1,122 @@
 # normata
+
+Open-source tools for the Chinese audit data standards *注册会计师审计数据规范* (T/CICPA 0101–0114): read files in
+the standards' XML formats, check them, and say exactly where they fall short, row by row and element by element.
+
+normata is an independent project. It is **not affiliated with, endorsed by or maintained by the Chinese Institute of
+Certified Public Accountants (CICPA)**. The standards and their files are CICPA's; for the authoritative text, read
+the standards themselves on [cicpa.org.cn](https://www.cicpa.org.cn/).
+
+## What it covers
+
+| Standard | Title | XML format (XSD) |
+|---|---|---|
+| T/CICPA 0101 | 公共基础 | BAS |
+| T/CICPA 0102 | 总账 | GL |
+| T/CICPA 0103 | 销售 | SALE |
+| T/CICPA 0104 | 银行流水 | BANK |
+| T/CICPA 0105 | 采购 | PURCHASE |
+| T/CICPA 0106 | 应收 | RECEIVABLE |
+| T/CICPA 0107 | 应付 | PAYABLE |
+| T/CICPA 0108 | 电子商务 | ECBAS, ECSALE, ECBANK, ECRC |
+| T/CICPA 0109 | 存货 | INVENTORY |
+| T/CICPA 0110 | 固定资产 | PPE |
+| T/CICPA 0111 | 员工薪酬 | PAYROLL |
+| T/CICPA 0112 | 资金及借款 | FUNDSBORROWINGS |
+| T/CICPA 0113 | 税项 | TAX |
+| T/CICPA 0114 | 租赁 | LEASE |
+
+GB/T 24589 (财经信息技术 会计核算软件数据接口) is not covered yet.
+
+### What normata ships, and what it downloads
+
+normata ships the **element list** only: each data element's identifier, Chinese and English name, data type,
+representation, 必选/可选 and source, and each table's columns in order with their primary and foreign keys
+(2,457 elements, 265 tables, in `src/normata/data/`). It does not reproduce the standards' prose (the 说明 of each
+element, or any other text).
+
+CICPA's official XSDs (文件输出格式) and example files (实例) are not in this repository. `normata fetch` downloads
+them from the notices that issued them, checks each archive and each file against the SHA-256 recorded in
+`src/normata/data/sources.json`, and keeps them in a cache (`NORMATA_CACHE`, else the platform's cache directory).
+Every later read checks the hash again. If CICPA reissues a file, its hash no longer matches and normata refuses it
+until a release has been checked against the new one. Without internet access, download the six zip files by hand
+and run `normata fetch --from DIR`.
+
+| Notice | Standards | Files |
+|---|---|---|
+| [2023](https://www.cicpa.org.cn/xxfb/tzgg/202303/t20230327_64020.html) | 0101–0104 | BAS, GL, SALE, BANK |
+| [2024](https://www.cicpa.org.cn/xxfb/tzgg/202412/t20241210_65178.html) | 0105–0108 | PURCHASE, RECEIVABLE, PAYABLE, ECBAS, ECSALE, ECBANK, ECRC |
+| [2026](https://www.cicpa.org.cn/xxfb/tzgg/202610/t20261010_66113.html) | 0109–0114 | INVENTORY, PPE, PAYROLL, FUNDSBORROWINGS, TAX, LEASE |
+
+## Install and use
+
+Python 3.12 or later.
+
+```
+uv tool install git+https://github.com/bearing-research/normata   # or: pip install from a clone
+normata fetch                         # the official XSDs and examples, checked by hash
+normata validate GL.xml BAS.xml       # a conformance report; exit status 1 if any error
+normata validate GL.xml -f json -o report.json
+normata conflicts SALE                # where the standard's text and its XSD disagree
+normata show GL_Trial_Balance         # an entity's elements: XSD type, the text's element, keys
+normata show 010107001                # an element, and the tables that use it
+```
+
+## How a file is checked
+
+**The XSD decides.** A file conforms when it follows the official XSD; every breach is an **error**. normata checks
+everything the XSD requires while it reads the file, so files of any size fit in memory: the root element and its
+namespace, the order of the entities, each row's elements (missing, unexpected, repeated, out of order), `xsi:nil`,
+and each value's type, length, total digits and decimal places. It then validates the whole file with lxml against
+the same XSD (`--no-lxml` skips this for very large files); an lxml error on a line where normata found none is
+reported as it stands (code `xsd`), so a gap in normata's own checks cannot pass a file the XSD rejects.
+
+**The standard's text adds warnings.** The text and the XSDs do not always agree (`normata conflicts` lists 363
+differences). Where the text asks for more than the XSD, the report says so as a **warning**, naming both:
+
+- `required`: the element is 必选 in the text but empty or nil (an XSD string with minLength 0 accepts an empty
+  value; 162 elements are 必选 in the text but nillable in the XSD, or the other way round);
+- `length`, `digits`, `fraction`: the value fits the XSD but not the text's representation (for example 备注
+  Remarks is C..25 in the text and maxLength 500 in the XSDs);
+- `duplicate-key`: a row repeats another's primary key (keys are in the text only);
+- `foreign-key`: a value has no row to refer to among the files given (validate related files together; a key whose
+  target is in none of them is listed as not checked).
+
+Where the two differ in kind, such as a time written `YYYYMMDDThhmmss` in the text and `xs:time` in the XSD, the
+value is checked against the XSD alone and the difference is listed once as a note (`--notes`).
+
+Each finding carries the file, line, entity, row number (among that entity's rows), element name and identifier, the
+value and the row's primary key. Counts cover every finding; the report keeps the first 20 of each kind per element
+(`--examples`).
+
+## Status
+
+Built: the element list, fetching the official files by hash, the validator and its report (text, JSON, CSV), and
+the conflict list. Tested on CICPA's 17 example files (all conform) and on 200 random breakages of them, where
+normata's own checks find an error exactly when lxml finds the file invalid.
+
+Next: writing files from rows, Parquet output, synthetic conforming and deliberately broken test files, and
+converters from the spreadsheets clients actually send.
+
+Not yet shown: that every key row of the standards was parsed (there is no independent count; 4 of 1,079 foreign
+keys could not be resolved to a table and are reported as not checked); anything about GB/T 24589.
+
+## How the element list was made
+
+`tools/registry/` holds the scripts that read chapters 6 (element descriptions) and 7 (table structures) of each
+standard from `pdftotext -layout` output and compared them with the XSDs; `tools/build_registry.py` writes
+`src/normata/data/` from their output, leaving out the description prose and resolving each foreign key to the table
+and element it names. The standards' PDFs are not in this repository.
+
+## Development
+
+```
+uv sync
+uv run pre-commit install            # ruff, ruff-format, ty and file checks on every commit
+uv run normata fetch                 # the tests need the official files
+uv run pytest
+```
+
+## Licence
+
+Apache-2.0, for normata's code. The standards, their XSDs and example files remain CICPA's.

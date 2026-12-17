@@ -1,0 +1,179 @@
+"""normata: read, validate, write and convert files in the CICPA audit data formats (T/CICPA 0101–0114)."""
+
+from __future__ import annotations
+
+import csv
+import io
+import sys
+from enum import StrEnum
+from pathlib import Path
+from typing import Annotated
+
+import typer
+
+from normata import registry, report, sources, spec, validate, xsd
+
+app = typer.Typer(no_args_is_help=True, add_completion=False, help=__doc__)
+
+
+class Output(StrEnum):
+    text = "text"
+    json = "json"
+    csv = "csv"
+
+
+class Kind(StrEnum):
+    xsd = "xsd"
+    example = "example"
+    all = "all"
+
+
+def _fail(msg: str, code: int = 2) -> None:
+    typer.echo(f"normata: {msg}", err=True)
+    raise typer.Exit(code)
+
+
+def _write(text: str, output: Path | None) -> None:
+    if output is None:
+        sys.stdout.write(text)
+    else:
+        output.write_text(text, encoding="utf-8")
+
+
+@app.command()
+def fetch(
+    kind: Annotated[Kind, typer.Option(help="Which official files to fetch")] = Kind.all,
+    from_dir: Annotated[
+        Path | None, typer.Option("--from", help="Take the zip files from this directory instead of cicpa.org.cn")
+    ] = None,
+) -> None:
+    """Download CICPA's official XSDs and example files, check their SHA-256 and keep them in the cache."""
+    kinds = ("xsd", "example") if kind == Kind.all else (kind.value,)
+    try:
+        written = sources.fetch(kinds, from_dir)
+    except sources.SourceError as e:
+        _fail(str(e))
+    typer.echo(f"{len(written)} files written to {sources.cache_dir()}" if written else "cache already complete")
+
+
+@app.command("validate")
+def validate_cmd(
+    files: Annotated[
+        list[Path], typer.Argument(help="XML files in a CICPA format; foreign keys are checked across them")
+    ],
+    output_format: Annotated[Output, typer.Option("--format", "-f")] = Output.text,
+    output: Annotated[Path | None, typer.Option("--output", "-o", help="Write the report here")] = None,
+    examples: Annotated[int, typer.Option(help="Findings kept per entity, element and code")] = 20,
+    lxml: Annotated[bool, typer.Option(help="Also validate each whole file with lxml against the XSD")] = True,
+    notes: Annotated[bool, typer.Option(help="List the text-versus-XSD notes in the text report")] = False,
+) -> None:
+    """Check files against the official XSD (errors) and the standard text (warnings). Exit 1 if any error."""
+    for f in files:
+        if not f.is_file():
+            _fail(f"{f}: no such file")
+    try:
+        r = validate.validate(files, examples=examples, lxml_check=lxml)
+    except sources.SourceError as e:
+        _fail(str(e))
+    text = {
+        Output.text: lambda: report.as_text(r, notes),
+        Output.json: lambda: report.as_json(r),
+        Output.csv: lambda: report.as_csv(r),
+    }[output_format]()
+    _write(text, output)
+    if not r.conforms:
+        raise typer.Exit(1)
+
+
+@app.command()
+def conflicts(
+    formats: Annotated[list[str] | None, typer.Argument(help="File formats (GL, BAS, …); all if none")] = None,
+    output_format: Annotated[Output, typer.Option("--format", "-f")] = Output.text,
+) -> None:
+    """List where the standards' text and their XSDs disagree (names, 必选 versus nillable, types, lengths)."""
+    names = [n.upper() for n in formats] if formats else sources.names("xsd")
+    try:
+        rows = [c for n in names for c in spec.conflicts(n)]
+    except sources.SourceError as e:
+        _fail(str(e))
+    if output_format == Output.csv:
+        out = io.StringIO()
+        w = csv.writer(out, lineterminator="\n")
+        w.writerow(["xsd", "entity", "field", "element_id", "kind", "text", "xsd_says"])
+        for c in rows:
+            w.writerow([c.xsd, c.entity, c.field or "", c.element_id or "", c.kind, c.text, c.xsd_says])
+        sys.stdout.write(out.getvalue())
+    elif output_format == Output.json:
+        import json
+
+        sys.stdout.write(json.dumps([c.__dict__ for c in rows], ensure_ascii=False, indent=2) + "\n")
+    else:
+        for c in rows:
+            typer.echo(
+                f"{c.xsd} {c.entity}.{c.field or '-'} [{c.element_id or '-'}] {c.kind}: "
+                f"text {c.text} / XSD {c.xsd_says}"
+            )
+        typer.echo(f"{len(rows)} differences")
+
+
+@app.command()
+def show(
+    what: Annotated[str, typer.Argument(help="An element id (010107001), an English name, or a format (GL) or entity")],
+) -> None:
+    """Show an element, an entity's columns or a format's entities, from the element list and (if fetched) the XSD."""
+    reg = registry.load()
+    if what in reg.elements:
+        e = reg.elements[what]
+        typer.echo(f"{e.id} {e.zh} {e.en}: {e.type} {e.repr}, {e.constraint_text}, {e.source}, {e.standard}")
+        for t in reg.tables.values():
+            if any(c.element_id == what for c in t.columns):
+                typer.echo(f"  in {t.xsd} {t.entity} ({t.caption})")
+        return
+    by_en = [e for e in reg.elements.values() if e.en.lower() == what.lower()]
+    if by_en:
+        for e in by_en:
+            typer.echo(f"{e.id} {e.zh} {e.en}: {e.type} {e.repr}, {e.constraint_text}, {e.standard}")
+        return
+    if what.upper() in reg.xsds():
+        for (x, ent), t in reg.tables.items():
+            if x == what.upper():
+                typer.echo(f"{ent} ({t.caption}, {t.standard}): {len(t.columns)} columns")
+        return
+    tables = [t for t in reg.tables.values() if t.entity == what]
+    if not tables:
+        _fail(f"nothing named {what}")
+    for t in tables:
+        typer.echo(f"{t.xsd} {t.entity} ({t.caption}, {t.standard})")
+        try:
+            sp = spec.entity(t.xsd, t.entity)
+        except sources.SourceError:
+            for c in t.columns:
+                e = reg.elements.get(c.element_id)
+                typer.echo(f"  {c.position:3} {c.element_id} {e.en if e else '?'}{' PK' if c.primary_key else ''}")
+            continue
+        for b in sp.bindings:
+            f, e = b.field, b.element
+            flags = " PK" if f.name in sp.primary_key else ""
+            fk = next((k for k in sp.foreign_keys if k.field == f.name), None)
+            if fk:
+                flags += f" FK→{fk.ref_entity}.{fk.ref_field}" if fk.ref_entity else f" FK→({fk.ref_text})"
+            text = f"{e.id} {e.zh} {e.repr} {'必选' if b.required else '可选'}" if e else "(not in the text)"
+            typer.echo(f"  {f.name}: {xsd_type(f)}{' nillable' if f.nillable else ''} | {text}{flags}")
+
+
+def xsd_type(f: xsd.Field) -> str:
+    facets = [
+        f"{k}={v}"
+        for k, v in (
+            ("length", f.length),
+            ("max", f.max_length),
+            ("digits", f.total_digits),
+            ("fraction", f.fraction_digits),
+        )
+        if v is not None
+    ]
+    return f.base + (f"[{','.join(facets)}]" if facets else "")
+
+
+def main() -> None:
+    app()
