@@ -73,6 +73,7 @@ class Report:
     notes: list[Finding] = field(default_factory=list)
     counts: dict[tuple[str, str, str], Count] = field(default_factory=dict)  # (file, entity, element)
     policy: Policy = DEFAULT
+    errata: bool = False  # checked against normata's errata, not the published standards and XSDs
 
     @property
     def errors(self) -> int:
@@ -91,6 +92,7 @@ class Report:
         return {
             "conforms": self.conforms,
             "policy": self.policy.describe(),
+            "errata": self.errata,
             "errors": self.errors,
             "warnings": self.warnings,
             "files": [asdict(f) for f in self.files],
@@ -141,11 +143,12 @@ class _Keys:
 
 
 class Validator:
-    def __init__(self, examples: int = 20, lxml_check: bool = True, policy: Policy = DEFAULT):
+    def __init__(self, examples: int = 20, lxml_check: bool = True, policy: Policy = DEFAULT, use_errata: bool = False):
         self.examples = examples
         self.lxml_check = lxml_check
         self.policy = policy
-        self.report = Report(policy=policy)
+        self.src = spec.source(use_errata)
+        self.report = Report(policy=policy, errata=use_errata)
         self._kept: collections.Counter = collections.Counter()
         self._keys = _Keys()
         self._noted: set[tuple[str, str]] = set()
@@ -437,7 +440,7 @@ class Validator:
         if (sp.xsd, sp.entity) in self._noted:
             return
         self._noted.add((sp.xsd, sp.entity))
-        for c in spec.conflicts_of(sp.xsd, sp.entity):
+        for c in spec.conflicts_of(sp.xsd, sp.entity, self.src):
             self._note(
                 Finding(
                     NOTE,
@@ -479,8 +482,8 @@ class Validator:
         """For each referred-to entity name, the fields whose values foreign keys look up."""
         out: dict[str, set[tuple[str, str]]] = collections.defaultdict(set)
         for name in sources.names("xsd"):
-            for ent in xsd.official(name).order:
-                for fk in spec.entity(name, ent).foreign_keys:
+            for ent in self.src.schema(name).order:
+                for fk in spec.entity(name, ent, self.src).foreign_keys:
                     if fk.ref_entity and fk.ref_field:
                         out[fk.ref_entity].add((fk.ref_entity, fk.ref_field))
         return out
@@ -493,10 +496,10 @@ class Validator:
         known = set(sources.names("xsd"))
 
         def schema_for(root: str) -> xsd.Schema | None:
-            return xsd.official(root) if root in known else None
+            return self.src.schema(root) if root in known else None
 
         for schema, row in self._rows(path, res, schema_for):
-            sp = spec.entity(schema.name, row.entity)
+            sp = spec.entity(schema.name, row.entity, self.src)
             self._notes_for(sp, str(path))
             res.rows[row.entity] = res.rows.get(row.entity, 0) + 1
             self._keys.present.add(row.entity)
@@ -510,7 +513,7 @@ class Validator:
             self._lxml(path, res, set(self._error_lines), spans)
 
     def _lxml(self, path: Path, res: FileResult, error_lines: set[int], spans: list[tuple[int, int]]) -> None:
-        schema = xsd.official_validator(res.format or "")
+        schema = self.src.validator(res.format or "")
         try:
             doc = etree.parse(
                 str(path), etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False, huge_tree=True)
@@ -537,7 +540,7 @@ class Validator:
             eid = next(
                 (
                     b.element.id
-                    for b in (spec.entity(fmt, ent).bindings if fmt else ())
+                    for b in (spec.entity(fmt, ent, self.src).bindings if fmt else ())
                     if b.field.name == fld and b.element is not None
                 ),
                 None,
@@ -577,6 +580,12 @@ class Validator:
 
 
 def validate(
-    paths: Iterable[str | Path], examples: int = 20, lxml_check: bool = True, policy: Policy = DEFAULT
+    paths: Iterable[str | Path],
+    examples: int = 20,
+    lxml_check: bool = True,
+    policy: Policy = DEFAULT,
+    use_errata: bool = False,
 ) -> Report:
-    return Validator(examples, lxml_check, policy).validate(paths)
+    """Validate files together. use_errata: check against normata's proposed corrections (normata.errata) instead of
+    the standards and XSDs as published."""
+    return Validator(examples, lxml_check, policy, use_errata).validate(paths)

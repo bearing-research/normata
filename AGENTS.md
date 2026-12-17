@@ -27,6 +27,8 @@ conforming and broken test files, and converters from spreadsheets by a mapping 
    source is right and expects to change this, so it is a policy (`src/normata/policy.py`, `--decides`, `--set`), not
    part of the checks: every finding keeps its basis (`xsd` or `text`), and no check may decide its own severity.
    Keep normata's own checks in agreement with lxml (`tests/test_validate.py::test_agrees_with_lxml`).
+   normata's proposed corrections (`src/normata/data/errata.json`, `src/normata/errata.py`) apply only with
+   `--errata` (owner, 17 December 2026): never make them the default, and never present them as CICPA's.
 4. **Not affiliated with CICPA.** Keep the README's statement.
 5. **Be exact about what has been shown.** Mark anything not tested on real files as such.
 

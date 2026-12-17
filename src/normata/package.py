@@ -109,14 +109,14 @@ def _column(c: registry.Column) -> dict:
     return out
 
 
-def make(reg: Registry) -> dict:
-    """The package descriptor for an element list, joined with the official XSDs (which must be in the cache)."""
+def make(reg: Registry, src: spec.Source = spec.OFFICIAL) -> dict:
+    """The package descriptor for an element list, joined with the XSDs (official ones must be in the cache)."""
     formats, resources = [], []
     for fmt in sources.names("xsd"):
-        schema = xsd.official(fmt)
+        schema = src.schema(fmt)
         formats.append({"name": fmt, "namespace": schema.namespace, "standards": reg.standards_of(fmt)})
         for ent in schema.order:
-            sp = spec.entity_of(reg, fmt, ent)
+            sp = spec.entity_of(reg, fmt, ent, src)
             ts: dict = {"fields": [_field(b) for b in sp.bindings], "missingValues": []}
             if sp.primary_key:
                 ts["primaryKey"] = list(sp.primary_key)
@@ -147,7 +147,7 @@ def make(reg: Registry) -> dict:
                     "cicpa:columns": [_column(c) for c in table.columns],
                 }
             resources.append(res)
-    return {
+    out = {
         "$schema": PROFILE,
         "name": "cicpa-audit-data",
         "title": "CICPA audit data standards T/CICPA 0101-0114: element list",
@@ -160,6 +160,13 @@ def make(reg: Registry) -> dict:
         "cicpa:elements": [_element(e) for _, e in sorted(reg.elements.items())],
         "resources": resources,
     }
+    if src is not spec.OFFICIAL:
+        out["name"] += "-errata"
+        out["description"] += (
+            " With normata's proposed corrections (errata) applied: these are not CICPA's and have not been reviewed "
+            "by CICPA."
+        )
+    return out
 
 
 def dumps(descriptor: dict) -> str:
@@ -167,6 +174,15 @@ def dumps(descriptor: dict) -> str:
 
 
 # -- reading the shipped package ------------------------------------------------------------------------------------
+
+
+@functools.cache
+def descriptor(use_errata: bool = False) -> dict:
+    """The shipped package, or (use_errata) the package made from the element list and XSDs with normata's errata
+    applied, which needs the official XSDs in the cache."""
+    if not use_errata:
+        return registry.descriptor()
+    return make(spec.ERRATA.element_list(), spec.ERRATA)
 
 
 def formats(d: dict | None = None) -> list[str]:
@@ -206,13 +222,13 @@ def _schema(fmt: str, d: dict) -> xsd.Schema:
 
 
 @functools.cache
-def schema(fmt: str) -> xsd.Schema:
-    """A format as the shipped package describes it, in the shape normata reads official XSDs into."""
-    return _schema(fmt, registry.descriptor())
+def schema(fmt: str, use_errata: bool = False) -> xsd.Schema:
+    """A format as the package describes it, in the shape normata reads official XSDs into."""
+    return _schema(fmt, descriptor(use_errata))
 
 
-def resource(fmt: str, entity: str) -> dict:
-    for r in resources_of(fmt):
+def resource(fmt: str, entity: str, use_errata: bool = False) -> dict:
+    for r in resources_of(fmt, descriptor(use_errata)):
         if r["cicpa:entity"] == entity:
             return r
     raise PackageError(f"{fmt} has no entity {entity!r}")

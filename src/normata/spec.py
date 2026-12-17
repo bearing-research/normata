@@ -11,9 +11,12 @@ from __future__ import annotations
 
 import functools
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 
-from normata import registry, xsd
+from lxml import etree
+
+from normata import errata, registry, xsd
 from normata.registry import Column, Element, Registry
 from normata.values import comparable
 
@@ -22,6 +25,25 @@ from normata.values import comparable
 # the elements they repeat.
 SEGMENT_LEVELS = re.compile(r"(Segment_Reference_Level|Business_Segment_Code)_\d+")
 SEGMENT_ELEMENTS = {"Segment_Reference_Level": "010101004", "Business_Segment_Code": "010101001"}
+
+
+@dataclass(frozen=True)
+class Source:
+    """What a file is checked against: the element list and the XSDs, as published or with normata's errata."""
+
+    name: str  # official or errata
+    element_list: Callable[[], Registry]
+    schema: Callable[[str], xsd.Schema]
+    validator: Callable[[str], etree.XMLSchema]
+    table_constraints: Callable[[], dict[tuple[str, str, str], bool]]
+
+
+OFFICIAL = Source("official", registry.load, xsd.official, xsd.official_validator, dict)
+ERRATA = Source("errata", errata.element_list, errata.schema, errata.validator, errata.table_constraints)
+
+
+def source(use_errata: bool) -> Source:
+    return ERRATA if use_errata else OFFICIAL
 
 
 @dataclass(frozen=True)
@@ -67,14 +89,16 @@ class EntitySpec:
         return {b.field.name: b for b in self.bindings}
 
 
-def _field_name(reg: Registry, xsd_name: str, entity: str, element_id: str | None) -> str | None:
+def _field_name(
+    reg: Registry, xsd_name: str, entity: str, element_id: str | None, src: Source = OFFICIAL
+) -> str | None:
     """The XSD name of a text element in an entity, if the XSD has it."""
     if element_id is None:
         return None
     el = reg.elements.get(element_id)
     if el is None:
         return None
-    schema = xsd.official(xsd_name)
+    schema = src.schema(xsd_name)
     for f in schema.entities.get(entity, ()):
         if f.name.lower() == el.en.lower():
             return f.name
@@ -90,13 +114,14 @@ def _ref_xsd(reg: Registry, entity: str, preferred: str | None) -> str | None:
 
 
 @functools.cache
-def entity(xsd_name: str, entity_name: str) -> EntitySpec:
-    return entity_of(registry.load(), xsd_name, entity_name)
+def entity(xsd_name: str, entity_name: str, src: Source = OFFICIAL) -> EntitySpec:
+    return entity_of(src.element_list(), xsd_name, entity_name, src)
 
 
-def entity_of(reg: Registry, xsd_name: str, entity_name: str) -> EntitySpec:
+def entity_of(reg: Registry, xsd_name: str, entity_name: str, src: Source = OFFICIAL) -> EntitySpec:
     """An entity's spec from a given element list (`normata build` joins a list not yet shipped with the XSDs)."""
-    schema = xsd.official(xsd_name)
+    schema = src.schema(xsd_name)
+    own = src.table_constraints()
     fields = schema.entities[entity_name]
     table = reg.table(xsd_name, entity_name)
     cols = table.columns if table else ()
@@ -115,6 +140,7 @@ def entity_of(reg: Registry, xsd_name: str, entity_name: str) -> EntitySpec:
             hit = (reg.elements[SEGMENT_ELEMENTS[m[1]]], segment_x[1])
         if hit:
             used.add(hit[1].position)
+            required = own.get((xsd_name, entity_name, hit[0].id), required)
         bindings.append(Binding(f, hit[0] if hit else None, hit[1] if hit else None, required))
     text_only = tuple(c for c in cols if c.position not in used)
     names: dict[int, str] = {}
@@ -129,7 +155,7 @@ def entity_of(reg: Registry, xsd_name: str, entity_name: str) -> EntitySpec:
         ref_field = rx = None
         if c.ref_entity and c.ref_element_id:
             rx = _ref_xsd(reg, c.ref_entity, c.ref_xsd)
-            ref_field = _field_name(reg, rx, c.ref_entity, c.ref_element_id) if rx else None
+            ref_field = _field_name(reg, rx, c.ref_entity, c.ref_element_id, src) if rx else None
         fks.append(
             ForeignKey(
                 names[c.position], c.ref_entity if ref_field else None, ref_field, c.ref_text, rx if ref_field else None
@@ -154,17 +180,17 @@ def _xsd_type(f: xsd.Field) -> str:
     return f.base + (f" ({', '.join(facets)})" if facets else "")
 
 
-def conflicts(xsd_name: str) -> list[Conflict]:
+def conflicts(xsd_name: str, src: Source = OFFICIAL) -> list[Conflict]:
     """Every difference between the standard text and the XSD for one file format."""
-    return [c for ent in xsd.official(xsd_name).order for c in conflicts_of(xsd_name, ent)]
+    return [c for ent in src.schema(xsd_name).order for c in conflicts_of(xsd_name, ent, src)]
 
 
 @functools.cache
-def conflicts_of(xsd_name: str, ent: str) -> tuple[Conflict, ...]:
+def conflicts_of(xsd_name: str, ent: str, src: Source = OFFICIAL) -> tuple[Conflict, ...]:
     """Every difference between the standard text and the XSD for one entity."""
     out: list[Conflict] = []
-    reg = registry.load()
-    sp = entity(xsd_name, ent)
+    reg = src.element_list()
+    sp = entity(xsd_name, ent, src)
     for b in sp.bindings:
         f, el = b.field, b.element
         if el is None:

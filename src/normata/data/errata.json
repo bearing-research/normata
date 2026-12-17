@@ -1,0 +1,7937 @@
+[
+ {
+  "problem": "1a",
+  "standard": "0103",
+  "xsd": "SALE",
+  "table": "Sales_Customs",
+  "caption": "报关单表",
+  "id": "010312029",
+  "zh": "商品名称",
+  "en": "Goods_Name",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "定为必选；改正文",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R1",
+  "reason": "报关单的商品名称是申报必填项，报关单上必然有值。",
+  "xsd_ops": [],
+  "n": "E001",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "SALE",
+    "entity": "Sales_Customs",
+    "id": "010312029",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1a",
+  "standard": "0103",
+  "xsd": "SALE",
+  "table": "Sales_Return",
+  "caption": "销售退回表",
+  "id": "010313005",
+  "zh": "业务员ID",
+  "en": "Salesperson_ID",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "定为可选；改XSD",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R1",
+  "reason": "销售退回不一定对应某个业务员（如客户直接退货、电商平台退货）。",
+  "xsd_ops": [
+   {
+    "op": "nillable",
+    "xsd": "SALE",
+    "entity": "Sales_Return",
+    "element": "Salesperson_ID",
+    "value": "true"
+   }
+  ],
+  "n": "E002",
+  "text_ops": []
+ },
+ {
+  "problem": "1a",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Contract_Details",
+  "caption": "合同明细表",
+  "id": "010504012",
+  "zh": "合同明细状态",
+  "en": "Purchase_Contract_Details_Status",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "定为必选；改XSD",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R1",
+  "reason": "状态用于区分已审核、已作废等单据，审计取数需要它；实例文件中均有值。",
+  "xsd_ops": [
+   {
+    "op": "nillable",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Contract_Details",
+    "element": "Purchase_Contract_Details_Status",
+    "value": "false"
+   }
+  ],
+  "n": "E003",
+  "text_ops": []
+ },
+ {
+  "problem": "1a",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Order",
+  "caption": "订单表",
+  "id": "010505015",
+  "zh": "订单状态",
+  "en": "Purchase_Order_Status",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "定为必选；改XSD",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R1",
+  "reason": "同上。",
+  "xsd_ops": [
+   {
+    "op": "nillable",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Order",
+    "element": "Purchase_Order_Status",
+    "value": "false"
+   }
+  ],
+  "n": "E004",
+  "text_ops": []
+ },
+ {
+  "problem": "1a",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Order_Details",
+  "caption": "订单明细表",
+  "id": "010506009",
+  "zh": "订单明细状态",
+  "en": "Purchase_Order_Details_Status",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "定为必选；改XSD",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R1",
+  "reason": "同上。",
+  "xsd_ops": [
+   {
+    "op": "nillable",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Order_Details",
+    "element": "Purchase_Order_Details_Status",
+    "value": "false"
+   }
+  ],
+  "n": "E005",
+  "text_ops": []
+ },
+ {
+  "problem": "1a",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Invoice",
+  "caption": "发票表",
+  "id": "010507016",
+  "zh": "发票状态",
+  "en": "Purchase_Invoice_Status",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "定为必选；改XSD",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R1",
+  "reason": "同上。",
+  "xsd_ops": [
+   {
+    "op": "nillable",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Invoice",
+    "element": "Purchase_Invoice_Status",
+    "value": "false"
+   }
+  ],
+  "n": "E006",
+  "text_ops": []
+ },
+ {
+  "problem": "1a",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_VAT",
+  "caption": "增值税表",
+  "id": "010511026",
+  "zh": "增值税状态",
+  "en": "Purchase_VAT_Status",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "定为必选；改XSD",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R1",
+  "reason": "同上。",
+  "xsd_ops": [
+   {
+    "op": "nillable",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_VAT",
+    "element": "Purchase_VAT_Status",
+    "value": "false"
+   }
+  ],
+  "n": "E007",
+  "text_ops": []
+ },
+ {
+  "problem": "1a",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Acceptance_Sheet",
+  "caption": "验收单表",
+  "id": "010517003",
+  "zh": "验收数量",
+  "en": "Acceptance_Quantity",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "定为必选；改XSD",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R1",
+  "reason": "验收数量是验收单的核心内容。",
+  "xsd_ops": [
+   {
+    "op": "nillable",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Acceptance_Sheet",
+    "element": "Acceptance_Quantity",
+    "value": "false"
+   }
+  ],
+  "n": "E008",
+  "text_ops": []
+ },
+ {
+  "problem": "1a",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Acceptance_Sheet",
+  "caption": "验收单表",
+  "id": "010517005",
+  "zh": "验收人ID",
+  "en": "Acceptance_User_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "定为必选；改XSD",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R1",
+  "reason": "验收人是验收控制的证据；实例文件中均有值。",
+  "xsd_ops": [
+   {
+    "op": "nillable",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Acceptance_Sheet",
+    "element": "Acceptance_User_ID",
+    "value": "false"
+   }
+  ],
+  "n": "E009",
+  "text_ops": []
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Requisitions",
+  "caption": "申请单表",
+  "id": "010105036",
+  "zh": "制单日期",
+  "en": "Created_Date",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E010",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Requisitions",
+    "id": "010105036",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Contract_Details",
+  "caption": "合同明细表",
+  "id": "010118001",
+  "zh": "税项类型编码",
+  "en": "Tax_Type_Code",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E011",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Contract_Details",
+    "id": "010118001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Order",
+  "caption": "订单表",
+  "id": "010111001",
+  "zh": "结算方式编码",
+  "en": "Settlement_Method_Code",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E012",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Order",
+    "id": "010111001",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Order",
+  "caption": "订单表",
+  "id": "010114001",
+  "zh": "付款条件编码",
+  "en": "Payment_Term_Code",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E013",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Order",
+    "id": "010114001",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Order_Details",
+  "caption": "订单明细表",
+  "id": "010120017",
+  "zh": "基本计量单位编码",
+  "en": "Basic_UOM_Code",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E014",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Order_Details",
+    "id": "010120017",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Order_Details",
+  "caption": "订单明细表",
+  "id": "010118001",
+  "zh": "税项类型编码",
+  "en": "Tax_Type_Code",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E015",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Order_Details",
+    "id": "010118001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Invoice",
+  "caption": "发票表",
+  "id": "010111001",
+  "zh": "结算方式编码",
+  "en": "Settlement_Method_Code",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E016",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Invoice",
+    "id": "010111001",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Invoice",
+  "caption": "发票表",
+  "id": "010504011",
+  "zh": "税额",
+  "en": "Tax_Transaction_Amount",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E017",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Invoice",
+    "id": "010504011",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Invoice",
+  "caption": "发票表",
+  "id": "010501007",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E018",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Invoice",
+    "id": "010501007",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Invoice_Details",
+  "caption": "发票明细表",
+  "id": "010504011",
+  "zh": "税额",
+  "en": "Tax_Transaction_Amount",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E019",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Invoice_Details",
+    "id": "010504011",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Invoice_Details",
+  "caption": "发票明细表",
+  "id": "010118005",
+  "zh": "税率",
+  "en": "Tax_Percentage",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E020",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Invoice_Details",
+    "id": "010118005",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Materials_Received_Details",
+  "caption": "入库单明细表",
+  "id": "010506006",
+  "zh": "采购订单行数量",
+  "en": "Purchase_Order_Line_Quantity",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E021",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Materials_Received_Details",
+    "id": "010506006",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Materials_Received_Details",
+  "caption": "入库单明细表",
+  "id": "010506008",
+  "zh": "订单行金额",
+  "en": "Order_Line_Transaction_Amount",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E022",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Materials_Received_Details",
+    "id": "010506008",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_VAT",
+  "caption": "增值税表",
+  "id": "010508002",
+  "zh": "发票行号",
+  "en": "Invoice_Line_Number",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E023",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_VAT",
+    "id": "010508002",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_VAT",
+  "caption": "增值税表",
+  "id": "010118005",
+  "zh": "税率",
+  "en": "Tax_Percentage",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E024",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_VAT",
+    "id": "010118005",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Lading",
+  "caption": "提单表",
+  "id": "010505001",
+  "zh": "采购订单ID",
+  "en": "Purchase_Order_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E025",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Lading",
+    "id": "010505001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Lading",
+  "caption": "提单表",
+  "id": "010506001",
+  "zh": "采购订单行ID",
+  "en": "Purchase_Order_Line_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E026",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Lading",
+    "id": "010506001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Lading",
+  "caption": "提单表",
+  "id": "010501007",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E027",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Lading",
+    "id": "010501007",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Shipping_Order",
+  "caption": "装运单表",
+  "id": "010505001",
+  "zh": "采购订单ID",
+  "en": "Purchase_Order_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E028",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Shipping_Order",
+    "id": "010505001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Shipping_Order",
+  "caption": "装运单表",
+  "id": "010506001",
+  "zh": "采购订单行ID",
+  "en": "Purchase_Order_Line_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E029",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Shipping_Order",
+    "id": "010506001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Shipping_Order",
+  "caption": "装运单表",
+  "id": "010501007",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E030",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Shipping_Order",
+    "id": "010501007",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Customs",
+  "caption": "报关单表",
+  "id": "010506001",
+  "zh": "采购订单行ID",
+  "en": "Purchase_Order_Line_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E031",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Customs",
+    "id": "010506001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Customs",
+  "caption": "报关单表",
+  "id": "010501007",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E032",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Customs",
+    "id": "010501007",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Customs",
+  "caption": "报关单表",
+  "id": "010511014",
+  "zh": "商品名称",
+  "en": "Goods_Name",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E033",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Customs",
+    "id": "010511014",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Rebate",
+  "caption": "采购返利表",
+  "id": "010505001",
+  "zh": "采购订单ID",
+  "en": "Purchase_Order_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E034",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Rebate",
+    "id": "010505001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Rebate",
+  "caption": "采购返利表",
+  "id": "010506001",
+  "zh": "采购订单行ID",
+  "en": "Purchase_Order_Line_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E035",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Rebate",
+    "id": "010506001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Rebate",
+  "caption": "采购返利表",
+  "id": "010105044",
+  "zh": "制单人ID",
+  "en": "Created_User_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E036",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Rebate",
+    "id": "010105044",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Rebate",
+  "caption": "采购返利表",
+  "id": "010120001",
+  "zh": "物料ID",
+  "en": "Product_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E037",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Rebate",
+    "id": "010120001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Express_Bill",
+  "caption": "快递单表",
+  "id": "010505001",
+  "zh": "采购订单ID",
+  "en": "Purchase_Order_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E038",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Express_Bill",
+    "id": "010505001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Express_Bill",
+  "caption": "快递单表",
+  "id": "010506001",
+  "zh": "采购订单行ID",
+  "en": "Purchase_Order_Line_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E039",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Express_Bill",
+    "id": "010506001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Express_Bill",
+  "caption": "快递单表",
+  "id": "010501007",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E040",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Express_Bill",
+    "id": "010501007",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Acceptance_Sheet",
+  "caption": "验收单表",
+  "id": "010108001",
+  "zh": "会计年度",
+  "en": "Fiscal_Year",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E041",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Acceptance_Sheet",
+    "id": "010108001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Acceptance_Sheet",
+  "caption": "验收单表",
+  "id": "010108002",
+  "zh": "会计期间",
+  "en": "Accounting_Period",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E042",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Acceptance_Sheet",
+    "id": "010108002",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Acceptance_Sheet",
+  "caption": "验收单表",
+  "id": "010120001",
+  "zh": "物料ID",
+  "en": "Product_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E043",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Acceptance_Sheet",
+    "id": "010120001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Acceptance_Sheet",
+  "caption": "验收单表",
+  "id": "010505001",
+  "zh": "采购订单ID",
+  "en": "Purchase_Order_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E044",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Acceptance_Sheet",
+    "id": "010505001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Acceptance_Sheet",
+  "caption": "验收单表",
+  "id": "010506001",
+  "zh": "采购订单行ID",
+  "en": "Purchase_Order_Line_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E045",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Acceptance_Sheet",
+    "id": "010506001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Acceptance_Sheet",
+  "caption": "验收单表",
+  "id": "010106001",
+  "zh": "供应商ID",
+  "en": "Supplier_Account_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E046",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Acceptance_Sheet",
+    "id": "010106001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Acceptance_Sheet",
+  "caption": "验收单表",
+  "id": "010107011",
+  "zh": "业务部门-X",
+  "en": "Business_Segment_X",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E047",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Acceptance_Sheet",
+    "id": "010107011",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0105",
+  "xsd": "PURCHASE",
+  "table": "Purchase_Import_Tax_Payment_Receipt",
+  "caption": "进口完税凭证表",
+  "id": "010113001",
+  "zh": "计量单位编码",
+  "en": "UOM_Code",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E048",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Import_Tax_Payment_Receipt",
+    "id": "010113001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0106",
+  "xsd": "RECEIVABLE",
+  "table": "Accounts_Receivable_Balance",
+  "caption": "应收款项余额表",
+  "id": "010202013",
+  "zh": "记账本位币金额",
+  "en": "Functional_Amount",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E049",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "RECEIVABLE",
+    "entity": "Accounts_Receivable_Balance",
+    "id": "010202013",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0106",
+  "xsd": "RECEIVABLE",
+  "table": "Accounts_Receivable_Cash_Received",
+  "caption": "应收款项收款结算表",
+  "id": "010202013",
+  "zh": "记账本位币金额",
+  "en": "Functional_Amount",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E050",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "RECEIVABLE",
+    "entity": "Accounts_Receivable_Cash_Received",
+    "id": "010202013",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0106",
+  "xsd": "RECEIVABLE",
+  "table": "Accounts_Receivable_Cash_Application",
+  "caption": "应收款项资金核销表",
+  "id": "010202013",
+  "zh": "记账本位币金额",
+  "en": "Functional_Amount",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E051",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "RECEIVABLE",
+    "entity": "Accounts_Receivable_Cash_Application",
+    "id": "010202013",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0106",
+  "xsd": "RECEIVABLE",
+  "table": "Accounts_Receivable_Group_Provision_Assessment",
+  "caption": "按组合计提坏账准备表",
+  "id": "010606001",
+  "zh": "自然账龄期间_X应收记账本位币余额",
+  "en": "Aging_Period_X_Receivable_Functional_Balance",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E052",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "RECEIVABLE",
+    "entity": "Accounts_Receivable_Group_Provision_Assessment",
+    "id": "010606001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0106",
+  "xsd": "RECEIVABLE",
+  "table": "Accounts_Receivable_Group_Provision_Assessment",
+  "caption": "按组合计提坏账准备表",
+  "id": "010606002",
+  "zh": "自然账龄期间_X应收交易原币余额",
+  "en": "Aging_Period_X_Receivable_Transaction_Balance",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E053",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "RECEIVABLE",
+    "entity": "Accounts_Receivable_Group_Provision_Assessment",
+    "id": "010606002",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0106",
+  "xsd": "RECEIVABLE",
+  "table": "Accounts_Receivable_Group_Provision_Assessment",
+  "caption": "按组合计提坏账准备表",
+  "id": "010607001",
+  "zh": "逾期账龄期间_X应收记账本位币余额",
+  "en": "Overdue_Aging_Period_X_Receivable_Functional_Balance",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E054",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "RECEIVABLE",
+    "entity": "Accounts_Receivable_Group_Provision_Assessment",
+    "id": "010607001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0106",
+  "xsd": "RECEIVABLE",
+  "table": "Accounts_Receivable_Group_Provision_Assessment",
+  "caption": "按组合计提坏账准备表",
+  "id": "010607002",
+  "zh": "逾期账龄期间_X应收交易原币余额",
+  "en": "Overdue_Aging_Period_X_Receivable_Transaction_Balance",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E055",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "RECEIVABLE",
+    "entity": "Accounts_Receivable_Group_Provision_Assessment",
+    "id": "010607002",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0107",
+  "xsd": "PAYABLE",
+  "table": "Accounts_Payable_Balance",
+  "caption": "应付款项余额表",
+  "id": "010202013",
+  "zh": "记账本位币金额",
+  "en": "Functional_Amount",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E056",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PAYABLE",
+    "entity": "Accounts_Payable_Balance",
+    "id": "010202013",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0107",
+  "xsd": "PAYABLE",
+  "table": "Accounts_Payable_Payments_Made",
+  "caption": "应付款项付款结算表",
+  "id": "010202013",
+  "zh": "记账本位币金额",
+  "en": "Functional_Amount",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E057",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PAYABLE",
+    "entity": "Accounts_Payable_Payments_Made",
+    "id": "010202013",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0107",
+  "xsd": "PAYABLE",
+  "table": "Accounts_Payable_Cash_Application",
+  "caption": "应付款项资金核销表",
+  "id": "010202013",
+  "zh": "记账本位币金额",
+  "en": "Functional_Amount",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E058",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PAYABLE",
+    "entity": "Accounts_Payable_Cash_Application",
+    "id": "010202013",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0108",
+  "xsd": "ECSALE",
+  "table": "Sales_Order",
+  "caption": "订单表",
+  "id": "010810001",
+  "zh": "优惠券ID",
+  "en": "Coupon_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E059",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "ECSALE",
+    "entity": "Sales_Order",
+    "id": "010810001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0108",
+  "xsd": "SALE",
+  "table": "Sales_Customs",
+  "caption": "报关单表",
+  "id": "010312029",
+  "zh": "商品名称",
+  "en": "Goods_Name",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "与0103该表的处理相同：定为必选；改正文",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R1",
+  "reason": "报关单的商品名称是申报必填项，报关单上必然有值。",
+  "xsd_ops": [],
+  "n": "E060",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "SALE",
+    "entity": "Sales_Customs",
+    "id": "010312029",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0108",
+  "xsd": "SALE",
+  "table": "Sales_Return",
+  "caption": "销售退回表",
+  "id": "010313005",
+  "zh": "业务员ID",
+  "en": "Salesperson_ID",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "与0103该表的处理相同：定为可选；改XSD",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R1",
+  "reason": "销售退回不一定对应某个业务员（如客户直接退货、电商平台退货）。",
+  "xsd_ops": [
+   {
+    "op": "nillable",
+    "xsd": "SALE",
+    "entity": "Sales_Return",
+    "element": "Salesperson_ID",
+    "value": "true"
+   }
+  ],
+  "n": "E061",
+  "text_ops": []
+ },
+ {
+  "problem": "1b",
+  "standard": "0108",
+  "xsd": "ECRC",
+  "table": "RC_Browser",
+  "caption": "用户浏览日志表",
+  "id": "010813003",
+  "zh": "设备ID",
+  "en": "Device_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E062",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "ECRC",
+    "entity": "RC_Browser",
+    "id": "010813003",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0108",
+  "xsd": "ECRC",
+  "table": "RC_Browser",
+  "caption": "用户浏览日志表",
+  "id": "010105001",
+  "zh": "客户ID",
+  "en": "Customer_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E063",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "ECRC",
+    "entity": "RC_Browser",
+    "id": "010105001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0109",
+  "xsd": "INVENTORY",
+  "table": "INV_Location",
+  "caption": "仓库详情表",
+  "id": "010121002",
+  "zh": "仓库编码",
+  "en": "Location_Code",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E064",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "INVENTORY",
+    "entity": "INV_Location",
+    "id": "010121002",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0109",
+  "xsd": "INVENTORY",
+  "table": "INV_Product_Type",
+  "caption": "物料类别表",
+  "id": "010120005",
+  "zh": "上级物料类别ID",
+  "en": "Parent_Product_Type_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E065",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "INVENTORY",
+    "entity": "INV_Product_Type",
+    "id": "010120005",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0109",
+  "xsd": "INVENTORY",
+  "table": "INV_Product",
+  "caption": "物料详情表",
+  "id": "010120002",
+  "zh": "物料类别ID",
+  "en": "Product_Type_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E066",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "INVENTORY",
+    "entity": "INV_Product",
+    "id": "010120002",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0109",
+  "xsd": "INVENTORY",
+  "table": "INV_Transaction",
+  "caption": "库存交易表",
+  "id": "010115001",
+  "zh": "项目ID",
+  "en": "Project_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E067",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "INVENTORY",
+    "entity": "INV_Transaction",
+    "id": "010115001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0109",
+  "xsd": "INVENTORY",
+  "table": "INV_Transaction",
+  "caption": "库存交易表",
+  "id": "010106001",
+  "zh": "供应商ID",
+  "en": "Supplier_Account_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E068",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "INVENTORY",
+    "entity": "INV_Transaction",
+    "id": "010106001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0109",
+  "xsd": "INVENTORY",
+  "table": "INV_Transaction",
+  "caption": "库存交易表",
+  "id": "010105001",
+  "zh": "客户ID",
+  "en": "Customer_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E069",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "INVENTORY",
+    "entity": "INV_Transaction",
+    "id": "010105001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0109",
+  "xsd": "INVENTORY",
+  "table": "INV_Transaction",
+  "caption": "库存交易表",
+  "id": "010904012",
+  "zh": "库存计量单位编码",
+  "en": "Inventory_Stocking_UOM_Code",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E070",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "INVENTORY",
+    "entity": "INV_Transaction",
+    "id": "010904012",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0109",
+  "xsd": "INVENTORY",
+  "table": "INV_Transaction",
+  "caption": "库存交易表",
+  "id": "010904018",
+  "zh": "库存成本",
+  "en": "Inventory_Cost",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E071",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "INVENTORY",
+    "entity": "INV_Transaction",
+    "id": "010904018",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0109",
+  "xsd": "INVENTORY",
+  "table": "INV_Physical_Inventory",
+  "caption": "盘点单明细表",
+  "id": "010120002",
+  "zh": "物料类别ID",
+  "en": "Product_Type_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E072",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "INVENTORY",
+    "entity": "INV_Physical_Inventory",
+    "id": "010120002",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0109",
+  "xsd": "INVENTORY",
+  "table": "INV_Physical_Inventory",
+  "caption": "盘点单明细表",
+  "id": "010901010",
+  "zh": "库存组织编码",
+  "en": "Inventory_Organization_Code",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E073",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "INVENTORY",
+    "entity": "INV_Physical_Inventory",
+    "id": "010901010",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0109",
+  "xsd": "INVENTORY",
+  "table": "INV_Physical_Inventory",
+  "caption": "盘点单明细表",
+  "id": "010904015",
+  "zh": "实物盘点数量",
+  "en": "Physical_Count_Quantity",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E074",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "INVENTORY",
+    "entity": "INV_Physical_Inventory",
+    "id": "010904015",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0109",
+  "xsd": "INVENTORY",
+  "table": "INV_Period_Balance",
+  "caption": "存货账表",
+  "id": "010904012",
+  "zh": "库存计量单位编码",
+  "en": "Inventory_Stocking_UOM_Code",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E075",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "INVENTORY",
+    "entity": "INV_Period_Balance",
+    "id": "010904012",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0110",
+  "xsd": "PPE",
+  "table": "PPE_Master",
+  "caption": "固定资产卡片表",
+  "id": "010106001",
+  "zh": "供应商ID",
+  "en": "Supplier_Account_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E076",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PPE",
+    "entity": "PPE_Master",
+    "id": "010106001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0110",
+  "xsd": "PPE",
+  "table": "PPE_Master",
+  "caption": "固定资产卡片表",
+  "id": "010105045",
+  "zh": "批准人ID",
+  "en": "Approved_User_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E077",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PPE",
+    "entity": "PPE_Master",
+    "id": "010105045",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0110",
+  "xsd": "PPE",
+  "table": "PPE_Addition",
+  "caption": "固定资产新增表",
+  "id": "010105045",
+  "zh": "批准人ID",
+  "en": "Approved_User_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E078",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PPE",
+    "entity": "PPE_Addition",
+    "id": "010105045",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0110",
+  "xsd": "PPE",
+  "table": "PPE_Removal",
+  "caption": "固定资产减少表",
+  "id": "010105045",
+  "zh": "批准人ID",
+  "en": "Approved_User_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E079",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PPE",
+    "entity": "PPE_Removal",
+    "id": "010105045",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0110",
+  "xsd": "PPE",
+  "table": "PPE_Change",
+  "caption": "固定资产变动表",
+  "id": "011002003",
+  "zh": "固定资产卡片编号",
+  "en": "Tag_Number",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E080",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PPE",
+    "entity": "PPE_Change",
+    "id": "011002003",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0110",
+  "xsd": "PPE",
+  "table": "PPE_Change",
+  "caption": "固定资产变动表",
+  "id": "010105045",
+  "zh": "批准人ID",
+  "en": "Approved_User_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E081",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PPE",
+    "entity": "PPE_Change",
+    "id": "010105045",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0110",
+  "xsd": "PPE",
+  "table": "PPE_Depreciation",
+  "caption": "固定资产折旧表",
+  "id": "010105036",
+  "zh": "制单日期",
+  "en": "Created_Date",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E082",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PPE",
+    "entity": "PPE_Depreciation",
+    "id": "010105036",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0110",
+  "xsd": "PPE",
+  "table": "PPE_Depreciation",
+  "caption": "固定资产折旧表",
+  "id": "010105037",
+  "zh": "制单时间",
+  "en": "Created_Time",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E083",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PPE",
+    "entity": "PPE_Depreciation",
+    "id": "010105037",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0110",
+  "xsd": "PPE",
+  "table": "PPE_Depreciation",
+  "caption": "固定资产折旧表",
+  "id": "010105045",
+  "zh": "批准人ID",
+  "en": "Approved_User_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E084",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PPE",
+    "entity": "PPE_Depreciation",
+    "id": "010105045",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0110",
+  "xsd": "PPE",
+  "table": "PPE_Physical_Count",
+  "caption": "固定资产盘点表",
+  "id": "010105036",
+  "zh": "制单日期",
+  "en": "Created_Date",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E085",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PPE",
+    "entity": "PPE_Physical_Count",
+    "id": "010105036",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0110",
+  "xsd": "PPE",
+  "table": "PPE_Physical_Count",
+  "caption": "固定资产盘点表",
+  "id": "010105037",
+  "zh": "制单时间",
+  "en": "Created_Time",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E086",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PPE",
+    "entity": "PPE_Physical_Count",
+    "id": "010105037",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0110",
+  "xsd": "PPE",
+  "table": "PPE_Physical_Count",
+  "caption": "固定资产盘点表",
+  "id": "010105045",
+  "zh": "批准人ID",
+  "en": "Approved_User_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E087",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PPE",
+    "entity": "PPE_Physical_Count",
+    "id": "010105045",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0110",
+  "xsd": "PPE",
+  "table": "PPE_Physical_Count",
+  "caption": "固定资产盘点表",
+  "id": "010906007",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E088",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "PPE",
+    "entity": "PPE_Physical_Count",
+    "id": "010906007",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Details_Of_RP_Transactions",
+  "caption": "收付款交易明细表",
+  "id": "010110001",
+  "zh": "票据类型编码",
+  "en": "Bill_Type_Code",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E089",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Details_Of_RP_Transactions",
+    "id": "010110001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Details_Of_RP_Transactions",
+  "caption": "收付款交易明细表",
+  "id": "010110002",
+  "zh": "票据类型名称",
+  "en": "Bill_Type_Name",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E090",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Details_Of_RP_Transactions",
+    "id": "010110002",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Notes_Receivable_MB",
+  "caption": "应收票据备查表",
+  "id": "010110001",
+  "zh": "票据类型编码",
+  "en": "Bill_Type_Code",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E091",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Notes_Receivable_MB",
+    "id": "010110001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Notes_Receivable_MB",
+  "caption": "应收票据备查表",
+  "id": "010110002",
+  "zh": "票据类型名称",
+  "en": "Bill_Type_Name",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E092",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Notes_Receivable_MB",
+    "id": "010110002",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Notes_Payable_MB",
+  "caption": "应付票据备查表",
+  "id": "010110001",
+  "zh": "票据类型编码",
+  "en": "Bill_Type_Code",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E093",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Notes_Payable_MB",
+    "id": "010110001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Notes_Payable_MB",
+  "caption": "应付票据备查表",
+  "id": "010110002",
+  "zh": "票据类型名称",
+  "en": "Bill_Type_Name",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E094",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Notes_Payable_MB",
+    "id": "010110002",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Bank_Loan_Contract",
+  "caption": "银行借款合同表",
+  "id": "010116001",
+  "zh": "银行账号",
+  "en": "Bank_Account_Number",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E095",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Bank_Loan_Contract",
+    "id": "010116001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Bank_Loan_Contract",
+  "caption": "银行借款合同表",
+  "id": "011002001",
+  "zh": "固定资产ID",
+  "en": "PPE_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E096",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Bank_Loan_Contract",
+    "id": "011002001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Entrusted_Loan_Contract",
+  "caption": "委托贷款合同表",
+  "id": "010116001",
+  "zh": "银行账号",
+  "en": "Bank_Account_Number",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E097",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Entrusted_Loan_Contract",
+    "id": "010116001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Annual_Filing_Declaration_Form",
+  "caption": "企业所得税年度纳税申报表",
+  "id": "011316010",
+  "zh": "研发费用",
+  "en": "Research_and_Development_Expenses",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E098",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Annual_Filing_Declaration_Form",
+    "id": "011316010",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Annual_Filing_Declaration_Form",
+  "caption": "企业所得税年度纳税申报表",
+  "id": "011316012",
+  "zh": "其他收益",
+  "en": "Other_Income",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E099",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Annual_Filing_Declaration_Form",
+    "id": "011316012",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Annual_Filing_Declaration_Form",
+  "caption": "企业所得税年度纳税申报表",
+  "id": "011316015",
+  "zh": "信用减值损失",
+  "en": "Credit_Impairment_Losses",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E100",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Annual_Filing_Declaration_Form",
+    "id": "011316015",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Annual_Filing_Declaration_Form",
+  "caption": "企业所得税年度纳税申报表",
+  "id": "011316017",
+  "zh": "资产处置收益",
+  "en": "Asset_Disposal_Gains",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E101",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Annual_Filing_Declaration_Form",
+    "id": "011316017",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Tax_Adjustment_Details",
+  "caption": "纳税调整明细表",
+  "id": "011317045",
+  "zh": "企业重组及递延纳税事项",
+  "en": "Reorganization_Deferred_Tax_Adjustment",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E102",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "Tax_Adjustment_Details",
+    "id": "011317045",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318001",
+  "zh": "账载金额",
+  "en": "Book_Amount",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E103",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318001",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318002",
+  "zh": "税收金额",
+  "en": "Tax_Amount",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E104",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318002",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318003",
+  "zh": "合计调增金额",
+  "en": "Total_Adjustments_Increase_Amount",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E105",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318003",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318004",
+  "zh": "合计调减金额",
+  "en": "Total_Adjustments_Decrease_Amount",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E106",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318004",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318005",
+  "zh": "收入类调整项目",
+  "en": "Revenue_Adjustment_Items",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E107",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318005",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318006",
+  "zh": "视同销售收入",
+  "en": "Deemed_Sales_Revenue",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E108",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318006",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318007",
+  "zh": "未按权责发生制原则确认的收入",
+  "en": "Non_Accrual_Basis_Revenue",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E109",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318007",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011316013",
+  "zh": "投资收益",
+  "en": "Investment_Income",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E110",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011316013",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318008",
+  "zh": "按权益法核算长期股权投资对初始投资成本调整确认收益",
+  "en": "Equity_Method_Investment_Adjustment",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E111",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318008",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318009",
+  "zh": "交易性金融资产初始投资调整",
+  "en": "Trading_Securities_Adjustment",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E112",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318009",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318010",
+  "zh": "公允价值变动净损益",
+  "en": "Fair_Value_Gains_Losses",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E113",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318010",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318011",
+  "zh": "不征税收入",
+  "en": "Tax_Exempt_Revenue",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E114",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318011",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318013",
+  "zh": "其他收入类调整项目",
+  "en": "Other_Revenue_Adjustment_Items",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E115",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318013",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318014",
+  "zh": "扣除类调整项目",
+  "en": "Deduction_Adjustment_Items",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E116",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318014",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318015",
+  "zh": "视同销售成本",
+  "en": "Deemed_Sales_Cost",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E117",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318015",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318017",
+  "zh": "业务招待费支出",
+  "en": "Entertainment_Expenses",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E118",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318017",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318018",
+  "zh": "广告费和业务宣传费支出",
+  "en": "Advertising_Promotion_Expenses",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E119",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318018",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318019",
+  "zh": "捐赠支出",
+  "en": "Donation_Expense",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E120",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318019",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318020",
+  "zh": "利息支出",
+  "en": "Interest_Expense",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E121",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318020",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318022",
+  "zh": "税收滞纳金和加收利息",
+  "en": "Tax_Delinquency_Interest",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E122",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318022",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318023",
+  "zh": "赞助支出",
+  "en": "Sponsorship_Expenses",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E123",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318023",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318024",
+  "zh": "与未实现融资收益相关在当期确认的财务费用",
+  "en": "Unrealized_Finance_Costs",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E124",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318024",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318025",
+  "zh": "佣金和手续费支出",
+  "en": "Commission_Fee_Expenses",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E125",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318025",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318027",
+  "zh": "跨期扣除项目",
+  "en": "Interperiod_Deduction_Items",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E126",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318027",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318028",
+  "zh": "与取得收入无关的支出",
+  "en": "Non_Revenue_Related_Expenses",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E127",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318028",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318029",
+  "zh": "境外所得分摊的共同支出",
+  "en": "Foreign_Income_Shared_Expenses",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E128",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318029",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318030",
+  "zh": "党组织工作经费",
+  "en": "Party_Organization_Expenses",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E129",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318030",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318031",
+  "zh": "其他扣除类调整项目",
+  "en": "Other_Deducted_Adjustment_Items",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E130",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318031",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318032",
+  "zh": "资产类调整项目",
+  "en": "Asset_Adjustment_Items",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E131",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318032",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318033",
+  "zh": "资产折旧和摊销",
+  "en": "Asset_Depreciation_Amortization",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E132",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318033",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318034",
+  "zh": "资产减值准备金",
+  "en": "Asset_Impairment_Reserves",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E133",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318034",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318035",
+  "zh": "资产损失",
+  "en": "Asset_Losses",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E134",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318035",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318036",
+  "zh": "其他资产类调整项目",
+  "en": "Other_Assets_Adjustment_Items",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E135",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318036",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318037",
+  "zh": "特殊事项调整项目",
+  "en": "Special_Adjustment_Items",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E136",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318037",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318038",
+  "zh": "政策性搬迁",
+  "en": "Policy_Relocation",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E137",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318038",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318039",
+  "zh": "特殊行业准备金",
+  "en": "Special_Industry_Reserves",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E138",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318039",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318040",
+  "zh": "发行永续债利息支出",
+  "en": "Perpetual_Bond_Interest",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E139",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318040",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318041",
+  "zh": "特别纳税调整应税所得",
+  "en": "Special_Tax_Adjustments",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E140",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318041",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011318042",
+  "zh": "其他特殊事项调整项目",
+  "en": "Other_Special_Adjustment_Items",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E141",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "CIT_Calculation",
+    "id": "011318042",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Consumption_Tax_Calculation",
+  "caption": "消费税及附加税费计算表",
+  "id": "011314005",
+  "zh": "计税方式",
+  "en": "Tax_Calculation_Method",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E142",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "Consumption_Tax_Calculation",
+    "id": "011314005",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Consumption_Tax_And_Additional_Tax_Declaration_Form",
+  "caption": "消费税及附加税费申报表",
+  "id": "011320008",
+  "zh": "计量单位",
+  "en": "Unit_Of_Measure",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E143",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "Consumption_Tax_And_Additional_Tax_Declaration_Form",
+    "id": "011320008",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Vehicle_Purchase_Tax_Declaration_Form",
+  "caption": "车辆购置税申报表",
+  "id": "011325001",
+  "zh": "合格证编号",
+  "en": "Certificate_Number",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E144",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "Vehicle_Purchase_Tax_Declaration_Form",
+    "id": "011325001",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Vehicle_Purchase_Tax_Declaration_Form",
+  "caption": "车辆购置税申报表",
+  "id": "011325003",
+  "zh": "排量",
+  "en": "Displacement",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E145",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "Vehicle_Purchase_Tax_Declaration_Form",
+    "id": "011325003",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Vehicle_Purchase_Tax_Declaration_Form",
+  "caption": "车辆购置税申报表",
+  "id": "011325004",
+  "zh": "机动车销售统一发票代码",
+  "en": "Invoice_Code",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E146",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "Vehicle_Purchase_Tax_Declaration_Form",
+    "id": "011325004",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Vehicle_Purchase_Tax_Declaration_Form",
+  "caption": "车辆购置税申报表",
+  "id": "011325005",
+  "zh": "机动车销售统一发票号码",
+  "en": "Invoice_Number",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E147",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "Vehicle_Purchase_Tax_Declaration_Form",
+    "id": "011325005",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Vehicle_Purchase_Tax_Declaration_Form",
+  "caption": "车辆购置税申报表",
+  "id": "011325007",
+  "zh": "海关进口关税专用缴款书号码",
+  "en": "Customs_Payment_Number",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E148",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "Vehicle_Purchase_Tax_Declaration_Form",
+    "id": "011325007",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Vehicle_Purchase_Tax_Declaration_Form",
+  "caption": "车辆购置税申报表",
+  "id": "011325008",
+  "zh": "关税完税价格",
+  "en": "Customs_Dutiable_Value",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E149",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "Vehicle_Purchase_Tax_Declaration_Form",
+    "id": "011325008",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Vehicle_Purchase_Tax_Declaration_Form",
+  "caption": "车辆购置税申报表",
+  "id": "011325009",
+  "zh": "关税",
+  "en": "Customs_Duty",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E150",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "Vehicle_Purchase_Tax_Declaration_Form",
+    "id": "011325009",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Vehicle_Purchase_Tax_Declaration_Form",
+  "caption": "车辆购置税申报表",
+  "id": "011325010",
+  "zh": "消费税",
+  "en": "Consumption_Tax",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E151",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "Vehicle_Purchase_Tax_Declaration_Form",
+    "id": "011325010",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Vehicle_Purchase_Tax_Declaration_Form",
+  "caption": "车辆购置税申报表",
+  "id": "011325011",
+  "zh": "其他有效凭证名称",
+  "en": "Other_Document_Name",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E152",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "Vehicle_Purchase_Tax_Declaration_Form",
+    "id": "011325011",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Vehicle_Purchase_Tax_Declaration_Form",
+  "caption": "车辆购置税申报表",
+  "id": "011325012",
+  "zh": "其他有效凭证号码",
+  "en": "Other_Document_Number",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E153",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "Vehicle_Purchase_Tax_Declaration_Form",
+    "id": "011325012",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Vehicle_Purchase_Tax_Declaration_Form",
+  "caption": "车辆购置税申报表",
+  "id": "011325013",
+  "zh": "其他有效凭证价格",
+  "en": "Other_Document_Price",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E154",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "Vehicle_Purchase_Tax_Declaration_Form",
+    "id": "011325013",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Vehicle_Purchase_Tax_Declaration_Form",
+  "caption": "车辆购置税申报表",
+  "id": "011325017",
+  "zh": "车辆拟登记地点",
+  "en": "Registration_Location",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E155",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "Vehicle_Purchase_Tax_Declaration_Form",
+    "id": "011325017",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Vehicle_Purchase_Tax_Declaration_Form",
+  "caption": "车辆购置税申报表",
+  "id": "011314004",
+  "zh": "优惠税率",
+  "en": "Preferential_Tax_Percentage",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E156",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "TAX",
+    "entity": "Vehicle_Purchase_Tax_Declaration_Form",
+    "id": "011314004",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0114",
+  "xsd": "LEASE",
+  "table": "ROU_Master",
+  "caption": "使用权资产卡片表",
+  "id": "011401014",
+  "zh": "出租方ID",
+  "en": "Lessor_ID",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E157",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "LEASE",
+    "entity": "ROU_Master",
+    "id": "011401014",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0114",
+  "xsd": "LEASE",
+  "table": "ROU_Depreciation",
+  "caption": "使用权资产折旧表",
+  "id": "010106035",
+  "zh": "制单日期",
+  "en": "Created_Date",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E158",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "LEASE",
+    "entity": "ROU_Depreciation",
+    "id": "010106035",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0114",
+  "xsd": "LEASE",
+  "table": "ROU_Depreciation",
+  "caption": "使用权资产折旧表",
+  "id": "010106036",
+  "zh": "制单时间",
+  "en": "Created_Time",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E159",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "LEASE",
+    "entity": "ROU_Depreciation",
+    "id": "010106036",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0114",
+  "xsd": "LEASE",
+  "table": "Lease_Invoice",
+  "caption": "发票表",
+  "id": "011401016",
+  "zh": "状态",
+  "en": "Status",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E160",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "LEASE",
+    "entity": "Lease_Invoice",
+    "id": "011401016",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0114",
+  "xsd": "LEASE",
+  "table": "Lease_VAT",
+  "caption": "增值税表",
+  "id": "011401016",
+  "zh": "状态",
+  "en": "Status",
+  "text_now": "必选",
+  "xsd_now": "可选（nillable=true）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E161",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "LEASE",
+    "entity": "Lease_VAT",
+    "id": "011401016",
+    "value": "可选"
+   }
+  ]
+ },
+ {
+  "problem": "1b",
+  "standard": "0108",
+  "xsd": "ECSALE",
+  "table": "Sales_Distribution",
+  "caption": "配货单表",
+  "id": "010315001",
+  "zh": "快递单号",
+  "en": "Express_Bill_Number",
+  "text_now": "可选",
+  "xsd_now": "必选（nillable=false）",
+  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R2",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "xsd_ops": [],
+  "n": "E162",
+  "text_ops": [
+   {
+    "op": "table_constraint",
+    "xsd": "ECSALE",
+    "entity": "Sales_Distribution",
+    "id": "010315001",
+    "value": "必选"
+   }
+  ]
+ },
+ {
+  "problem": "2c",
+  "standard": "0103",
+  "xsd": "SALE",
+  "table": "Sales_Customs",
+  "caption": "报关单表",
+  "id": "010312027",
+  "zh": "项号",
+  "en": "Goods_Number",
+  "text_now": "数值型 N19",
+  "xsd_now": "xs:decimal 19位",
+  "fix": "正文表示改为N..19",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1没有定长数值型；“项号”是商品在报关单中的序号，XSD的19位整数即N..19。实例文件在此填了带前导零的编码，与说明不符，宜一并更正实例。",
+  "xsd_ops": [],
+  "n": "E163",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010312027",
+    "value": "N..19"
+   }
+  ]
+ },
+ {
+  "problem": "2c",
+  "standard": "0103",
+  "xsd": "SALE",
+  "table": "Sales_Rebate",
+  "caption": "销售返利表",
+  "id": "010314010",
+  "zh": "支付时间",
+  "en": "Payment_Time",
+  "text_now": "日期时间型 YYYYMMDDThhmmss",
+  "xsd_now": "xs:time",
+  "fix": "正文表示改为YYYY-MM-DDThh:mm:ss；XSD改为xs:dateTime",
+  "fix_text": true,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R4",
+  "reason": "表1和其余日期时间型数据元均用扩展格式；“支付时间”需要日期，xs:time不含日期。SALE实例中有一个只写时间的取值（14:03:23），改后需补日期。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Rebate",
+    "element": "Payment_Time",
+    "base": "xs:dateTime",
+    "facets": {}
+   }
+  ],
+  "n": "E164",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010314010",
+    "value": "YYYY-MM-DDThh:mm:ss"
+   }
+  ]
+ },
+ {
+  "problem": "2b",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Bank_Daily_Balance_Sheet",
+  "caption": "银行日余额表",
+  "id": "011202018",
+  "zh": "是否受限",
+  "en": "Is_Restricted",
+  "text_now": "布尔型 C1",
+  "xsd_now": "xs:string 定长1",
+  "fix": "XSD改为xs:boolean",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1规定布尔型用C1表示，其他各份XSD均写成xs:boolean；实例文件取值为1和0，改后仍能通过。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Bank_Daily_Balance_Sheet",
+    "element": "Is_Restricted",
+    "base": "xs:boolean",
+    "facets": {}
+   }
+  ],
+  "n": "E165",
+  "text_ops": []
+ },
+ {
+  "problem": "2b",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Notes_Receivable_MB",
+  "caption": "应收票据备查表",
+  "id": "011208025",
+  "zh": "是否已背书",
+  "en": "Endorsed_Or_Not",
+  "text_now": "布尔型 C1",
+  "xsd_now": "xs:string 定长1",
+  "fix": "XSD改为xs:boolean",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1规定布尔型用C1表示，其他各份XSD均写成xs:boolean；实例文件取值为1和0，改后仍能通过。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Notes_Receivable_MB",
+    "element": "Endorsed_Or_Not",
+    "base": "xs:boolean",
+    "facets": {}
+   }
+  ],
+  "n": "E166",
+  "text_ops": []
+ },
+ {
+  "problem": "2b",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Notes_Receivable_MB",
+  "caption": "应收票据备查表",
+  "id": "011208026",
+  "zh": "是否已贴现",
+  "en": "Discounted_Or_Not",
+  "text_now": "布尔型 C1",
+  "xsd_now": "xs:string 定长1",
+  "fix": "XSD改为xs:boolean",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1规定布尔型用C1表示，其他各份XSD均写成xs:boolean；实例文件取值为1和0，改后仍能通过。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Notes_Receivable_MB",
+    "element": "Discounted_Or_Not",
+    "base": "xs:boolean",
+    "facets": {}
+   }
+  ],
+  "n": "E167",
+  "text_ops": []
+ },
+ {
+  "problem": "2b",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Notes_Receivable_MB",
+  "caption": "应收票据备查表",
+  "id": "011208027",
+  "zh": "是否逾期",
+  "en": "Overdue_Or_Not",
+  "text_now": "布尔型 C1",
+  "xsd_now": "xs:string 定长1",
+  "fix": "XSD改为xs:boolean",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1规定布尔型用C1表示，其他各份XSD均写成xs:boolean；实例文件取值为1和0，改后仍能通过。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Notes_Receivable_MB",
+    "element": "Overdue_Or_Not",
+    "base": "xs:boolean",
+    "facets": {}
+   }
+  ],
+  "n": "E168",
+  "text_ops": []
+ },
+ {
+  "problem": "2b",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Notes_Receivable_MB",
+  "caption": "应收票据备查表",
+  "id": "011208028",
+  "zh": "是否质押",
+  "en": "Pledged_Or_Not",
+  "text_now": "布尔型 C1",
+  "xsd_now": "xs:string 定长1",
+  "fix": "XSD改为xs:boolean",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1规定布尔型用C1表示，其他各份XSD均写成xs:boolean；实例文件取值为1和0，改后仍能通过。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Notes_Receivable_MB",
+    "element": "Pledged_Or_Not",
+    "base": "xs:boolean",
+    "facets": {}
+   }
+  ],
+  "n": "E169",
+  "text_ops": []
+ },
+ {
+  "problem": "2b",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Bank_Loan_Contract",
+  "caption": "银行借款合同表",
+  "id": "011210029",
+  "zh": "是否关联方",
+  "en": "Related_Party_Or_Not",
+  "text_now": "布尔型 C1",
+  "xsd_now": "xs:string 定长1",
+  "fix": "XSD改为xs:boolean",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1规定布尔型用C1表示，其他各份XSD均写成xs:boolean；实例文件取值为1和0，改后仍能通过。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Bank_Loan_Contract",
+    "element": "Related_Party_Or_Not",
+    "base": "xs:boolean",
+    "facets": {}
+   }
+  ],
+  "n": "E170",
+  "text_ops": []
+ },
+ {
+  "problem": "2b",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Bank_Financial_Products",
+  "caption": "银行理财表",
+  "id": "011217008",
+  "zh": "是否被用于担保或存在其他使用限制",
+  "en": "Descriptions_Of_Whether_Financial_Products_Used_As_Guarantees_Or_Any_Other_Restrictions",
+  "text_now": "布尔型 C1",
+  "xsd_now": "xs:string 定长1",
+  "fix": "XSD改为xs:boolean",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1规定布尔型用C1表示，其他各份XSD均写成xs:boolean；实例文件取值为1和0，改后仍能通过。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Bank_Financial_Products",
+    "element": "Descriptions_Of_Whether_Financial_Products_Used_As_Guarantees_Or_Any_Other_Restrictions",
+    "base": "xs:boolean",
+    "facets": {}
+   }
+  ],
+  "n": "E171",
+  "text_ops": []
+ },
+ {
+  "problem": "2c",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011321013",
+  "zh": "最后修改时间",
+  "en": "Last_Modify_Time",
+  "text_now": "日期时间型 YYYYMMDDThhmmss",
+  "xsd_now": "xs:dateTime",
+  "fix": "正文表示改为YYYY-MM-DDThh:mm:ss",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1和其余日期时间型数据元均用扩展格式；“支付时间”需要日期，xs:time不含日期。",
+  "xsd_ops": [],
+  "n": "E172",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "011321013",
+    "value": "YYYY-MM-DDThh:mm:ss"
+   }
+  ]
+ },
+ {
+  "problem": "2c",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011321015",
+  "zh": "审批时间",
+  "en": "Approve_Time",
+  "text_now": "日期时间型 YYYYMMDDThhmmss",
+  "xsd_now": "xs:dateTime",
+  "fix": "正文表示改为YYYY-MM-DDThh:mm:ss",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1和其余日期时间型数据元均用扩展格式；“支付时间”需要日期，xs:time不含日期。",
+  "xsd_ops": [],
+  "n": "E173",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "011321015",
+    "value": "YYYY-MM-DDThh:mm:ss"
+   }
+  ]
+ },
+ {
+  "problem": "2c",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "CIT_Calculation",
+  "caption": "企业所得税计算表",
+  "id": "011321017",
+  "zh": "创建时间",
+  "en": "Create_Time",
+  "text_now": "日期时间型 YYYYMMDDThhmmss",
+  "xsd_now": "xs:dateTime",
+  "fix": "正文表示改为YYYY-MM-DDThh:mm:ss",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1和其余日期时间型数据元均用扩展格式；“支付时间”需要日期，xs:time不含日期。",
+  "xsd_ops": [],
+  "n": "E174",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "011321017",
+    "value": "YYYY-MM-DDThh:mm:ss"
+   }
+  ]
+ },
+ {
+  "problem": "2c",
+  "standard": "0108",
+  "xsd": "SALE",
+  "table": "Sales_Customs",
+  "caption": "报关单表",
+  "id": "010312027",
+  "zh": "项号",
+  "en": "Goods_Number",
+  "text_now": "数值型 N19",
+  "xsd_now": "xs:decimal 19位",
+  "fix": "正文表示改为N..19",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1没有定长数值型；“项号”是商品在报关单中的序号，XSD的19位整数即N..19。实例文件在此填了带前导零的编码，与说明不符，宜一并更正实例。",
+  "xsd_ops": [],
+  "n": "E175",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010312027",
+    "value": "N..19"
+   }
+  ]
+ },
+ {
+  "problem": "2c",
+  "standard": "0108",
+  "xsd": "SALE",
+  "table": "Sales_Rebate",
+  "caption": "销售返利表",
+  "id": "010314010",
+  "zh": "支付时间",
+  "en": "Payment_Time",
+  "text_now": "日期时间型 YYYYMMDDThhmmss",
+  "xsd_now": "xs:time",
+  "fix": "正文表示改为YYYY-MM-DDThh:mm:ss",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1和其余日期时间型数据元均用扩展格式；“支付时间”需要日期，xs:time不含日期。",
+  "xsd_ops": [],
+  "n": "E176",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010314010",
+    "value": "YYYY-MM-DDThh:mm:ss"
+   }
+  ]
+ },
+ {
+  "problem": "2b",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Other_Monetary_Funds_Daily_BS",
+  "caption": "其他货币资金日余额表",
+  "id": "011202018",
+  "zh": "是否受限",
+  "en": "Is_Restricted",
+  "text_now": "布尔型 C1",
+  "xsd_now": "xs:string 定长1",
+  "fix": "XSD改为xs:boolean",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1规定布尔型用C1表示，其他各份XSD均写成xs:boolean；实例文件取值为1和0，改后仍能通过。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Other_Monetary_Funds_Daily_BS",
+    "element": "Is_Restricted",
+    "base": "xs:boolean",
+    "facets": {}
+   }
+  ],
+  "n": "E177",
+  "text_ops": []
+ },
+ {
+  "problem": "2b",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Notes_Payable_MB",
+  "caption": "应付票据备查表",
+  "id": "011208027",
+  "zh": "是否逾期",
+  "en": "Overdue_Or_Not",
+  "text_now": "布尔型 C1",
+  "xsd_now": "xs:string 定长1",
+  "fix": "XSD改为xs:boolean",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1规定布尔型用C1表示，其他各份XSD均写成xs:boolean；实例文件取值为1和0，改后仍能通过。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Notes_Payable_MB",
+    "element": "Overdue_Or_Not",
+    "base": "xs:boolean",
+    "facets": {}
+   }
+  ],
+  "n": "E178",
+  "text_ops": []
+ },
+ {
+  "problem": "2b",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Notes_Payable_MB",
+  "caption": "应付票据备查表",
+  "id": "011208028",
+  "zh": "是否质押",
+  "en": "Pledged_Or_Not",
+  "text_now": "布尔型 C1",
+  "xsd_now": "xs:string 定长1",
+  "fix": "XSD改为xs:boolean",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1规定布尔型用C1表示，其他各份XSD均写成xs:boolean；实例文件取值为1和0，改后仍能通过。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Notes_Payable_MB",
+    "element": "Pledged_Or_Not",
+    "base": "xs:boolean",
+    "facets": {}
+   }
+  ],
+  "n": "E179",
+  "text_ops": []
+ },
+ {
+  "problem": "2c",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Deferred_Tax_Details",
+  "caption": "递延所得税明细表",
+  "id": "011321013",
+  "zh": "最后修改时间",
+  "en": "Last_Modify_Time",
+  "text_now": "日期时间型 YYYYMMDDThhmmss",
+  "xsd_now": "xs:dateTime",
+  "fix": "正文表示改为YYYY-MM-DDThh:mm:ss",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1和其余日期时间型数据元均用扩展格式；“支付时间”需要日期，xs:time不含日期。",
+  "xsd_ops": [],
+  "n": "E180",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "011321013",
+    "value": "YYYY-MM-DDThh:mm:ss"
+   }
+  ]
+ },
+ {
+  "problem": "2c",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Deferred_Tax_Details",
+  "caption": "递延所得税明细表",
+  "id": "011321015",
+  "zh": "审批时间",
+  "en": "Approve_Time",
+  "text_now": "日期时间型 YYYYMMDDThhmmss",
+  "xsd_now": "xs:dateTime",
+  "fix": "正文表示改为YYYY-MM-DDThh:mm:ss",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1和其余日期时间型数据元均用扩展格式；“支付时间”需要日期，xs:time不含日期。",
+  "xsd_ops": [],
+  "n": "E181",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "011321015",
+    "value": "YYYY-MM-DDThh:mm:ss"
+   }
+  ]
+ },
+ {
+  "problem": "2c",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Deferred_Tax_Details",
+  "caption": "递延所得税明细表",
+  "id": "011321017",
+  "zh": "创建时间",
+  "en": "Create_Time",
+  "text_now": "日期时间型 YYYYMMDDThhmmss",
+  "xsd_now": "xs:dateTime",
+  "fix": "正文表示改为YYYY-MM-DDThh:mm:ss",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1和其余日期时间型数据元均用扩展格式；“支付时间”需要日期，xs:time不含日期。",
+  "xsd_ops": [],
+  "n": "E182",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "011321017",
+    "value": "YYYY-MM-DDThh:mm:ss"
+   }
+  ]
+ },
+ {
+  "problem": "2c",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Consumption_Tax_Calculation",
+  "caption": "消费税及附加税费计算表",
+  "id": "011321013",
+  "zh": "最后修改时间",
+  "en": "Last_Modify_Time",
+  "text_now": "日期时间型 YYYYMMDDThhmmss",
+  "xsd_now": "xs:dateTime",
+  "fix": "正文表示改为YYYY-MM-DDThh:mm:ss",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1和其余日期时间型数据元均用扩展格式；“支付时间”需要日期，xs:time不含日期。",
+  "xsd_ops": [],
+  "n": "E183",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "011321013",
+    "value": "YYYY-MM-DDThh:mm:ss"
+   }
+  ]
+ },
+ {
+  "problem": "2c",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Consumption_Tax_Calculation",
+  "caption": "消费税及附加税费计算表",
+  "id": "011321015",
+  "zh": "审批时间",
+  "en": "Approve_Time",
+  "text_now": "日期时间型 YYYYMMDDThhmmss",
+  "xsd_now": "xs:dateTime",
+  "fix": "正文表示改为YYYY-MM-DDThh:mm:ss",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1和其余日期时间型数据元均用扩展格式；“支付时间”需要日期，xs:time不含日期。",
+  "xsd_ops": [],
+  "n": "E184",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "011321015",
+    "value": "YYYY-MM-DDThh:mm:ss"
+   }
+  ]
+ },
+ {
+  "problem": "2c",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Consumption_Tax_Calculation",
+  "caption": "消费税及附加税费计算表",
+  "id": "011321017",
+  "zh": "创建时间",
+  "en": "Create_Time",
+  "text_now": "日期时间型 YYYYMMDDThhmmss",
+  "xsd_now": "xs:dateTime",
+  "fix": "正文表示改为YYYY-MM-DDThh:mm:ss",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1和其余日期时间型数据元均用扩展格式；“支付时间”需要日期，xs:time不含日期。",
+  "xsd_ops": [],
+  "n": "E185",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "011321017",
+    "value": "YYYY-MM-DDThh:mm:ss"
+   }
+  ]
+ },
+ {
+  "problem": "2c",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Vehicle_Purchase_Tax_Calculation",
+  "caption": "车辆购置税计算表",
+  "id": "011321013",
+  "zh": "最后修改时间",
+  "en": "Last_Modify_Time",
+  "text_now": "日期时间型 YYYYMMDDThhmmss",
+  "xsd_now": "xs:dateTime",
+  "fix": "正文表示改为YYYY-MM-DDThh:mm:ss",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1和其余日期时间型数据元均用扩展格式；“支付时间”需要日期，xs:time不含日期。",
+  "xsd_ops": [],
+  "n": "E186",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "011321013",
+    "value": "YYYY-MM-DDThh:mm:ss"
+   }
+  ]
+ },
+ {
+  "problem": "2c",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Vehicle_Purchase_Tax_Calculation",
+  "caption": "车辆购置税计算表",
+  "id": "011321015",
+  "zh": "审批时间",
+  "en": "Approve_Time",
+  "text_now": "日期时间型 YYYYMMDDThhmmss",
+  "xsd_now": "xs:dateTime",
+  "fix": "正文表示改为YYYY-MM-DDThh:mm:ss",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1和其余日期时间型数据元均用扩展格式；“支付时间”需要日期，xs:time不含日期。",
+  "xsd_ops": [],
+  "n": "E187",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "011321015",
+    "value": "YYYY-MM-DDThh:mm:ss"
+   }
+  ]
+ },
+ {
+  "problem": "2c",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Vehicle_Purchase_Tax_Calculation",
+  "caption": "车辆购置税计算表",
+  "id": "011321017",
+  "zh": "创建时间",
+  "en": "Create_Time",
+  "text_now": "日期时间型 YYYYMMDDThhmmss",
+  "xsd_now": "xs:dateTime",
+  "fix": "正文表示改为YYYY-MM-DDThh:mm:ss",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1和其余日期时间型数据元均用扩展格式；“支付时间”需要日期，xs:time不含日期。",
+  "xsd_ops": [],
+  "n": "E188",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "011321017",
+    "value": "YYYY-MM-DDThh:mm:ss"
+   }
+  ]
+ },
+ {
+  "problem": "2c",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Other_Tax_Calculation",
+  "caption": "其他税种计算表",
+  "id": "011321013",
+  "zh": "最后修改时间",
+  "en": "Last_Modify_Time",
+  "text_now": "日期时间型 YYYYMMDDThhmmss",
+  "xsd_now": "xs:dateTime",
+  "fix": "正文表示改为YYYY-MM-DDThh:mm:ss",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1和其余日期时间型数据元均用扩展格式；“支付时间”需要日期，xs:time不含日期。",
+  "xsd_ops": [],
+  "n": "E189",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "011321013",
+    "value": "YYYY-MM-DDThh:mm:ss"
+   }
+  ]
+ },
+ {
+  "problem": "2c",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Other_Tax_Calculation",
+  "caption": "其他税种计算表",
+  "id": "011321015",
+  "zh": "审批时间",
+  "en": "Approve_Time",
+  "text_now": "日期时间型 YYYYMMDDThhmmss",
+  "xsd_now": "xs:dateTime",
+  "fix": "正文表示改为YYYY-MM-DDThh:mm:ss",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1和其余日期时间型数据元均用扩展格式；“支付时间”需要日期，xs:time不含日期。",
+  "xsd_ops": [],
+  "n": "E190",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "011321015",
+    "value": "YYYY-MM-DDThh:mm:ss"
+   }
+  ]
+ },
+ {
+  "problem": "2c",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Other_Tax_Calculation",
+  "caption": "其他税种计算表",
+  "id": "011321017",
+  "zh": "创建时间",
+  "en": "Create_Time",
+  "text_now": "日期时间型 YYYYMMDDThhmmss",
+  "xsd_now": "xs:dateTime",
+  "fix": "正文表示改为YYYY-MM-DDThh:mm:ss",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R4",
+  "reason": "表1和其余日期时间型数据元均用扩展格式；“支付时间”需要日期，xs:time不含日期。",
+  "xsd_ops": [],
+  "n": "E191",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "011321017",
+    "value": "YYYY-MM-DDThh:mm:ss"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Bank_Loan_Disbursement_Details",
+  "caption": "银行借款放款明细表",
+  "id": "011211001",
+  "zh": "放款单编号",
+  "en": "Entrusted_Loan_Disbursement_Code",
+  "text_now": "字符型 C..60",
+  "xsd_now": "xs:string 最长80",
+  "fix": "正文表示改为C..80",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "同一数据元应只有一个长度；取正文与各XSD中的较大值80，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [],
+  "n": "E192",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "011211001",
+    "value": "C..80"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "EL_Disbursement_Details",
+  "caption": "委托贷款放款明细表",
+  "id": "011211001",
+  "zh": "放款单编号",
+  "en": "Entrusted_Loan_Disbursement_Code",
+  "text_now": "字符型 C..60",
+  "xsd_now": "xs:string 最长80",
+  "fix": "正文表示改为C..80",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "同一数据元应只有一个长度；取正文与各XSD中的较大值80，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [],
+  "n": "E193",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "011211001",
+    "value": "C..80"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "External_Guarantee_MB",
+  "caption": "对外担保备查簿表",
+  "id": "011216005",
+  "zh": "担保人",
+  "en": "Guarantor",
+  "text_now": "字符型 C..512",
+  "xsd_now": "xs:string 最长2000",
+  "fix": "正文表示改为C..2000",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "同一数据元应只有一个长度；取正文与各XSD中的较大值2000，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [],
+  "n": "E194",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "011216005",
+    "value": "C..2000"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0106",
+  "xsd": "RECEIVABLE",
+  "table": "Accounts_Receivable_Balance",
+  "caption": "应收款项余额表",
+  "id": "010301011",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "字符型 C..25",
+  "xsd_now": "xs:string 最长500",
+  "fix": "正文表示改为C..500；各XSD中该数据元统一为xs:string 最长500（共16处需改）",
+  "fix_text": true,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "“备注”最长25个字符明显偏短，0106、0112的XSD已用500。同一数据元应只有一个长度；取正文与各XSD中的较大值500，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Contract",
+    "element": "Remarks",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "500"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Order",
+    "element": "Remarks",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "500"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Invoice",
+    "element": "Remarks",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "500"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_VAT",
+    "element": "Remarks",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "500"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Lading",
+    "element": "Remarks",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "500"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Shipping_Order",
+    "element": "Remarks",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "500"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Customs",
+    "element": "Remarks",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "500"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Express_Bill",
+    "element": "Remarks",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "500"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Contract",
+    "element": "Remarks",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "500"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Order",
+    "element": "Remarks",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "500"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Invoice",
+    "element": "Remarks",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "500"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_VAT",
+    "element": "Remarks",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "500"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Lading",
+    "element": "Remarks",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "500"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Shipping_Order",
+    "element": "Remarks",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "500"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Customs",
+    "element": "Remarks",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "500"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Express_Bill",
+    "element": "Remarks",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "500"
+    }
+   }
+  ],
+  "n": "E195",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010301011",
+    "value": "C..500"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0106",
+  "xsd": "RECEIVABLE",
+  "table": "Accounts_Receivable_Cash_Received",
+  "caption": "应收款项收款结算表",
+  "id": "010301011",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "字符型 C..25",
+  "xsd_now": "xs:string 最长500",
+  "fix": "正文表示改为C..500",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "“备注”最长25个字符明显偏短，0106、0112的XSD已用500。同一数据元应只有一个长度；取正文与各XSD中的较大值500，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [],
+  "n": "E196",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010301011",
+    "value": "C..500"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0106",
+  "xsd": "RECEIVABLE",
+  "table": "Accounts_Receivable_Cash_Application",
+  "caption": "应收款项资金核销表",
+  "id": "010301011",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "字符型 C..25",
+  "xsd_now": "xs:string 最长500",
+  "fix": "正文表示改为C..500",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "“备注”最长25个字符明显偏短，0106、0112的XSD已用500。同一数据元应只有一个长度；取正文与各XSD中的较大值500，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [],
+  "n": "E197",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010301011",
+    "value": "C..500"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0106",
+  "xsd": "RECEIVABLE",
+  "table": "Accounts_Receivable_Individual_Provision_Assessment",
+  "caption": "按单项计提坏账准备表",
+  "id": "010301011",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "字符型 C..25",
+  "xsd_now": "xs:string 最长500",
+  "fix": "正文表示改为C..500",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "“备注”最长25个字符明显偏短，0106、0112的XSD已用500。同一数据元应只有一个长度；取正文与各XSD中的较大值500，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [],
+  "n": "E198",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010301011",
+    "value": "C..500"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Details_Of_RP_Transactions",
+  "caption": "收付款交易明细表",
+  "id": "010301011",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "字符型 C..25",
+  "xsd_now": "xs:string 最长500",
+  "fix": "正文表示改为C..500",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "“备注”最长25个字符明显偏短，0106、0112的XSD已用500。同一数据元应只有一个长度；取正文与各XSD中的较大值500，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [],
+  "n": "E199",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010301011",
+    "value": "C..500"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Bank_Daily_Balance_Sheet",
+  "caption": "银行日余额表",
+  "id": "010301011",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "字符型 C..25",
+  "xsd_now": "xs:string 最长500",
+  "fix": "正文表示改为C..500",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "“备注”最长25个字符明显偏短，0106、0112的XSD已用500。同一数据元应只有一个长度；取正文与各XSD中的较大值500，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [],
+  "n": "E200",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010301011",
+    "value": "C..500"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Other_Monetary_Funds_Daily_BS",
+  "caption": "其他货币资金日余额表",
+  "id": "010301011",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "字符型 C..25",
+  "xsd_now": "xs:string 最长500",
+  "fix": "正文表示改为C..500",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "“备注”最长25个字符明显偏短，0106、0112的XSD已用500。同一数据元应只有一个长度；取正文与各XSD中的较大值500，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [],
+  "n": "E201",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010301011",
+    "value": "C..500"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Cash_Daily_Balance_Sheet",
+  "caption": "现金日余额表",
+  "id": "010301011",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "字符型 C..25",
+  "xsd_now": "xs:string 最长500",
+  "fix": "正文表示改为C..500",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "“备注”最长25个字符明显偏短，0106、0112的XSD已用500。同一数据元应只有一个长度；取正文与各XSD中的较大值500，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [],
+  "n": "E202",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010301011",
+    "value": "C..500"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Bank_Reconciliation_Statement",
+  "caption": "银行存款余额调节表",
+  "id": "010301011",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "字符型 C..25",
+  "xsd_now": "xs:string 最长500",
+  "fix": "正文表示改为C..500",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "“备注”最长25个字符明显偏短，0106、0112的XSD已用500。同一数据元应只有一个长度；取正文与各XSD中的较大值500，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [],
+  "n": "E203",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010301011",
+    "value": "C..500"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Outstanding_Items_In_BRS",
+  "caption": "银行存款余额调节未达账项明细表",
+  "id": "010301011",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "字符型 C..25",
+  "xsd_now": "xs:string 最长500",
+  "fix": "正文表示改为C..500",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "“备注”最长25个字符明显偏短，0106、0112的XSD已用500。同一数据元应只有一个长度；取正文与各XSD中的较大值500，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [],
+  "n": "E204",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010301011",
+    "value": "C..500"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Notes_Receivable_MB",
+  "caption": "应收票据备查表",
+  "id": "010301011",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "字符型 C..25",
+  "xsd_now": "xs:string 最长500",
+  "fix": "正文表示改为C..500",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "“备注”最长25个字符明显偏短，0106、0112的XSD已用500。同一数据元应只有一个长度；取正文与各XSD中的较大值500，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [],
+  "n": "E205",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010301011",
+    "value": "C..500"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Notes_Payable_MB",
+  "caption": "应付票据备查表",
+  "id": "010301011",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "字符型 C..25",
+  "xsd_now": "xs:string 最长500",
+  "fix": "正文表示改为C..500",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "“备注”最长25个字符明显偏短，0106、0112的XSD已用500。同一数据元应只有一个长度；取正文与各XSD中的较大值500，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [],
+  "n": "E206",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010301011",
+    "value": "C..500"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Bank_Financial_Products",
+  "caption": "银行理财表",
+  "id": "010301011",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "字符型 C..25",
+  "xsd_now": "xs:string 最长500",
+  "fix": "正文表示改为C..500",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "“备注”最长25个字符明显偏短，0106、0112的XSD已用500。同一数据元应只有一个长度；取正文与各XSD中的较大值500，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [],
+  "n": "E207",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010301011",
+    "value": "C..500"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Foreign_Exchange_Agreement",
+  "caption": "外汇买卖合约表",
+  "id": "010301011",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "字符型 C..25",
+  "xsd_now": "xs:string 最长500",
+  "fix": "正文表示改为C..500",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "“备注”最长25个字符明显偏短，0106、0112的XSD已用500。同一数据元应只有一个长度；取正文与各XSD中的较大值500，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [],
+  "n": "E208",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010301011",
+    "value": "C..500"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Letter_Of_Credit",
+  "caption": "信用证表",
+  "id": "010301011",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "字符型 C..25",
+  "xsd_now": "xs:string 最长500",
+  "fix": "正文表示改为C..500",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "“备注”最长25个字符明显偏短，0106、0112的XSD已用500。同一数据元应只有一个长度；取正文与各XSD中的较大值500，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [],
+  "n": "E209",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010301011",
+    "value": "C..500"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Bills_Receivable_Individual_PA",
+  "caption": "按单项计提坏账准备表",
+  "id": "010301011",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "字符型 C..25",
+  "xsd_now": "xs:string 最长500",
+  "fix": "正文表示改为C..500",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "“备注”最长25个字符明显偏短，0106、0112的XSD已用500。同一数据元应只有一个长度；取正文与各XSD中的较大值500，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [],
+  "n": "E210",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010301011",
+    "value": "C..500"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Bills_Receivable_Group_PA",
+  "caption": "按组合计提坏账准备表",
+  "id": "010301011",
+  "zh": "备注",
+  "en": "Remarks",
+  "text_now": "字符型 C..25",
+  "xsd_now": "xs:string 最长500",
+  "fix": "正文表示改为C..500",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "“备注”最长25个字符明显偏短，0106、0112的XSD已用500。同一数据元应只有一个长度；取正文与各XSD中的较大值500，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [],
+  "n": "E211",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010301011",
+    "value": "C..500"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0108",
+  "xsd": "ECSALE",
+  "table": "Sales_Distribution",
+  "caption": "配货单表",
+  "id": "010121001",
+  "zh": "仓库ID",
+  "en": "Location_ID",
+  "text_now": "字符型 C..60",
+  "xsd_now": "xs:string 最长128",
+  "fix": "正文表示改为C..128；各XSD中该数据元统一为xs:string 最长128（共9处需改）",
+  "fix_text": true,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "同一数据元应只有一个长度；取正文与各XSD中的较大值128，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "BAS",
+    "entity": "BAS_Warehouse",
+    "element": "Location_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Shipment",
+    "element": "Location_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECBAS",
+    "entity": "BAS_Warehouse",
+    "element": "Location_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Shipment",
+    "element": "Location_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "INVENTORY",
+    "entity": "INV_Location",
+    "element": "Location_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "INVENTORY",
+    "entity": "INV_On_Hand",
+    "element": "Location_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "INVENTORY",
+    "entity": "INV_Physical_Inventory",
+    "element": "Location_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "INVENTORY",
+    "entity": "INV_Period_Balance",
+    "element": "Location_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "INVENTORY",
+    "entity": "INV_Aging",
+    "element": "Location_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   }
+  ],
+  "n": "E212",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010121001",
+    "value": "C..128"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0108",
+  "xsd": "ECSALE",
+  "table": "Sales_Distribution",
+  "caption": "配货单表",
+  "id": "010304001",
+  "zh": "销售订单行ID",
+  "en": "Sales_Order_Line_ID",
+  "text_now": "字符型 C..60",
+  "xsd_now": "xs:string 最长128",
+  "fix": "正文表示改为C..128；各XSD中该数据元统一为xs:string 最长128（共20处需改）",
+  "fix_text": true,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "同一数据元应只有一个长度；取正文与各XSD中的较大值128，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Order_Details",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Invoice_Details",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Shipment_Details",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Lading",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Shipping_Order",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Customs",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Return",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Rebate",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Express_Bill",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Acceptance_Sheet",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Order_Details",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Invoice_Details",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Shipment_Details",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Lading",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Shipping_Order",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Customs",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Return",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Rebate",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Express_Bill",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Acceptance_Sheet",
+    "element": "Sales_Order_Line_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   }
+  ],
+  "n": "E213",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010304001",
+    "value": "C..128"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0108",
+  "xsd": "ECSALE",
+  "table": "Sales_Distribution_Of_Goods",
+  "caption": "商品铺货表",
+  "id": "010804003",
+  "zh": "店铺名称",
+  "en": "Store_Name",
+  "text_now": "字符型 C..512",
+  "xsd_now": "xs:string 最长100",
+  "fix": "各XSD中该数据元统一为xs:string 最长512（共1处需改）",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "同一数据元应只有一个长度；取正文与各XSD中的较大值512，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Distribution_Of_Goods",
+    "element": "Store_Name",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "512"
+    }
+   }
+  ],
+  "n": "E214",
+  "text_ops": []
+ },
+ {
+  "problem": "2a",
+  "standard": "0108",
+  "xsd": "ECBANK",
+  "table": "Bank_Third_Party_Payment_Transaction",
+  "caption": "三方支付流水表",
+  "id": "010303001",
+  "zh": "销售订单ID",
+  "en": "Sales_Order_ID",
+  "text_now": "字符型 C..60",
+  "xsd_now": "xs:string 最长128",
+  "fix": "正文表示改为C..128；各XSD中该数据元统一为xs:string 最长128（共22处需改）",
+  "fix_text": true,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "同一数据元应只有一个长度；取正文与各XSD中的较大值128，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Order",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Order_Details",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Invoice_Details",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Shipment",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Lading",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Shipping_Order",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Return",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Rebate",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Express_Bill",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Acceptance_Sheet",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "RECEIVABLE",
+    "entity": "Accounts_Receivable_Individual_Provision_Assessment",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Order",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Order_Details",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Invoice_Details",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Shipment",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Lading",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Shipping_Order",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Return",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Rebate",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Express_Bill",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Acceptance_Sheet",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Distribution",
+    "element": "Sales_Order_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "128"
+    }
+   }
+  ],
+  "n": "E215",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010303001",
+    "value": "C..128"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0109",
+  "xsd": "INVENTORY",
+  "table": "INV_Product_Type",
+  "caption": "物料类别表",
+  "id": "010120004",
+  "zh": "物料类别名称",
+  "en": "Product_Type_Name",
+  "text_now": "字符型 C..512",
+  "xsd_now": "xs:string 最长100",
+  "fix": "各XSD中该数据元统一为xs:string 最长512（共1处需改）",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "同一数据元应只有一个长度；取正文与各XSD中的较大值512，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "INVENTORY",
+    "entity": "INV_Product_Type",
+    "element": "Product_Type_Name",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "512"
+    }
+   }
+  ],
+  "n": "E216",
+  "text_ops": []
+ },
+ {
+  "problem": "2a",
+  "standard": "0109",
+  "xsd": "INVENTORY",
+  "table": "INV_Product",
+  "caption": "物料详情表",
+  "id": "010120007",
+  "zh": "物料名称",
+  "en": "Product_Name",
+  "text_now": "字符型 C..512",
+  "xsd_now": "xs:string 最长100",
+  "fix": "各XSD中该数据元统一为xs:string 最长512（共1处需改）",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "同一数据元应只有一个长度；取正文与各XSD中的较大值512，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "INVENTORY",
+    "entity": "INV_Product",
+    "element": "Product_Name",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "512"
+    }
+   }
+  ],
+  "n": "E217",
+  "text_ops": []
+ },
+ {
+  "problem": "2a",
+  "standard": "0109",
+  "xsd": "INVENTORY",
+  "table": "INV_Physical_Inventory",
+  "caption": "盘点单明细表",
+  "id": "010120002",
+  "zh": "物料类别ID",
+  "en": "Product_Type_ID",
+  "text_now": "字符型 C..60",
+  "xsd_now": "xs:string 最长50",
+  "fix": "各XSD中该数据元统一为xs:string 最长60（共1处需改）",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "同一数据元应只有一个长度；取正文与各XSD中的较大值60，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "INVENTORY",
+    "entity": "INV_Physical_Inventory",
+    "element": "Product_Type_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "60"
+    }
+   }
+  ],
+  "n": "E218",
+  "text_ops": []
+ },
+ {
+  "problem": "2a",
+  "standard": "0110",
+  "xsd": "PPE",
+  "table": "PPE_Master",
+  "caption": "固定资产卡片表",
+  "id": "010120001",
+  "zh": "物料ID",
+  "en": "Product_ID",
+  "text_now": "字符型 C..60",
+  "xsd_now": "xs:string 最长75",
+  "fix": "正文表示改为C..75；各XSD中该数据元统一为xs:string 最长75（共27处需改）",
+  "fix_text": true,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "同一数据元应只有一个长度；取正文与各XSD中的较大值75，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "BAS",
+    "entity": "BAS_Product",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Contract_Details",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Order_Details",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Invoice_Details",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Shipment_Details",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Return",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "SALE",
+    "entity": "Sales_Acceptance_Sheet",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Requisitions_Details",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Contract_Details",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Order_Details",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Invoice_Details",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Materials_Received_Details",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Rebate",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "PURCHASE",
+    "entity": "Purchase_Acceptance_Sheet",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECBAS",
+    "entity": "BAS_Product",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Contract_Details",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Order_Details",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Invoice_Details",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Shipment_Details",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Return",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECSALE",
+    "entity": "Sales_Acceptance_Sheet",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "INVENTORY",
+    "entity": "INV_Product",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "INVENTORY",
+    "entity": "INV_On_Hand",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "INVENTORY",
+    "entity": "INV_Transaction",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "INVENTORY",
+    "entity": "INV_Physical_Inventory",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "INVENTORY",
+    "entity": "INV_Period_Balance",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "INVENTORY",
+    "entity": "INV_Aging",
+    "element": "Product_ID",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "75"
+    }
+   }
+  ],
+  "n": "E219",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010120001",
+    "value": "C..75"
+   }
+  ]
+ },
+ {
+  "problem": "2a",
+  "standard": "0110",
+  "xsd": "PPE",
+  "table": "PPE_Depreciation",
+  "caption": "固定资产折旧表",
+  "id": "011002020",
+  "zh": "固定资产残值",
+  "en": "Residual_Value",
+  "text_now": "数值型 N..20,4",
+  "xsd_now": "xs:decimal 22位、4位小数",
+  "fix": "各XSD中该数据元统一为xs:decimal 20位、4位小数（共1处需改）",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "勘误",
+  "rule": "R3",
+  "reason": "系列中金额一律为N..20,4（XSD 20位、4位小数），此处22位应为笔误。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "PPE",
+    "entity": "PPE_Depreciation",
+    "element": "Residual_Value",
+    "base": "xs:decimal",
+    "facets": {
+     "totalDigits": "20",
+     "fractionDigits": "4"
+    }
+   }
+  ],
+  "n": "E220",
+  "text_ops": []
+ },
+ {
+  "problem": "2a",
+  "standard": "0111",
+  "xsd": "PAYROLL",
+  "table": "PAY_Payslips",
+  "caption": "员工薪酬表",
+  "id": "010103012",
+  "zh": "部门编码",
+  "en": "Department_Code",
+  "text_now": "字符型 C..25",
+  "xsd_now": "xs:string 最长60",
+  "fix": "正文表示改为C..60；各XSD中该数据元统一为xs:string 最长60（共4处需改）",
+  "fix_text": true,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R3",
+  "reason": "同一数据元应只有一个长度；取正文与各XSD中的较大值60，现有能通过校验的文件不会因此失效。",
+  "xsd_ops": [
+   {
+    "op": "type",
+    "xsd": "BAS",
+    "entity": "BAS_Employee",
+    "element": "Department_Code",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "60"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "BAS",
+    "entity": "BAS_User",
+    "element": "Department_Code",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "60"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECBAS",
+    "entity": "BAS_Employee",
+    "element": "Department_Code",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "60"
+    }
+   },
+   {
+    "op": "type",
+    "xsd": "ECBAS",
+    "entity": "BAS_User",
+    "element": "Department_Code",
+    "base": "xs:string",
+    "facets": {
+     "maxLength": "60"
+    }
+   }
+  ],
+  "n": "E221",
+  "text_ops": [
+   {
+    "op": "repr",
+    "id": "010103012",
+    "value": "C..60"
+   }
+  ]
+ },
+ {
+  "problem": "2d",
+  "standard": "0103",
+  "xsd": "SALE",
+  "table": "Sales_Return",
+  "caption": "销售退回表",
+  "id": "010313006",
+  "zh": "销售退回数量",
+  "en": "Sales_Return_Quantity",
+  "text_now": "字符型 N..10",
+  "xsd_now": "xs:decimal 10位",
+  "fix": "正文数据类型改为数值型",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R6",
+  "reason": "表示N..10是数值型；0108重述时已改正，XSD也是数值。",
+  "xsd_ops": [],
+  "n": "E222",
+  "text_ops": [
+   {
+    "op": "type",
+    "id": "010313006",
+    "value": "数值型"
+   }
+  ]
+ },
+ {
+  "problem": "2d",
+  "standard": "0101",
+  "xsd": "",
+  "table": "",
+  "caption": "",
+  "id": "010105003",
+  "zh": "客户名称",
+  "en": "Customer_Name",
+  "text_now": "字符 C..512",
+  "xsd_now": "",
+  "fix": "正文数据类型改为字符型",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R6",
+  "reason": "表1中没有“字符”这一类型；0108重述时已改正。",
+  "xsd_ops": [],
+  "n": "E223",
+  "text_ops": [
+   {
+    "op": "type",
+    "id": "010105003",
+    "value": "字符型"
+   }
+  ]
+ },
+ {
+  "problem": "3",
+  "standard": "0109",
+  "xsd": "INVENTORY",
+  "table": "INV_Aging",
+  "caption": "存货库龄表",
+  "id": "010908004",
+  "zh": "",
+  "en": "Remarks",
+  "text_now": "列有未定义的010908004",
+  "xsd_now": "Remarks 最长500、必选",
+  "fix": "改为引用0109已定义的“备注”010906007（字符型、C..500），与XSD一致",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R5",
+  "reason": "第6章没有010908004；0109自身的备注010906007类型、长度与XSD相同。",
+  "xsd_ops": [],
+  "n": "E224",
+  "text_ops": [
+   {
+    "op": "column_id",
+    "xsd": "INVENTORY",
+    "entity": "INV_Aging",
+    "from": "010908004",
+    "to": "010906007"
+   }
+  ]
+ },
+ {
+  "problem": "3",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Notes_Receivable_MB",
+  "caption": "应收票据备查表",
+  "id": "011208030",
+  "zh": "",
+  "en": "Endorsement_Third_Party_Name",
+  "text_now": "列有未定义的011208030",
+  "xsd_now": "Endorsement_Third_Party_Name 最长512、可选",
+  "fix": "在第6章补定义011208030 背书转让的第三方名称 Endorsement_Third_Party_Name，字符型、C..512、可选",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R5",
+  "reason": "数据元的类型、长度、约束取自XSD。",
+  "xsd_ops": [],
+  "n": "E225",
+  "text_ops": [
+   {
+    "op": "define",
+    "id": "011208030",
+    "zh": "背书转让的第三方名称",
+    "en": "Endorsement_Third_Party_Name",
+    "type": "字符型",
+    "repr": "C..512",
+    "constraint": "可选",
+    "source": "",
+    "standard": "T/CICPA 0112"
+   }
+  ]
+ },
+ {
+  "problem": "3",
+  "standard": "0113",
+  "xsd": "TAX",
+  "table": "Tax_Invoice_Specific_Construction_Services",
+  "caption": "电子发票特定要素建筑服务表",
+  "id": "011303003",
+  "zh": "土地增值税项目编号",
+  "en": "Land_Value_Increment_Tax_Project_Number",
+  "text_now": "未列011303003",
+  "xsd_now": "含该元素（最长40、可选）",
+  "fix": "在建筑服务表中按XSD的位置补列011303003 土地增值税项目编号",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R5",
+  "reason": "该数据元定义在6.3节建筑服务下，XSD也在建筑服务表中包含它。",
+  "xsd_ops": [],
+  "n": "E226",
+  "text_ops": []
+ },
+ {
+  "problem": "3",
+  "standard": "0112",
+  "xsd": "FUNDSBORROWINGS",
+  "table": "Bank_Loan_Repayment_Details",
+  "caption": "银行借款还款明细表",
+  "id": "011211002",
+  "zh": "放款日期",
+  "en": "Loan_Contract_Number",
+  "text_now": "第2行写作011211002 借款合同号",
+  "xsd_now": "Loan_Contract_Number",
+  "fix": "标识符改为011210002",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R5",
+  "reason": "“借款合同号”的标识符是011210002，与XSD和表中名称一致。",
+  "xsd_ops": [],
+  "n": "E227",
+  "text_ops": [
+   {
+    "op": "column_id",
+    "xsd": "FUNDSBORROWINGS",
+    "entity": "Bank_Loan_Repayment_Details",
+    "from": "011211002",
+    "to": "011210002"
+   }
+  ]
+ },
+ {
+  "problem": "3",
+  "standard": "0111",
+  "xsd": "PAYROLL",
+  "table": "PAY_Payslip_Detail",
+  "caption": "员工薪酬明细表",
+  "id": "011104001",
+  "zh": "薪酬明细表ID",
+  "en": "Payslip_Line_ID",
+  "text_now": "Payroll_Detail_ID",
+  "xsd_now": "Payslip_Line_ID",
+  "fix": "正文英文名称改为Payslip_Line_ID",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R5",
+  "reason": "按R5保留XSD名称，现有文件不受影响。",
+  "xsd_ops": [],
+  "n": "E228",
+  "text_ops": [
+   {
+    "op": "en",
+    "id": "011104001",
+    "value": "Payslip_Line_ID"
+   }
+  ]
+ },
+ {
+  "problem": "3",
+  "standard": "0108",
+  "xsd": "ECSALE",
+  "table": "Sales_Order",
+  "caption": "订单表",
+  "id": "010808002",
+  "zh": "营销活动ID",
+  "en": "Campaign_ID",
+  "text_now": "Campaign_ID",
+  "xsd_now": "Marketing_ID",
+  "fix": "XSD订单表中改为Campaign_ID",
+  "fix_text": false,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R5",
+  "reason": "同一XSD的营销活动表已用Campaign_ID，同一标识符在一份XSD中两个名称；按正文统一。按旧XSD生成的订单表文件需改名。",
+  "xsd_ops": [
+   {
+    "op": "rename",
+    "xsd": "ECSALE",
+    "entity": "Sales_Order",
+    "element": "Marketing_ID",
+    "to": "Campaign_ID"
+   }
+  ],
+  "n": "E229",
+  "text_ops": []
+ },
+ {
+  "problem": "3",
+  "standard": "0108",
+  "xsd": "ECSALE",
+  "table": "Sales_VAT",
+  "caption": "增值税表",
+  "id": "010309008",
+  "zh": "开票日期",
+  "en": "Issue_Date",
+  "text_now": "Invoice_date（0103）/Issue_Date（0108）",
+  "xsd_now": "ECSALE为Issue_Date，SALE为Invoice_date",
+  "fix": "统一为Issue_Date：改0103正文和SALE.xsd增值税表",
+  "fix_text": true,
+  "fix_xsd": true,
+  "cls": "建议",
+  "rule": "R5",
+  "reason": "Invoice_date与另一个数据元Invoice_Date（010305005）只差大小写，易混淆；0108已改用Issue_Date。按旧SALE.xsd生成的增值税表文件需改名。",
+  "xsd_ops": [
+   {
+    "op": "rename",
+    "xsd": "SALE",
+    "entity": "Sales_VAT",
+    "element": "Invoice_date",
+    "to": "Issue_Date"
+   }
+  ],
+  "n": "E230",
+  "text_ops": [
+   {
+    "op": "en",
+    "id": "010309008",
+    "value": "Issue_Date"
+   }
+  ]
+ },
+ {
+  "problem": "3",
+  "standard": "0108",
+  "xsd": "ECSALE",
+  "table": "Sales_Distribution",
+  "caption": "配货单表",
+  "id": "010315001",
+  "zh": "快递单号",
+  "en": "Express_Bill_Number",
+  "text_now": "Express_Bill_Number",
+  "xsd_now": "Express_bill_Number",
+  "fix": "正文英文名称改为Express_bill_Number",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R5",
+  "reason": "按R5保留XSD名称，现有文件不受影响；若起草组更重视命名一致，也可反过来改XSD。",
+  "xsd_ops": [],
+  "n": "E231",
+  "text_ops": []
+ },
+ {
+  "problem": "3",
+  "standard": "0114",
+  "xsd": "LEASE",
+  "table": "",
+  "caption": "",
+  "id": "",
+  "zh": "",
+  "en": "",
+  "text_now": "发票表（表20）最后7行名称错开两行",
+  "xsd_now": "按标识符排列",
+  "fix": "按标识符改正名称：制单人ID、审核人ID、审核日期、审核时间、最后修改人ID、最后修改日期、最后修改时间",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R5",
+  "reason": "表格自身错误。",
+  "xsd_ops": [],
+  "n": "E232",
+  "text_ops": []
+ },
+ {
+  "problem": "3",
+  "standard": "0108",
+  "xsd": "ECBAS",
+  "table": "",
+  "caption": "",
+  "id": "010804013",
+  "zh": "店铺地址邮编",
+  "en": "",
+  "text_now": "店铺地址邮政编码",
+  "xsd_now": "",
+  "fix": "表中名称改为第6章的“店铺地址邮编”",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R5",
+  "reason": "表格自身错误。",
+  "xsd_ops": [],
+  "n": "E233",
+  "text_ops": []
+ },
+ {
+  "problem": "4",
+  "standard": "0101",
+  "xsd": "",
+  "table": "",
+  "caption": "",
+  "id": "010105003",
+  "zh": "客户名称",
+  "en": "Customer_Name",
+  "text_now": "字符",
+  "xsd_now": "0108：字符型",
+  "fix": "以0108的数据类型为准，回改0101；0108今后只引用标识符",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R6",
+  "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
+  "xsd_ops": [],
+  "n": "E234",
+  "text_ops": []
+ },
+ {
+  "problem": "4",
+  "standard": "0101",
+  "xsd": "",
+  "table": "",
+  "caption": "",
+  "id": "010105006",
+  "zh": "客户类别编码",
+  "en": "Customer_Type_Code",
+  "text_now": "0101的说明",
+  "xsd_now": "0108的说明（用字或标点不同）",
+  "fix": "以0108的说明为准，回改0101；0108今后只引用标识符",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R6",
+  "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
+  "xsd_ops": [],
+  "n": "E235",
+  "text_ops": []
+ },
+ {
+  "problem": "4",
+  "standard": "0101",
+  "xsd": "",
+  "table": "",
+  "caption": "",
+  "id": "010105011",
+  "zh": "单位负责人",
+  "en": "Person_In_Charge",
+  "text_now": "0101的说明",
+  "xsd_now": "0108的说明（用字或标点不同）",
+  "fix": "以0108的说明为准，回改0101；0108今后只引用标识符",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R6",
+  "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
+  "xsd_ops": [],
+  "n": "E236",
+  "text_ops": []
+ },
+ {
+  "problem": "4",
+  "standard": "0101",
+  "xsd": "",
+  "table": "",
+  "caption": "",
+  "id": "010107005",
+  "zh": "报表二级项目",
+  "en": "FS_Caption_Sub_Class",
+  "text_now": "0101的说明",
+  "xsd_now": "0108的说明（用字或标点不同）",
+  "fix": "以0108的说明为准，回改0101；0108今后只引用标识符",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R6",
+  "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
+  "xsd_ops": [],
+  "n": "E237",
+  "text_ops": []
+ },
+ {
+  "problem": "4",
+  "standard": "0101",
+  "xsd": "",
+  "table": "",
+  "caption": "",
+  "id": "010114002",
+  "zh": "付款条件名称",
+  "en": "Payment_Term_Name",
+  "text_now": "0101的说明",
+  "xsd_now": "0108的说明（用字或标点不同）",
+  "fix": "以0108的说明为准，回改0101；0108今后只引用标识符",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R6",
+  "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
+  "xsd_ops": [],
+  "n": "E238",
+  "text_ops": []
+ },
+ {
+  "problem": "4",
+  "standard": "0101",
+  "xsd": "",
+  "table": "",
+  "caption": "",
+  "id": "010122001",
+  "zh": "自定义字段编码",
+  "en": "Customized_ACC_Segment_Code",
+  "text_now": "0101的说明",
+  "xsd_now": "0108的说明（用字或标点不同）",
+  "fix": "以0108的说明为准，回改0101；0108今后只引用标识符",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R6",
+  "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
+  "xsd_ops": [],
+  "n": "E239",
+  "text_ops": []
+ },
+ {
+  "problem": "4",
+  "standard": "0103",
+  "xsd": "",
+  "table": "",
+  "caption": "",
+  "id": "010305005",
+  "zh": "发票日期",
+  "en": "Invoice_Date",
+  "text_now": "0103的说明",
+  "xsd_now": "0108的说明（用字或标点不同）",
+  "fix": "以0108的说明为准，回改0103；0108今后只引用标识符",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R6",
+  "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
+  "xsd_ops": [],
+  "n": "E240",
+  "text_ops": []
+ },
+ {
+  "problem": "4",
+  "standard": "0103",
+  "xsd": "",
+  "table": "",
+  "caption": "",
+  "id": "010307007",
+  "zh": "运输工具名称",
+  "en": "Shipping_Method",
+  "text_now": "0103的说明",
+  "xsd_now": "0108的说明（用字或标点不同）",
+  "fix": "以0108的说明为准，回改0103；0108今后只引用标识符",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R6",
+  "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
+  "xsd_ops": [],
+  "n": "E241",
+  "text_ops": []
+ },
+ {
+  "problem": "4",
+  "standard": "0103",
+  "xsd": "",
+  "table": "",
+  "caption": "",
+  "id": "010309005",
+  "zh": "购方税号",
+  "en": "Buyers_Tax_Number",
+  "text_now": "0103的说明",
+  "xsd_now": "0108的说明（用字或标点不同）",
+  "fix": "以0108的说明为准，回改0103；0108今后只引用标识符",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R6",
+  "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
+  "xsd_ops": [],
+  "n": "E242",
+  "text_ops": []
+ },
+ {
+  "problem": "4",
+  "standard": "0103",
+  "xsd": "",
+  "table": "",
+  "caption": "",
+  "id": "010309008",
+  "zh": "开票日期",
+  "en": "Invoice_date",
+  "text_now": "Invoice_date",
+  "xsd_now": "0108：Issue_Date",
+  "fix": "以0108的英文名称为准，回改0103；0108今后只引用标识符",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "建议",
+  "rule": "R6",
+  "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
+  "xsd_ops": [],
+  "n": "E243",
+  "text_ops": []
+ },
+ {
+  "problem": "4",
+  "standard": "0103",
+  "xsd": "",
+  "table": "",
+  "caption": "",
+  "id": "010309019",
+  "zh": "销方税号",
+  "en": "Sellers_VAT_Number",
+  "text_now": "0103的说明",
+  "xsd_now": "0108的说明（用字或标点不同）",
+  "fix": "以0108的说明为准，回改0103；0108今后只引用标识符",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R6",
+  "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
+  "xsd_ops": [],
+  "n": "E244",
+  "text_ops": []
+ },
+ {
+  "problem": "4",
+  "standard": "0103",
+  "xsd": "",
+  "table": "",
+  "caption": "",
+  "id": "010313006",
+  "zh": "销售退回数量",
+  "en": "Sales_Return_Quantity",
+  "text_now": "字符型",
+  "xsd_now": "0108：数值型",
+  "fix": "以0108的数据类型为准，回改0103；0108今后只引用标识符",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R6",
+  "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
+  "xsd_ops": [],
+  "n": "E245",
+  "text_ops": []
+ },
+ {
+  "problem": "4",
+  "standard": "0104",
+  "xsd": "",
+  "table": "",
+  "caption": "",
+  "id": "010401001",
+  "zh": "函证编号",
+  "en": "Number_Of_Confirmation",
+  "text_now": "0104的说明",
+  "xsd_now": "0108的说明（用字或标点不同）",
+  "fix": "以0108的说明为准，回改0104；0108今后只引用标识符",
+  "fix_text": true,
+  "fix_xsd": false,
+  "cls": "勘误",
+  "rule": "R6",
+  "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
+  "xsd_ops": [],
+  "n": "E246",
+  "text_ops": []
+ }
+]

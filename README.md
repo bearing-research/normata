@@ -152,6 +152,23 @@ Each finding carries the file, line, entity, row number (among that entity's row
 value and the row's primary key. Counts cover every finding; the report keeps the first 20 of each kind per element
 (`--examples`).
 
+### Errata: proposed corrections, only on request
+
+`--errata` (on `validate`, `conflicts` and `export`) checks against normata's own proposed corrections instead of the
+standards and XSDs as published. `src/normata/data/errata.json` lists 246 places where the text and the XSDs
+disagree, each with a fix, the side it changes, whether it is an obvious correction (勘误, 49) or a judgement for the
+drafting group (建议, 197), the rule and the reason. **These are normata's proposals, not CICPA's, and CICPA has not
+reviewed them.** Without `--errata`, nothing changes.
+
+What can be applied mechanically is applied: 125 operations on the downloaded XSDs (nillable, type and facets, two
+renames; in memory, CICPA's files are never rewritten) and 204 of the 221 text fixes (a per-table 必选/可选, a
+representation, a data type, an English name, a column's element, one missing definition; `src/normata/errata.py`
+lists what is not). With them, `normata conflicts --errata` leaves 135 of the 363 differences: 130 are C..ul against
+the XSDs' maxLength 2000, a series-wide question not among the 246, and 5 are named in the tests (three in 0108's
+restated SALE tables, one table missing a column, one name differing in case). 15 of the 17 official examples
+conform under the errata; SALE and ECSALE do not, only where an element is renamed (Invoice_date, Marketing_ID) or
+retyped (Payment_Time, a time where the fix asks for a date and time).
+
 ## Status
 
 Built: the element list, fetching the official files by hash, the validator and its report (text, JSON, CSV), the

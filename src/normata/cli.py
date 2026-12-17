@@ -83,6 +83,10 @@ def validate_cmd(
             help="Override a severity: KEY=error|warning|ignore, KEY being id:code, an element id, a code, xsd or text",
         ),
     ] = None,
+    errata: Annotated[
+        bool,
+        typer.Option("--errata", help="Use normata's proposed corrections to the standards and XSDs (not CICPA's)"),
+    ] = False,
 ) -> None:
     """Check files against the official XSD and the standard text. Exit 1 if any error.
 
@@ -96,7 +100,7 @@ def validate_cmd(
     except policy.PolicyError as e:
         _fail(str(e))
     try:
-        r = validate.validate(files, examples=examples, lxml_check=lxml, policy=rule)
+        r = validate.validate(files, examples=examples, lxml_check=lxml, policy=rule, use_errata=errata)
     except sources.SourceError as e:
         _fail(str(e))
     text = {
@@ -113,11 +117,16 @@ def validate_cmd(
 def conflicts(
     formats: Annotated[list[str] | None, typer.Argument(help="File formats (GL, BAS, …); all if none")] = None,
     output_format: Annotated[Output, typer.Option("--format", "-f")] = Output.text,
+    errata: Annotated[
+        bool,
+        typer.Option("--errata", help="Use normata's proposed corrections to the standards and XSDs (not CICPA's)"),
+    ] = False,
 ) -> None:
-    """List where the standards' text and their XSDs disagree (names, 必选 versus nillable, types, lengths)."""
+    """List where the standards' text and their XSDs disagree (names, 必选 versus nillable, types, lengths); with
+    --errata, what remains after normata's proposed corrections."""
     names = [n.upper() for n in formats] if formats else sources.names("xsd")
     try:
-        rows = [c for n in names for c in spec.conflicts(n)]
+        rows = [c for n in names for c in spec.conflicts(n, spec.source(errata))]
     except sources.SourceError as e:
         _fail(str(e))
     if output_format == Output.csv:
@@ -333,6 +342,10 @@ def xsd_type(f: xsd.Field) -> str:
 def export_cmd(
     output: Annotated[Path, typer.Option("--output", "-o", help="Directory to write into")],
     formats: Annotated[list[str] | None, typer.Argument(help="Formats (GL, BAS, …); default: all 17")] = None,
+    errata: Annotated[
+        bool,
+        typer.Option("--errata", help="Use normata's proposed corrections to the standards and XSDs (not CICPA's)"),
+    ] = False,
 ) -> None:
     """Write the schemas generated from the element list: datapackage.json, xsd/GL.xsd, json-schema/GL/<entity>.json and,
     with normata[parquet] installed, GL/<entity>.parquet (no rows: its schema), where the package's resources point."""
@@ -346,19 +359,27 @@ def export_cmd(
         import pyarrow.parquet as pq
     except ImportError:
         pq = None
+    text = registry.package_text()
+    if errata:
+        try:  # the errata package is made from the official XSDs, which must be in the cache
+            text = package.dumps(package.descriptor(True))
+        except sources.SourceError as e:
+            _fail(str(e))
     output.mkdir(parents=True, exist_ok=True)
-    (output / "datapackage.json").write_text(registry.package_text(), encoding="utf-8")
+    (output / "datapackage.json").write_text(text, encoding="utf-8")
     for n in names:
         (output / "xsd").mkdir(exist_ok=True)
-        (output / "xsd" / f"{n}.xsd").write_bytes(export.xsd_bytes(n))
-        for ent in package.schema(n).order:
+        (output / "xsd" / f"{n}.xsd").write_bytes(export.xsd_bytes(n, errata))
+        for ent in package.schema(n, errata).order:
             js = output / "json-schema" / n / f"{ent}.json"
             js.parent.mkdir(parents=True, exist_ok=True)
-            js.write_text(json.dumps(export.json_schema(n, ent), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            js.write_text(
+                json.dumps(export.json_schema(n, ent, errata), ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+            )
             if pq is not None:
                 pf = output / n / f"{ent}.parquet"  # the resource's path in datapackage.json
                 pf.parent.mkdir(parents=True, exist_ok=True)
-                schema = export.arrow_schema(n, ent)
+                schema = export.arrow_schema(n, ent, errata)
                 pq.write_table(schema.empty_table(), pf)
     typer.echo(f"{len(names)} formats written to {output}" + ("" if pq else " (no Parquet: pyarrow not installed)"))
 

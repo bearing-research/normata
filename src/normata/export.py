@@ -9,6 +9,8 @@
   decimals stay exact), null where the element is nil. A value's pattern is the XSD's lexical space with its facets
   (a decimal's total and fraction digits as XSD counts them, leading and trailing zeros aside); lengths are
   minLength/maxLength. The tests check that it accepts and refuses what the validator does.
+
+Each takes use_errata: the same, from the package with normata's proposed corrections applied (normata.errata).
 """
 
 from __future__ import annotations
@@ -81,27 +83,27 @@ def xsd_tree(schema: xsd.Schema) -> etree._Element:
     return root
 
 
-def xsd_bytes(fmt: str) -> bytes:
+def xsd_bytes(fmt: str, use_errata: bool = False) -> bytes:
     """The XSD of a format, from the package."""
-    tree = xsd_tree(package.schema(fmt))
+    tree = xsd_tree(package.schema(fmt, use_errata))
     etree.indent(tree, space="\t")
     return etree.tostring(tree, xml_declaration=True, encoding="UTF-8") + b"\n"
 
 
-def arrow_schema(fmt: str, entity: str):
+def arrow_schema(fmt: str, entity: str, use_errata: bool = False):
     """The Arrow schema of an entity's rows (needs normata[parquet])."""
     import pyarrow as pa
 
     from normata.parquet import arrow_type
 
-    res = package.resource(fmt, entity)
+    res = package.resource(fmt, entity, use_errata)
     fields = []
     for f in res["schema"]["fields"]:
         meta = {"xsd_type": package.XSD_TYPES[f["type"]]}
         if "cicpa:id" in f:
             meta |= {"element_id": f["cicpa:id"], "zh": f["cicpa:zh"]}
         fields.append(pa.field(f["name"], arrow_type(package.xsd_field(f)), nullable=True, metadata=meta))
-    namespace = package.schema(fmt).namespace
+    namespace = package.schema(fmt, use_errata).namespace
     return pa.schema(fields, metadata={"format": fmt, "namespace": namespace, "entity": entity})
 
 
@@ -141,9 +143,9 @@ def _value_schema(f: dict) -> dict:
     return out
 
 
-def json_schema(fmt: str, entity: str) -> dict:
+def json_schema(fmt: str, entity: str, use_errata: bool = False) -> dict:
     """A JSON Schema (2020-12) for one row of an entity."""
-    res = package.resource(fmt, entity)
+    res = package.resource(fmt, entity, use_errata)
     props = {}
     for f in res["schema"]["fields"]:
         p = _value_schema(f)
@@ -155,7 +157,7 @@ def json_schema(fmt: str, entity: str) -> dict:
         props[f["name"]] = p
     return {
         "$schema": JSON_SCHEMA,
-        "$id": f"{package.schema(fmt).namespace}/{entity}.schema.json",
+        "$id": f"{package.schema(fmt, use_errata).namespace}/{entity}.schema.json",
         "title": f"{fmt} {entity}" + (f" ({res['cicpa:caption']})" if res.get("cicpa:caption") else ""),
         "type": "object",
         "properties": props,
@@ -164,10 +166,12 @@ def json_schema(fmt: str, entity: str) -> dict:
     }
 
 
-def json_record(fmt: str, entity: str, values: dict[str, str | None]) -> dict[str, str | None]:
+def json_record(
+    fmt: str, entity: str, values: dict[str, str | None], use_errata: bool = False
+) -> dict[str, str | None]:
     """A row's values (as normata.xmlfile reads them) as the JSON object json_schema describes: whitespace collapsed
     where the XSD type collapses it, as XML Schema does before checking."""
-    bases = {f.name: f.base for f in package.schema(fmt).entities[entity]}
+    bases = {f.name: f.base for f in package.schema(fmt, use_errata).entities[entity]}
     return {
         k: v if v is None or bases.get(k, "xs:string") == "xs:string" else v.strip(" \t\n\r") for k, v in values.items()
     }

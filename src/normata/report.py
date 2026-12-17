@@ -35,7 +35,7 @@ def _rule(r: Report) -> str:
     p = r.policy
     rule = {"xsd": "the XSD decides, the text warns", "text": "the text decides, the XSD warns", "both": "both decide"}
     extra = ", ".join(f"{k}={v}" for k, v in p.overrides.items())
-    return rule[p.decides] + (f"; {extra}" if extra else "")
+    return rule[p.decides] + (f"; {extra}" if extra else "") + ("; with normata's errata" if r.errata else "")
 
 
 def as_text(r: Report, notes: bool = False) -> str:
