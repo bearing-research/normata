@@ -268,7 +268,7 @@ class Validator:
                                         row.number,
                                     ),
                                 )
-                            last_index = max(last_index, idx)
+                            last_index = idx  # after a row out of order, the order restarts from it (as lxml does)
                     elif depth == 4 and row is not None:
                         self._add(
                             res,

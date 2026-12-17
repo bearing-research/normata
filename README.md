@@ -68,6 +68,14 @@ From Python, `normata.xmlfile.read` streams a file's rows and `normata.xmlfile.w
 Decimal, bool, date, time, datetime) in the XSD's order, with xsi:nil for a missing nillable value and an empty
 element for a missing required one, so validation shows what is missing rather than normata making it up.
 
+`normata synth` writes made-up test files: conforming files for any set of formats (`normata synth GL BAS -o
+synth/`; foreign keys point at rows of the same set, so GL's account numbers are BAS's) and, with `--broken`, copies
+that each break one thing (an element removed or repeated, a value of the wrong type, too long, with too many
+decimal places, nil where it may not be, an unknown element, a row out of order, a 必选 value empty, a value longer
+than the text allows, a primary key repeated, a foreign key pointing nowhere), with `broken/manifest.json` listing
+the findings each must produce. The same seed gives the same files. The values carry no accounting sense: they test
+software that reads and writes the formats, not audit work.
+
 Parquet is a working copy for analysis; the XML stays the normative form. Columns are typed by the XSD (decimals with
 its digits, dates, times, timestamps without time zone, booleans), and each column's metadata carries the element's
 identifier and Chinese name. A value its type cannot hold (a time zone, more than six decimal places of a second)
@@ -107,8 +115,10 @@ conflict list, reading and writing XML, and Parquet both ways (the 17 examples g
 values, and still conform). Tested on CICPA's 17 example files (all conform) and on 200 random breakages of them, where
 normata's own checks find an error exactly when lxml finds the file invalid.
 
-Next: synthetic conforming and deliberately broken test files, and converters from the spreadsheets clients
-actually send.
+Synthetic files: generated for all 17 formats together they conform with no warnings, and each broken copy
+produces exactly the findings its manifest lists (checked for several seeds and sizes in the tests).
+
+Next: converters from the spreadsheets clients actually send.
 
 Not yet shown: that every key row of the standards was parsed (there is no independent count; 4 of 1,079 foreign
 keys could not be resolved to a table and are reported as not checked); anything about GB/T 24589.

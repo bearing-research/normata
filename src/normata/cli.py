@@ -193,6 +193,35 @@ def from_parquet_cmd(
     typer.echo(f"{output}: {n} rows")
 
 
+@app.command()
+def synth(
+    formats: Annotated[
+        list[str] | None, typer.Argument(help="Formats to generate together (GL BAS …); all if none")
+    ] = None,
+    out_dir: Annotated[Path, typer.Option("--output", "-o", help="Directory for the files")] = Path("synth"),
+    rows: Annotated[int, typer.Option(help="Rows per entity")] = 5,
+    seed: Annotated[int, typer.Option(help="The same seed makes the same files")] = 0,
+    broken: Annotated[bool, typer.Option(help="Also write broken copies and broken/manifest.json")] = False,
+) -> None:
+    """Write synthetic files that conform (made-up values, keys consistent across the set), and broken copies."""
+    from normata import synth as synth_mod
+
+    names = [f.upper() for f in formats] if formats else sources.names("xsd")
+    unknown = [n for n in names if n not in sources.names("xsd")]
+    if unknown:
+        _fail(f"not a CICPA format: {', '.join(unknown)}")
+    if rows < 1:
+        _fail("--rows must be at least 1")
+    try:
+        paths = synth_mod.generate(names, out_dir, seed=seed, rows=rows)
+        typer.echo(f"{len(paths)} conforming files in {out_dir}")
+        if broken:
+            b = synth_mod.break_files(paths, out_dir / "broken", seed=seed)
+            typer.echo(f"{len(b)} broken files in {out_dir / 'broken'}, expected findings in manifest.json")
+    except (sources.SourceError, OSError) as e:
+        _fail(str(e))
+
+
 def xsd_type(f: xsd.Field) -> str:
     facets = [
         f"{k}={v}"
