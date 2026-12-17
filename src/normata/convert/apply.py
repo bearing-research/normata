@@ -162,12 +162,30 @@ def typed(f: xsd.Field, v: object, date_formats: list[str]) -> str | None:
 # -- tables -------------------------------------------------------------------------------------------------------------
 
 
-def _columns(sheet: Sheet, header: list[str], names: set[str], where: str) -> dict[str, int]:
-    """Each column the table names, to its index: by header text, else by letter."""
+def _merged_anchor(sheet: Sheet, header_rows: list[int], cols: list[int]) -> int | None:
+    """The first column of the one merged header cell that covers exactly these columns, else None.
+
+    A header merged across columns (项目 over C:D, 未审期末数 over U:V) gives each column it covers the same text; the
+    value of a merged cell, and of the data cells merged under it, is in its first column, so that is the one meant.
+    Columns whose equal text comes from separate cells stay ambiguous."""
+    first, last = min(cols), max(cols)
+    if cols != list(range(first, last + 1)):
+        return None
+    for r1, c1, r2, c2 in sheet.merged:
+        if c1 == first and c2 == last and any(r1 <= r <= r2 for r in header_rows):
+            return first
+    return None
+
+
+def _columns(sheet: Sheet, header: list[str], header_rows: list[int], names: set[str], where: str) -> dict[str, int]:
+    """Each column the table names, to its index: by header text, else by letter. A header merged across several
+    columns names the first of them."""
     out = {}
     for n in names:
         key = re.sub(r"\s+", "", n)
         hits = [i for i, h in enumerate(header) if h == key]
+        if len(hits) > 1 and (anchor := _merged_anchor(sheet, header_rows, hits)) is not None:
+            hits = [anchor]
         if len(hits) > 1:
             raise MappingError(f"{where}: header {n!r} is in columns {', '.join(col_letter(i) for i in hits)}")
         if hits:
@@ -267,7 +285,7 @@ def _table(t: Table, books: list[Workbook], schema: xsd.Schema, res: Result) -> 
     for book, sheet in _sheets(books, t):
         where = f"{book.file_name}/{sheet.name}"
         header = sheet.header_text(t.header_rows)
-        cols = _columns(sheet, header, _needed(t), where)
+        cols = _columns(sheet, header, t.header_rows, _needed(t), where)
         start = t.data_start or max(t.header_rows) + 1
         above: dict[str, object] = {}
         for e in per_sheet:

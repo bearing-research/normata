@@ -111,7 +111,8 @@ stops the conversion, naming the row and element.
 
 `normata convert` turns the spreadsheets a client actually sends (xlsx, xls, xlsb, ods, csv) into a CICPA file by a
 mapping, a JSON file that says, for each entity, which file and sheets hold its rows, where the header is (one or two
-rows, merged cells included), which rows to skip (subtotals, carried-forward lines), and where each element comes
+rows, merged cells included; a header merged across several columns names the first of them, where a merged cell
+keeps its value), which rows to skip (subtotals, carried-forward lines), and where each element comes
 from: a column by header or letter, a template of several columns, a constant, a debit and a credit column (amount,
 signed amount or side), or a line number within a group such as a voucher. Values are read by rule, never guessed: a
 cell that cannot be read as its element's type is reported with its file, sheet and cell, and no file is written
@@ -180,8 +181,13 @@ Synthetic files: generated for all 17 formats together they conform with no warn
 produces exactly the findings its manifest lists (checked for several seeds and sizes in the tests).
 
 Converters: tested on spreadsheets made up for the tests (two-row headers, merged cells, subtotal rows, debit and
-credit columns, dates written several ways, amounts as text, a sheet per month). Not yet tried on real exports from accounting
-software.
+credit columns, dates written several ways, amounts as text, a sheet per month), and once on a real audit working-paper
+workbook for cash, masked, which is not in this repository (17 December 2026): its account listing to period balances and
+a chart of accounts, its cut-off tests to voucher lines, its confirmation summary to bank accounts, 213 rows, every
+amount read (the four balance totals equal the workbook's own), no cell unreadable. That trial found one gap, fixed:
+a header merged across two columns (项目 over C:D) was refused as ambiguous. What such a workbook cannot give is the
+point of the report: the voucher lines name accounts by name, not code, and most 必选 elements are absent. Not yet
+tried on real exports from accounting software.
 
 Not yet shown: that every key row of the standards was parsed (the build checks that each key table is numbered 1..n
 and names only elements of its table, but there is no independent count; one foreign key, 特定要素ID in 0113's
