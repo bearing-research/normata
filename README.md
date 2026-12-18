@@ -26,9 +26,45 @@ the standards themselves on [cicpa.org.cn](https://www.cicpa.org.cn/).
 | T/CICPA 0113 | 税项 | TAX |
 | T/CICPA 0114 | 租赁 | LEASE |
 
-GB/T 24589 (财经信息技术 会计核算软件数据接口) is not covered. Its current part 1 (GB/T 24589.1—2024, in force
-since 1 July 2025) is not free to read: the national standards portal shows no text for it, so there is no source to
-build its element list from by hash, as there is for CICPA's standards. It waits on the text.
+### GB/T 24589
+
+GB/T 24589 (财经信息技术 会计核算软件数据接口) is covered in part:
+
+| Part | Title | Status | Output files (formats) |
+|---|---|---|---|
+| GB/T 24589.1—2024 | 企业 | not covered | (no free text) |
+| GB/T 24589.2—2010 | 行政事业单位 | covered | 公共档案, 总账, 资产, 工资 |
+| GB/T 24589.4—2011 | 商业银行 | covered | 11 |
+
+Part 1, the one for companies, is a non-equivalent adoption of ISO 21378:2019, and the national standards portal
+(openstd.samr.gov.cn) serves no text for it (nor for its withdrawn 2010 edition), so there is no source to build its
+element list from by hash. It waits on the text. Parts 2 and 4 are in force and free to download from the portal;
+normata fetches their PDFs by hash (`normata fetch --kind gbt`, or `--from-dir` with PDFs saved by hand, since the
+download server wants the portal's page as Referer) and builds from them the same kind of element list it ships for
+CICPA's standards, `src/normata/data/gbt24589.json`: ids, names, types, lengths, enumerations and the file structure
+of every output file, no prose. Each table is a Frictionless resource (`gbt24589.2.t0101` and so on, `gbt:paths`
+naming every output file and place it occurs in).
+
+```
+normata gbt xsd -o schemas/            # 15 XML Schemas, GBT24589.2/总账.xsd and so on
+normata gbt validate export/*.xml      # findings by line and element; exit 1 if any
+normata gbt build --check              # rebuild from the PDFs and compare with the shipped list
+```
+
+The standards print their XML Schemas (Annex A) and an example of each file (Annex B) in the PDF, not as files.
+`normata gbt build` reads them back from the PDF's text: what the tests and `--check` show is that, for all 15
+output files, the rebuilt Annex A schema compiles, the schema normata writes from its element list states the same
+elements, types and facets, and each rebuilt Annex B example is accepted by it. Chapter 4's element table is
+compared with Annex A, and where they differ the build prints a note and follows Annex A. Differences found in
+GB/T 24589.4—2011: 011202–011207 (柜员 elements) worded otherwise, 030504 房屋类别 against 房屋类型, 030610 保险费
+missing from chapter 4, and, in every 核心会计 file, 050202 and 050203 swapped. In Annex B, a value mixing Chinese
+and ASCII characters comes out of the PDF with its Chinese part first; the examples are only used to test the
+schemas, so this does not reach the element list.
+
+Not yet shown: that the PDFs' hashes are stable across downloads (one download each, 18 December 2026); that a CI
+runner can reach the download server (CI tolerates a failed fetch); and anything on a file exported by real
+accounting or banking software. The namespaces are checked against the PDF's text only by their letters, digits and
+dots, since the text loses the other punctuation (`:` and `/`).
 
 ### What normata ships, and what it downloads
 
@@ -195,7 +231,7 @@ tried on real exports from accounting software.
 
 Not yet shown: that every key row of the standards was parsed (the build checks that each key table is numbered 1..n
 and names only elements of its table, but there is no independent count; one foreign key, 特定要素ID in 0113's
-电子发票特定要素映射表, refers to any of ten tables and is reported as not checked); GB/T 24589 (above).
+电子发票特定要素映射表, refers to any of ten tables and is reported as not checked); GB/T 24589 part 1 (above).
 
 ## How the element list is made
 

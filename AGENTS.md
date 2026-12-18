@@ -9,6 +9,12 @@ by hash, the element list as a Frictionless Data Package with XSD, Arrow/Parquet
 a validator with a report by entity, row and element, a reader and writer, Parquet both ways, synthetic
 conforming and broken test files, and converters from spreadsheets by a mapping (`normata.convert`).
 
+Also GB/T 24589.2—2010 and 24589.4—2011 (`normata.gbt`, `normata gbt`): their element list
+(`src/normata/data/gbt24589.json`), rebuilt from the XML Schemas and examples the standards print in Annexes A and B
+of their PDFs (fetched by hash like CICPA's files), written XSDs and a validator. GB/T 24589.1 is not covered: its text
+is not free. The same rules apply: no prose, no PDFs or schemas in the repository, and the list is changed only by
+`normata gbt build` (`--check` must pass).
+
 ## Rules
 
 1. **This repository is public and general.** Nothing about any firm, client, person or private system goes in it:

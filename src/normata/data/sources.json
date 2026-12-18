@@ -371,6 +371,36 @@
      "sha256": "e46587c050c7458586d961990cd3e6138bd8094f2b8fc690aad8686cf754e302"
     }
    }
+  },
+  {
+   "id": "GB/T 24589.2-2010",
+   "kind": "gbt",
+   "notice": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=F28552BB9B784A66D23E606280C40972",
+   "url": "http://c.gb688.cn/bzgk/gb/showGb?type=download&hcno=F28552BB9B784A66D23E606280C40972",
+   "file_name": "GBT+24589.2-2010.pdf",
+   "referer": true,
+   "sha256": "aa059b8a374c493de3afb486f2748a9ebff1f3b2e9252fd4ee16feb78371ad60",
+   "files": {
+    "24589.2": {
+     "member": "",
+     "sha256": "aa059b8a374c493de3afb486f2748a9ebff1f3b2e9252fd4ee16feb78371ad60"
+    }
+   }
+  },
+  {
+   "id": "GB/T 24589.4-2011",
+   "kind": "gbt",
+   "notice": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=C54D8F87DE41162A87BDA6E0B888E5A2",
+   "url": "http://c.gb688.cn/bzgk/gb/showGb?type=download&hcno=C54D8F87DE41162A87BDA6E0B888E5A2",
+   "file_name": "GBT+24589.4-2011.pdf",
+   "referer": true,
+   "sha256": "87fa89ad317a864f2c9d81abec04303b931c2e4504de2cde4a39c04d290a5b3f",
+   "files": {
+    "24589.4": {
+     "member": "",
+     "sha256": "87fa89ad317a864f2c9d81abec04303b931c2e4504de2cde4a39c04d290a5b3f"
+    }
+   }
   }
  ]
 }
