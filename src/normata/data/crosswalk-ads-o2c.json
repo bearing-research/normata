@@ -1,0 +1,5416 @@
+{
+ "name": "ads-o2c",
+ "title": "AICPA Audit Data Standards, Order to Cash (July 2015) to T/CICPA 0101, 0103 and 0106",
+ "source": {
+  "standard": "AICPA Audit Data Standards: Order to Cash Standard",
+  "version": "July 2015",
+  "file": "auditdatastandards.o2c.july2015.pdf",
+  "sha256": "3496db95131b0ff82c572b311a22fa7d89ce8157ae09b076751b6421739d1123"
+ },
+ "relations": {
+  "same": "same meaning and name",
+  "renamed": "same meaning, another name",
+  "partial": "part of the meaning, or one of several CICPA elements",
+  "none": "no CICPA element"
+ },
+ "tables": [
+  {
+   "name": "Sales_Orders",
+   "file": "Sales_Orders_YYYYMMDD_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Sales_Order_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Sales_Order_ID"
+      ]
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Sales_Order_Document_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Sales_Order_Number"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Sales_Order_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Sales_Order_Date"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Sales_Order_Fiscal_Year",
+     "level": 1,
+     "type": "TEXT",
+     "length": 4,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Fiscal_Year"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Sales_Order_Period",
+     "level": 1,
+     "type": "TEXT",
+     "length": 10,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Accounting_Period"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 50,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "one of CICPA's business-segment pairs"
+    },
+    {
+     "position": 7,
+     "name": "Customer_Account_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Customer_ID"
+      ]
+     ]
+    },
+    {
+     "position": 8,
+     "name": "Entered_By",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Created_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 9,
+     "name": "Entered_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Created_Date"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "Entered_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Created_Time"
+      ]
+     ]
+    },
+    {
+     "position": 11,
+     "name": "Approved_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Approved_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 12,
+     "name": "Approved_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Approved_Date"
+      ]
+     ]
+    },
+    {
+     "position": 13,
+     "name": "Approved_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Approved_Time"
+      ]
+     ]
+    },
+    {
+     "position": 14,
+     "name": "Last_Modified_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Last_Modified_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 15,
+     "name": "Last_Modified_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Last_Modified_Date"
+      ]
+     ]
+    },
+    {
+     "position": 16,
+     "name": "Last_Modified_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Last_Modified_Time"
+      ]
+     ]
+    },
+    {
+     "position": 17,
+     "name": "Sales_Order_Amount_Local",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Order_Transaction_Amount"
+      ]
+     ],
+     "note": "CICPA gives this amount in the transaction currency only; the same as the local amount only where the two currencies agree"
+    },
+    {
+     "position": 18,
+     "name": "Sales_Order_Local_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Order_Transaction_CUR_Code"
+      ]
+     ],
+     "note": "CICPA gives this amount in the transaction currency only; the same as the local amount only where the two currencies agree"
+    },
+    {
+     "position": 19,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 20,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 21,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 22,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 23,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    }
+   ]
+  },
+  {
+   "name": "Sales_Orders_Lines",
+   "file": "Sales_Orders_Lines_YYYYMMDD_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Sales_Order_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_order_details",
+       "Sales_Order_ID"
+      ]
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Sales_Order_Line_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 10,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_order_details",
+       "Sales_Order_Line_ID"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Sales_Order_Line_Product_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_order_details",
+       "Product_ID"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Sales_Order_Product_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_product",
+       "Product_Code"
+      ]
+     ],
+     "note": "in CICPA's product list, by Product_ID"
+    },
+    {
+     "position": 5,
+     "name": "Sales_Order_Line_Product_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_product",
+       "Product_Name"
+      ]
+     ],
+     "note": "in CICPA's product list, by Product_ID"
+    },
+    {
+     "position": 6,
+     "name": "Sales_Order_Line_Product_Group_01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_product",
+       "Product_Type_Code"
+      ]
+     ],
+     "note": "CICPA has one product type, in its product list"
+    },
+    {
+     "position": 7,
+     "name": "Sales_Order_Line_Product_Group_02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_product",
+       "Product_Type_Code"
+      ]
+     ],
+     "note": "CICPA has one product type, in its product list"
+    },
+    {
+     "position": 8,
+     "name": "Sales_Order_Line_Quantity",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_order_details",
+       "Sales_Order_Line_Quantity"
+      ]
+     ]
+    },
+    {
+     "position": 9,
+     "name": "Sales_Order_Line_Unit_of_Measure",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_order_details",
+       "Order_Line_UOM_Code"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "Sales_Order_Line_Unit_Price",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order_details",
+       "Tax_Exclude_Unit_Price"
+      ],
+      [
+       "sale.sales_order_details",
+       "Tax_Include_Unit_Price"
+      ]
+     ],
+     "note": "CICPA gives the price without and with tax"
+    },
+    {
+     "position": 11,
+     "name": "Sales_Order_Line_Amount_Local",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order_details",
+       "Order_Line_Transaction_Amount"
+      ]
+     ],
+     "note": "CICPA gives this amount in the transaction currency only; the same as the local amount only where the two currencies agree"
+    },
+    {
+     "position": 12,
+     "name": "Sales_Order_Line_Local_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Order_Transaction_CUR_Code"
+      ]
+     ],
+     "note": "CICPA keeps the transaction currency on the order head; CICPA gives this amount in the transaction currency only; the same as the local amount only where the two currencies agree"
+    },
+    {
+     "position": 13,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 14,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 15,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 16,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 17,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    }
+   ]
+  },
+  {
+   "name": "Shipments_Made",
+   "file": "Shipments_Made_YYYYMMDD_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Shipment_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Shipment_ID"
+      ]
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Shipment_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Shipment_Date"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Shipment_Fiscal_Year",
+     "level": 1,
+     "type": "TEXT",
+     "length": 4,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Fiscal_Year"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Shipment_Period",
+     "level": 1,
+     "type": "TEXT",
+     "length": 10,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Accounting_Period"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Adjustment_Indicator",
+     "level": 2,
+     "type": "TEXT",
+     "length": 1,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Adjustment_Indicator"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Adjustment_Description",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Adjustment_Description"
+      ]
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Shipping_Document_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Shipment_Number"
+      ]
+     ]
+    },
+    {
+     "position": 8,
+     "name": "Customer_Account_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Customer_ID"
+      ]
+     ]
+    },
+    {
+     "position": 9,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 50,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "one of CICPA's business-segment pairs"
+    },
+    {
+     "position": 10,
+     "name": "Sales_Order_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Sales_Order_ID"
+      ]
+     ]
+    },
+    {
+     "position": 11,
+     "name": "Sales_Order_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Sales_Order_Date"
+      ]
+     ],
+     "note": "in the order, by Sales_Order_ID"
+    },
+    {
+     "position": 12,
+     "name": "Entered_By",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Created_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 13,
+     "name": "Entered_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Created_Date"
+      ]
+     ]
+    },
+    {
+     "position": 14,
+     "name": "Entered_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Created_Time"
+      ]
+     ]
+    },
+    {
+     "position": 15,
+     "name": "Approved_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Approved_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 16,
+     "name": "Approved_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Approved_Date"
+      ]
+     ]
+    },
+    {
+     "position": 17,
+     "name": "Approved_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Approved_Time"
+      ]
+     ]
+    },
+    {
+     "position": 18,
+     "name": "Last_Modified_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Last_Modified_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 19,
+     "name": "Last_Modified_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Last_Modified_Date"
+      ]
+     ]
+    },
+    {
+     "position": 20,
+     "name": "Last_Modified_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Last_Modified_Time"
+      ]
+     ]
+    },
+    {
+     "position": 21,
+     "name": "Shipping_Amount_Local",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Shipping_Transaction_Amount"
+      ]
+     ],
+     "note": "CICPA gives this amount in the transaction currency only; the same as the local amount only where the two currencies agree"
+    },
+    {
+     "position": 22,
+     "name": "Shipping_Amount_Local_Currency",
+     "level": 2,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Shipping_Transaction_CUR_Code"
+      ]
+     ],
+     "note": "CICPA gives this amount in the transaction currency only; the same as the local amount only where the two currencies agree"
+    },
+    {
+     "position": 23,
+     "name": "Sales_Order_Amount_Local",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Order_Transaction_Amount"
+      ]
+     ],
+     "note": "in the order, by Sales_Order_ID, in the transaction currency"
+    },
+    {
+     "position": 24,
+     "name": "Sales_Order_Local_Currency",
+     "level": 2,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Order_Transaction_CUR_Code"
+      ]
+     ],
+     "note": "in the order, by Sales_Order_ID"
+    },
+    {
+     "position": 25,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 26,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 27,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 28,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 29,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    }
+   ]
+  },
+  {
+   "name": "Shipments_Made_Lines",
+   "file": "Shipments_Made_Lines_YYYYMMDD_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Shipment_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_shipment_details",
+       "Shipment_ID"
+      ]
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Shipping_Document_Line_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 10,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_shipment_details",
+       "Shipping_Document_Line_ID"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Shipping_Product_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_shipment_details",
+       "Product_ID"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Shipping_Product_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_product",
+       "Product_Code"
+      ]
+     ],
+     "note": "in CICPA's product list, by Product_ID"
+    },
+    {
+     "position": 5,
+     "name": "Shipping_Product_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_product",
+       "Product_Name"
+      ]
+     ],
+     "note": "in CICPA's product list, by Product_ID"
+    },
+    {
+     "position": 6,
+     "name": "Shipping_Product_Bar_Code",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "none",
+     "cicpa": []
+    },
+    {
+     "position": 7,
+     "name": "Shipping_Product_Group_01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_product",
+       "Product_Type_Code"
+      ]
+     ],
+     "note": "CICPA has one product type, in its product list"
+    },
+    {
+     "position": 8,
+     "name": "Shipping_Product_Group_02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_product",
+       "Product_Type_Code"
+      ]
+     ],
+     "note": "CICPA has one product type, in its product list"
+    },
+    {
+     "position": 9,
+     "name": "Shipping_Quantity",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_shipment_details",
+       "Shipping_Quantity"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "Shipping_Unit_of_Measure",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_shipment_details",
+       "Shipping_UOM_Code"
+      ]
+     ]
+    },
+    {
+     "position": 11,
+     "name": "Shipping_Unit_Price",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_shipment_details",
+       "Shipping_Unit_Price"
+      ]
+     ]
+    },
+    {
+     "position": 12,
+     "name": "Shipping_Line_Amount_Local",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_shipment_details",
+       "Shipping_Line_Transaction_Amount"
+      ]
+     ],
+     "note": "CICPA gives this amount in the transaction currency only; the same as the local amount only where the two currencies agree"
+    },
+    {
+     "position": 13,
+     "name": "Shipping_Line_Amount_Local_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_shipment",
+       "Shipping_Transaction_CUR_Code"
+      ]
+     ],
+     "note": "CICPA keeps the transaction currency on the shipment head; CICPA gives this amount in the transaction currency only; the same as the local amount only where the two currencies agree"
+    },
+    {
+     "position": 14,
+     "name": "Sales_Order_Line_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 10,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_shipment_details",
+       "Sales_Order_Line_ID"
+      ]
+     ]
+    },
+    {
+     "position": 15,
+     "name": "Sales_Order_Quantity",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_shipment_details",
+       "Sales_Order_Line_Quantity"
+      ]
+     ]
+    },
+    {
+     "position": 16,
+     "name": "Sales_Order_Unit_of_Measure",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_shipment_details",
+       "Order_Line_UOM_Code"
+      ]
+     ]
+    },
+    {
+     "position": 17,
+     "name": "Sales_Order_Unit_Price",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_shipment_details",
+       "Order_Line_Unit_Price"
+      ]
+     ]
+    },
+    {
+     "position": 18,
+     "name": "Sales_Order_Line_Amount_Local",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_shipment_details",
+       "Order_Line_Transaction_Amount"
+      ]
+     ],
+     "note": "CICPA gives this amount in the transaction currency only; the same as the local amount only where the two currencies agree"
+    },
+    {
+     "position": 19,
+     "name": "Sales_Order_Local_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_order",
+       "Order_Transaction_CUR_Code"
+      ]
+     ],
+     "note": "CICPA keeps the transaction currency on the order head; CICPA gives this amount in the transaction currency only; the same as the local amount only where the two currencies agree"
+    },
+    {
+     "position": 20,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_shipment_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 21,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_shipment_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 22,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_shipment_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 23,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_shipment_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 24,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_shipment_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    }
+   ]
+  },
+  {
+   "name": "Invoices_Generated",
+   "file": "Invoices_Generated_YYYYMMDD_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Invoice_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Invoice_ID"
+      ]
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Invoice_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Invoice_Number"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Invoice_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Invoice_Date"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Invoice_Fiscal_Year",
+     "level": 1,
+     "type": "TEXT",
+     "length": 4,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Fiscal_Year"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Invoice_Period",
+     "level": 1,
+     "type": "TEXT",
+     "length": 10,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Accounting_Period"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Invoice_Due_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Invoice_Due_Date"
+      ]
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Sales_Order_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Sales_Order_ID"
+      ]
+     ],
+     "note": "CICPA links invoices to orders by line"
+    },
+    {
+     "position": 8,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 50,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "one of CICPA's business-segment pairs"
+    },
+    {
+     "position": 9,
+     "name": "Customer_Account_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Customer_ID"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "Terms_Discount_Percentage",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Terms_Discount_Percentage"
+      ]
+     ]
+    },
+    {
+     "position": 11,
+     "name": "Terms_Discount_Days",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Terms_Discount_Days"
+      ]
+     ]
+    },
+    {
+     "position": 12,
+     "name": "Terms_Due_Days",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Terms_Due_Days"
+      ]
+     ]
+    },
+    {
+     "position": 13,
+     "name": "Entered_By",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Created_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 14,
+     "name": "Entered_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Created_Date"
+      ]
+     ]
+    },
+    {
+     "position": 15,
+     "name": "Entered_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Created_Time"
+      ]
+     ]
+    },
+    {
+     "position": 16,
+     "name": "Approved_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Approved_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 17,
+     "name": "Approved_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Approved_Date"
+      ]
+     ]
+    },
+    {
+     "position": 18,
+     "name": "Approved_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Approved_Time"
+      ]
+     ]
+    },
+    {
+     "position": 19,
+     "name": "Last_Modified_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Last_Modified_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 20,
+     "name": "Last_Modified_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Last_Modified_Date"
+      ]
+     ]
+    },
+    {
+     "position": 21,
+     "name": "Last_Modified_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Last_Modified_Time"
+      ]
+     ]
+    },
+    {
+     "position": 22,
+     "name": "Grouping_Code",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Grouping_Code"
+      ]
+     ]
+    },
+    {
+     "position": 23,
+     "name": "Invoice_Amount",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Invoice_Transaction_Amount"
+      ]
+     ],
+     "note": "CICPA gives the invoice amount in the transaction currency only"
+    },
+    {
+     "position": 24,
+     "name": "Invoice_Amount_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Invoice_Transaction_CUR_Code"
+      ]
+     ],
+     "note": "CICPA gives the invoice amount in the transaction currency only"
+    },
+    {
+     "position": 25,
+     "name": "Invoice_Amount_Reporting",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "none",
+     "cicpa": []
+    },
+    {
+     "position": 26,
+     "name": "Invoice_Reporting_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "none",
+     "cicpa": []
+    },
+    {
+     "position": 27,
+     "name": "Invoice_Amount_Local",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Invoice_Transaction_Amount"
+      ]
+     ],
+     "note": "CICPA gives this amount in the transaction currency only; the same as the local amount only where the two currencies agree"
+    },
+    {
+     "position": 28,
+     "name": "Invoice_Local_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Invoice_Transaction_CUR_Code"
+      ]
+     ],
+     "note": "CICPA gives this amount in the transaction currency only; the same as the local amount only where the two currencies agree"
+    },
+    {
+     "position": 29,
+     "name": "Tax1_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Tax_Type_Code"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 30,
+     "name": "Tax2_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Tax_Type_Code"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 31,
+     "name": "Tax3_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Tax_Type_Code"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 32,
+     "name": "Tax1_Type_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_tax",
+       "Tax_Type_Description"
+      ]
+     ],
+     "note": "in CICPA's tax list, by Tax_Type_Code"
+    },
+    {
+     "position": 33,
+     "name": "Tax2_Type_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_tax",
+       "Tax_Type_Description"
+      ]
+     ],
+     "note": "in CICPA's tax list, by Tax_Type_Code"
+    },
+    {
+     "position": 34,
+     "name": "Tax3_Type_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_tax",
+       "Tax_Type_Description"
+      ]
+     ],
+     "note": "in CICPA's tax list, by Tax_Type_Code"
+    },
+    {
+     "position": 35,
+     "name": "Tax1_Local",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Tax_Transaction_Amount"
+      ]
+     ],
+     "note": "CICPA gives one tax amount, in the transaction currency"
+    },
+    {
+     "position": 36,
+     "name": "Tax2_Local",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Tax_Transaction_Amount"
+      ]
+     ],
+     "note": "CICPA gives one tax amount, in the transaction currency"
+    },
+    {
+     "position": 37,
+     "name": "Tax3_Local",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Tax_Transaction_Amount"
+      ]
+     ],
+     "note": "CICPA gives one tax amount, in the transaction currency"
+    },
+    {
+     "position": 38,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 39,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 40,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 41,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 42,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    }
+   ]
+  },
+  {
+   "name": "Invoices_Generated_Lines",
+   "file": "Invoices_Generated_Lines_YYYYMMDD_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Invoice_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Invoice_ID"
+      ]
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Invoice_Line_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 10,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Invoice_Line_ID"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Sales_Order_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Sales_Order_ID"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Sales_Order_Line_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 10,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Sales_Order_Line_ID"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Invoice_Product_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Product_ID"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Invoice_Product_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_product",
+       "Product_Name"
+      ]
+     ],
+     "note": "in CICPA's product list, by Product_ID"
+    },
+    {
+     "position": 7,
+     "name": "Invoice_Product_Group_01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_product",
+       "Product_Type_Code"
+      ]
+     ],
+     "note": "CICPA has one product type, in its product list"
+    },
+    {
+     "position": 8,
+     "name": "Invoice_Product_Group_02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_product",
+       "Product_Type_Code"
+      ]
+     ],
+     "note": "CICPA has one product type, in its product list"
+    },
+    {
+     "position": 9,
+     "name": "Invoice_Line_Amount",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Invoice_Line_Transaction_Amount"
+      ]
+     ],
+     "note": "CICPA gives the line amount in the transaction currency only"
+    },
+    {
+     "position": 10,
+     "name": "Invoice_Line_Amount_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Invoice_Transaction_CUR_Code"
+      ]
+     ],
+     "note": "CICPA keeps the currency on the invoice head"
+    },
+    {
+     "position": 11,
+     "name": "Invoice_Line_Amount_Reporting",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "none",
+     "cicpa": []
+    },
+    {
+     "position": 12,
+     "name": "Invoice_Line_Reporting_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "none",
+     "cicpa": []
+    },
+    {
+     "position": 13,
+     "name": "Invoice_Line_Amount_Local",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Invoice_Line_Transaction_Amount"
+      ]
+     ],
+     "note": "CICPA gives this amount in the transaction currency only; the same as the local amount only where the two currencies agree"
+    },
+    {
+     "position": 14,
+     "name": "Invoice_Line_Local_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice",
+       "Invoice_Transaction_CUR_Code"
+      ]
+     ],
+     "note": "CICPA keeps the transaction currency on the invoice head; CICPA gives this amount in the transaction currency only; the same as the local amount only where the two currencies agree"
+    },
+    {
+     "position": 15,
+     "name": "Grouping_Code",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Grouping_Code"
+      ]
+     ]
+    },
+    {
+     "position": 16,
+     "name": "Tax1_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Tax_Type_Code"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 17,
+     "name": "Tax2_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Tax_Type_Code"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 18,
+     "name": "Tax3_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Tax_Type_Code"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 19,
+     "name": "Tax1_Type_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_tax",
+       "Tax_Type_Description"
+      ]
+     ],
+     "note": "in CICPA's tax list, by Tax_Type_Code"
+    },
+    {
+     "position": 20,
+     "name": "Tax2_Type_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_tax",
+       "Tax_Type_Description"
+      ]
+     ],
+     "note": "in CICPA's tax list, by Tax_Type_Code"
+    },
+    {
+     "position": 21,
+     "name": "Tax3_Type_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_tax",
+       "Tax_Type_Description"
+      ]
+     ],
+     "note": "in CICPA's tax list, by Tax_Type_Code"
+    },
+    {
+     "position": 22,
+     "name": "Tax1_Local",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Tax_Transaction_Amount"
+      ]
+     ],
+     "note": "CICPA gives one tax amount, in the transaction currency"
+    },
+    {
+     "position": 23,
+     "name": "Tax2_Local",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Tax_Transaction_Amount"
+      ]
+     ],
+     "note": "CICPA gives one tax amount, in the transaction currency"
+    },
+    {
+     "position": 24,
+     "name": "Tax3_Local",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Tax_Transaction_Amount"
+      ]
+     ],
+     "note": "CICPA gives one tax amount, in the transaction currency"
+    },
+    {
+     "position": 25,
+     "name": "GL_Line_Debit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "GL_Line_Debit_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 26,
+     "name": "GL_Line_Credit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "GL_Line_Credit_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 27,
+     "name": "GL_Tax1_Debit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "GL_Tax_Debit_Account_Number"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 28,
+     "name": "GL_Tax1_Credit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "GL_Tax_Credit_Account_Number"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 29,
+     "name": "GL_Tax2_Debit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "GL_Tax_Debit_Account_Number"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 30,
+     "name": "GL_Tax2_Credit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "GL_Tax_Credit_Account_Number"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 31,
+     "name": "GL_Tax3_Debit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "GL_Tax_Debit_Account_Number"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 32,
+     "name": "GL_Tax3_Credit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "GL_Tax_Credit_Account_Number"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 33,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X); printed as field 32"
+    },
+    {
+     "position": 34,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X); printed as field 33"
+    },
+    {
+     "position": 35,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X); printed as field 34"
+    },
+    {
+     "position": 36,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X); printed as field 35"
+    },
+    {
+     "position": 37,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "sale.sales_invoice_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X); printed as field 36"
+    }
+   ]
+  },
+  {
+   "name": "Open_Accounts_Receivable",
+   "file": "Open_Accounts_Receivable_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Customer_Account_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Customer_ID"
+      ]
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Transaction_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Transaction_ID"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Transaction_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Transaction_Base_Date"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Transaction_Type",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA has no type for an open item"
+    },
+    {
+     "position": 5,
+     "name": "Transaction_Due_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Transaction_Due_Date"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Balance_Amount",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Functional_Balance"
+      ]
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Balance_Amount_Currency",
+     "level": 2,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Functional_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 8,
+     "name": "Balance_Amount_Reporting",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Reporting_Balance"
+      ]
+     ]
+    },
+    {
+     "position": 9,
+     "name": "Balance_Reporting_Currency",
+     "level": 2,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Reporting_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "Balance_Amount_Local",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Local_Balance"
+      ]
+     ]
+    },
+    {
+     "position": 11,
+     "name": "Balance_Local_Currency",
+     "level": 2,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Local_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 12,
+     "name": "Original_Balance_Amount",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Functional_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 13,
+     "name": "Original_Balance_Amount_Local",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Local_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 14,
+     "name": "Original_Balance_Amount_Reporting",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Reporting_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 15,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 50,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "one of CICPA's business-segment pairs"
+    },
+    {
+     "position": 16,
+     "name": "Grouping_Code",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Grouping_Code"
+      ]
+     ]
+    },
+    {
+     "position": 17,
+     "name": "Amount_Credit_Debit_Indicator",
+     "level": 2,
+     "type": "TEXT",
+     "length": 1,
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA's balance rows carry no debit/credit indicator"
+    },
+    {
+     "position": 18,
+     "name": "Amount_Currency",
+     "level": 2,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Functional_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 19,
+     "name": "Amount_Reporting_Currency",
+     "level": 2,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Reporting_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 20,
+     "name": "Amount_Local_Currency",
+     "level": 2,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Local_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 21,
+     "name": "Reference_Number",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Reference_Number"
+      ]
+     ]
+    },
+    {
+     "position": 22,
+     "name": "Reference_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Reference_Date"
+      ]
+     ]
+    },
+    {
+     "position": 23,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 24,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 25,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 26,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 27,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_balance",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 28,
+     "name": "Clearing_Document",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "none",
+     "cicpa": []
+    }
+   ]
+  },
+  {
+   "name": "Cash_Received",
+   "file": "Cash_Received_YYYYMMDD_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Receipt_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Receipt_ID"
+      ]
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Customer_Account_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Customer_ID"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 50,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "one of CICPA's business-segment pairs"
+    },
+    {
+     "position": 4,
+     "name": "Receipt_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Receipt_Date"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Receipt_Fiscal_Year",
+     "level": 1,
+     "type": "TEXT",
+     "length": 4,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Fiscal_Year"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Receipt_Period",
+     "level": 1,
+     "type": "TEXT",
+     "length": 10,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Accounting_Period"
+      ]
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Reference_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Reference_Number"
+      ]
+     ]
+    },
+    {
+     "position": 8,
+     "name": "Reference_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Reference_Date"
+      ]
+     ]
+    },
+    {
+     "position": 9,
+     "name": "Amount_Credit_Debit_Indicator",
+     "level": 2,
+     "type": "TEXT",
+     "length": 1,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Amount_Credit_Debit_Indicator"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "Receipt_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Settlement_Method_Code"
+      ]
+     ],
+     "note": "CICPA records the settlement method"
+    },
+    {
+     "position": 11,
+     "name": "Receipt_Amount",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Functional_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 12,
+     "name": "Receipt_Amount_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Functional_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 13,
+     "name": "Receipt_Amount_Reporting",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Reporting_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 14,
+     "name": "Receipt_Amount_Reporting_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Reporting_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 15,
+     "name": "Receipt_Amount_Local",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Local_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 16,
+     "name": "Receipt_Amount_Local_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Local_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 17,
+     "name": "Posting_Status",
+     "level": 2,
+     "type": "TEXT",
+     "length": 20,
+     "relation": "none",
+     "cicpa": []
+    },
+    {
+     "position": 18,
+     "name": "GL_Debit_Account_Number",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "GL_Debit_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 19,
+     "name": "GL_Credit_Account_Number",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "GL_Credit_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 20,
+     "name": "Entered_By",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Created_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 21,
+     "name": "Entered_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Created_Date"
+      ]
+     ]
+    },
+    {
+     "position": 22,
+     "name": "Entered_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Created_Time"
+      ]
+     ]
+    },
+    {
+     "position": 23,
+     "name": "Approved_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Approved_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 24,
+     "name": "Approved_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Approved_Date"
+      ]
+     ]
+    },
+    {
+     "position": 25,
+     "name": "Approved_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Approved_Time"
+      ]
+     ]
+    },
+    {
+     "position": 26,
+     "name": "Last_Modified_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Last_Modified_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 27,
+     "name": "Last_Modified_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Last_Modified_Date"
+      ]
+     ]
+    },
+    {
+     "position": 28,
+     "name": "Last_Modified_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Last_Modified_Time"
+      ]
+     ]
+    },
+    {
+     "position": 29,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 30,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 31,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 32,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 33,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_received",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    }
+   ]
+  },
+  {
+   "name": "AR_Cash_Application",
+   "file": "AR_Cash_Application_YYYYMMDD_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "AR_Application_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "AR_Invoice_Application_ID"
+      ]
+     ]
+    },
+    {
+     "position": 2,
+     "name": "AR_Application_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "AR_Invoice_Application_Date"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "AR_Application_Fiscal_Year",
+     "level": 1,
+     "type": "TEXT",
+     "length": 4,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Fiscal_Year"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "AR_Application_Period",
+     "level": 1,
+     "type": "TEXT",
+     "length": 10,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Accounting_Period"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Customer_Account_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Customer_ID"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Receipt_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Receipt_ID"
+      ]
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Invoice_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Invoice_ID"
+      ]
+     ]
+    },
+    {
+     "position": 8,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 50,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "one of CICPA's business-segment pairs"
+    },
+    {
+     "position": 9,
+     "name": "Entered_By",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Created_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "Entered_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Created_Date"
+      ]
+     ]
+    },
+    {
+     "position": 11,
+     "name": "Entered_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Created_Time"
+      ]
+     ]
+    },
+    {
+     "position": 12,
+     "name": "Approved_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Approved_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 13,
+     "name": "Approved_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Approved_Date"
+      ]
+     ]
+    },
+    {
+     "position": 14,
+     "name": "Approved_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Approved_Time"
+      ]
+     ]
+    },
+    {
+     "position": 15,
+     "name": "Last_Modified_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Last_Modified_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 16,
+     "name": "Last_Modified_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Last_Modified_Date"
+      ]
+     ]
+    },
+    {
+     "position": 17,
+     "name": "Last_Modified_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Last_Modified_Time"
+      ]
+     ]
+    },
+    {
+     "position": 18,
+     "name": "AR_Application_Amount",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Functional_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 19,
+     "name": "Amount_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Functional_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 20,
+     "name": "AR_Application_Amount_Reporting",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Reporting_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 21,
+     "name": "Amount_Reporting_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Reporting_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 22,
+     "name": "AR_Application_Amount_Local",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Local_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 23,
+     "name": "Amount_Local_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Local_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 24,
+     "name": "GL_Line_Debit_Account_Number",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "GL_Debit_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 25,
+     "name": "GL_Line_Credit_Account_Number",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "GL_Credit_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 26,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 27,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 28,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 29,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 30,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_cash_application",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    }
+   ]
+  },
+  {
+   "name": "AR_Adjustments",
+   "file": "AR_Adjustments_YYYYMMDD_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Adjustment_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Adjustment_ID"
+      ]
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Adjustment_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Adjustment_Type_Name"
+      ]
+     ],
+     "note": "CICPA names the type, with no code list"
+    },
+    {
+     "position": 3,
+     "name": "Adjustment_Document_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Adjustment_Document_Number"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Invoice_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Invoice_ID"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Adjustment_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Adjustment_Date"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Adjustment_Fiscal_Year",
+     "level": 1,
+     "type": "TEXT",
+     "length": 4,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Fiscal_Year"
+      ]
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Adjustment_Period",
+     "level": 1,
+     "type": "TEXT",
+     "length": 10,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Accounting_Period"
+      ]
+     ]
+    },
+    {
+     "position": 8,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 50,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "one of CICPA's business-segment pairs"
+    },
+    {
+     "position": 9,
+     "name": "Customer_Account_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Customer_ID"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "Entered_By",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Created_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 11,
+     "name": "Entered_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Created_Date"
+      ]
+     ]
+    },
+    {
+     "position": 12,
+     "name": "Entered_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Created_Time"
+      ]
+     ]
+    },
+    {
+     "position": 13,
+     "name": "Approved_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Approved_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 14,
+     "name": "Approved_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Approved_Date"
+      ]
+     ]
+    },
+    {
+     "position": 15,
+     "name": "Approved_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Approved_Time"
+      ]
+     ]
+    },
+    {
+     "position": 16,
+     "name": "Last_Modified_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Last_Modified_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 17,
+     "name": "Last_Modified_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Last_Modified_Date"
+      ]
+     ]
+    },
+    {
+     "position": 18,
+     "name": "Last_Modified_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Last_Modified_Time"
+      ]
+     ]
+    },
+    {
+     "position": 19,
+     "name": "Adjustment_Amount",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Adjustment_Functional_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 20,
+     "name": "Adjustment_Amount_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Adjustment_Functional_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 21,
+     "name": "Adjustment_Amount_Reporting",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Adjustment_Reporting_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 22,
+     "name": "Adjustment_Reporting_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Adjustment_Reporting_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 23,
+     "name": "Adjustment_Amount_Local",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Adjustment_Local_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 24,
+     "name": "Adjustment_Local_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Adjustment_Local_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 25,
+     "name": "Tax1_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Tax_Type_Code"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 26,
+     "name": "Tax2_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Tax_Type_Code"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 27,
+     "name": "Tax3_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Tax_Type_Code"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 28,
+     "name": "Tax1_Type_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_tax",
+       "Tax_Type_Description"
+      ]
+     ],
+     "note": "in CICPA's tax list, by Tax_Type_Code"
+    },
+    {
+     "position": 29,
+     "name": "Tax2_Type_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_tax",
+       "Tax_Type_Description"
+      ]
+     ],
+     "note": "in CICPA's tax list, by Tax_Type_Code"
+    },
+    {
+     "position": 30,
+     "name": "Tax3_Type_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_tax",
+       "Tax_Type_Description"
+      ]
+     ],
+     "note": "in CICPA's tax list, by Tax_Type_Code"
+    },
+    {
+     "position": 31,
+     "name": "Tax1_Local",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Tax_Transaction_Adjustment_Amount"
+      ]
+     ],
+     "note": "CICPA gives one tax amount, in the transaction currency"
+    },
+    {
+     "position": 32,
+     "name": "Tax2_Local",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Tax_Transaction_Adjustment_Amount"
+      ]
+     ],
+     "note": "CICPA gives one tax amount, in the transaction currency"
+    },
+    {
+     "position": 33,
+     "name": "Tax3_Local",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Tax_Transaction_Adjustment_Amount"
+      ]
+     ],
+     "note": "CICPA gives one tax amount, in the transaction currency"
+    },
+    {
+     "position": 34,
+     "name": "GL_Debit_Account_Number",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "GL_Debit_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 35,
+     "name": "GL_Credit_Account_Number",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "GL_Credit_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 36,
+     "name": "GL_Tax1_Debit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "GL_Tax_Debit_Account_Number"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 37,
+     "name": "GL_Tax1_Credit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "GL_Tax_Credit_Account_Number"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 38,
+     "name": "GL_Tax2_Debit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "GL_Tax_Debit_Account_Number"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 39,
+     "name": "GL_Tax2_Credit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "GL_Tax_Credit_Account_Number"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 40,
+     "name": "GL_Tax3_Debit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "GL_Tax_Debit_Account_Number"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 41,
+     "name": "GL_Tax3_Credit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "GL_Tax_Credit_Account_Number"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 42,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 43,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 44,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 45,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    },
+    {
+     "position": 46,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X)"
+    }
+   ]
+  },
+  {
+   "name": "Receipt_Type_Listing",
+   "file": "Receipt_Type_Listing_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Receipt_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_settlement_method",
+       "Settlement_Method_Code"
+      ]
+     ],
+     "note": "CICPA lists settlement methods"
+    },
+    {
+     "position": 2,
+     "name": "Receipt_Type_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_settlement_method",
+       "Settlement_Method_Name"
+      ]
+     ],
+     "note": "CICPA lists settlement methods"
+    }
+   ]
+  },
+  {
+   "name": "AR_Adjustment_Type_Listing",
+   "file": "AR_Adjustment_Type_Listing_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "AR_Adjustment_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "none",
+     "cicpa": [],
+     "note": "no CICPA list of adjustment types; adjustments carry Adjustment_Type_Name"
+    },
+    {
+     "position": 2,
+     "name": "AR_Adjustment_Type_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "none",
+     "cicpa": [],
+     "note": "no CICPA list of adjustment types"
+    }
+   ]
+  },
+  {
+   "name": "AR_Adjustment_Lines",
+   "file": "AR_Adjustment_Lines_YYYYMMDD_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Adjustment_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Adjustment_ID"
+      ]
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Invoice_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Invoice_ID"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Invoice_Line_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 10,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Invoice_Line_ID"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Adjustment_Line_Amount",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Adjustment_Line_Functional_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Adjustment_Line_Amount_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Adjustment_Line_Functional_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Adjustment_Line_Amount_Reporting",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Adjustment_Line_Reporting_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Adjustment_Line_Reporting_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Adjustment_Line_Reporting_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 8,
+     "name": "Adjustment_Line_Amount_Local",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Adjustment_Line_Local_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 9,
+     "name": "Adjustment_Line_Local_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Adjustment_Line_Local_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "Tax1_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Tax_Type_Code"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 11,
+     "name": "Tax2_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Tax_Type_Code"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 12,
+     "name": "Tax3_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Tax_Type_Code"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 13,
+     "name": "Tax1_Type_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_tax",
+       "Tax_Type_Description"
+      ]
+     ],
+     "note": "in CICPA's tax list, by Tax_Type_Code"
+    },
+    {
+     "position": 14,
+     "name": "Tax2_Type_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_tax",
+       "Tax_Type_Description"
+      ]
+     ],
+     "note": "in CICPA's tax list, by Tax_Type_Code"
+    },
+    {
+     "position": 15,
+     "name": "Tax3_Type_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_tax",
+       "Tax_Type_Description"
+      ]
+     ],
+     "note": "in CICPA's tax list, by Tax_Type_Code"
+    },
+    {
+     "position": 16,
+     "name": "Tax1_Local",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Tax_Transaction_Adjustment_Amount"
+      ]
+     ],
+     "note": "CICPA gives one tax amount, in the transaction currency"
+    },
+    {
+     "position": 17,
+     "name": "Tax2_Local",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Tax_Transaction_Adjustment_Amount"
+      ]
+     ],
+     "note": "CICPA gives one tax amount, in the transaction currency"
+    },
+    {
+     "position": 18,
+     "name": "Tax3_Local",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Tax_Transaction_Adjustment_Amount"
+      ]
+     ],
+     "note": "CICPA gives one tax amount, in the transaction currency"
+    },
+    {
+     "position": 19,
+     "name": "GL_Debit_Account_Number",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "GL_Debit_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 20,
+     "name": "GL_Credit_Account_Number",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "GL_Credit_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 21,
+     "name": "GL_Tax1_Debit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "GL_Tax_Debit_Account_Number"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 22,
+     "name": "GL_Tax1_Credit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "GL_Tax_Credit_Account_Number"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 23,
+     "name": "GL_Tax2_Debit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "GL_Tax_Debit_Account_Number"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 24,
+     "name": "GL_Tax2_Credit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "GL_Tax_Credit_Account_Number"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 25,
+     "name": "GL_Tax3_Debit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "GL_Tax_Debit_Account_Number"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 26,
+     "name": "GL_Tax3_Credit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "GL_Tax_Credit_Account_Number"
+      ]
+     ],
+     "note": "CICPA gives one tax per row"
+    },
+    {
+     "position": 27,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X); printed as field 28"
+    },
+    {
+     "position": 28,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X); printed as field 29"
+    },
+    {
+     "position": 29,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X); printed as field 30"
+    },
+    {
+     "position": 30,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X); printed as field 31"
+    },
+    {
+     "position": 31,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "receivable.accounts_receivable_adjustments_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its business segments (业务部门-X); printed as field 32"
+    }
+   ]
+  },
+  {
+   "name": "Customer_Master",
+   "file": "Customer_Master_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Customer_Account_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Customer_ID"
+      ]
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Customer_Account_Name",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Customer_Name"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Customer_Group",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Customer_Type_Code"
+      ]
+     ],
+     "note": "CICPA groups by type"
+    },
+    {
+     "position": 4,
+     "name": "Customer_Physical_Street_Address1",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Customer_Office_Address_Detailed"
+      ]
+     ],
+     "note": "CICPA has registered, office and tax addresses; the physical address is read as the office address, with one detailed line"
+    },
+    {
+     "position": 5,
+     "name": "Customer_Physical_Street_Address2",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Customer_Office_Address_Detailed"
+      ]
+     ],
+     "note": "CICPA has registered, office and tax addresses; the physical address is read as the office address, with one detailed line"
+    },
+    {
+     "position": 6,
+     "name": "Customer_Physical_City",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Customer_Office_Address_City"
+      ]
+     ],
+     "note": "CICPA has registered, office and tax addresses; the physical address is read as the office address"
+    },
+    {
+     "position": 7,
+     "name": "Customer_Physical_State_Province",
+     "level": 1,
+     "type": "TEXT",
+     "length": 6,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Customer_Office_Address_Province"
+      ]
+     ],
+     "note": "CICPA has registered, office and tax addresses; the physical address is read as the office address"
+    },
+    {
+     "position": 8,
+     "name": "Customer_Physical_ZipPostalCode",
+     "level": 1,
+     "type": "TEXT",
+     "length": 20,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Customer_Office_Address_Postal_Code"
+      ]
+     ],
+     "note": "CICPA has registered, office and tax addresses; the physical address is read as the office address"
+    },
+    {
+     "position": 9,
+     "name": "Customer_Physical_Country",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Customer_Office_Address_Country"
+      ]
+     ],
+     "note": "CICPA has registered, office and tax addresses; the physical address is read as the office address"
+    },
+    {
+     "position": 10,
+     "name": "Customer_TIN",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Customer_Taxpayer_Identification_Number"
+      ]
+     ]
+    },
+    {
+     "position": 11,
+     "name": "Customer_Billing_Address1",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Customer_Tax_Address_Detailed"
+      ]
+     ],
+     "note": "CICPA has a tax address, not a billing address, with one detailed line"
+    },
+    {
+     "position": 12,
+     "name": "Customer_Billing_Address2",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Customer_Tax_Address_Detailed"
+      ]
+     ],
+     "note": "CICPA has a tax address, not a billing address, with one detailed line"
+    },
+    {
+     "position": 13,
+     "name": "Customer_Billing_City",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Customer_Tax_Address_City"
+      ]
+     ],
+     "note": "CICPA has a tax address, not a billing address"
+    },
+    {
+     "position": 14,
+     "name": "Customer_Billing_State_Province",
+     "level": 1,
+     "type": "TEXT",
+     "length": 6,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Customer_Tax_Address_Province"
+      ]
+     ],
+     "note": "CICPA has a tax address, not a billing address"
+    },
+    {
+     "position": 15,
+     "name": "Customer_Billing_ZipPostalCode",
+     "level": 1,
+     "type": "TEXT",
+     "length": 20,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Customer_Tax_Address_Postal_Code"
+      ]
+     ],
+     "note": "CICPA has a tax address, not a billing address"
+    },
+    {
+     "position": 16,
+     "name": "Customer_Billing_Country",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Customer_Tax_Address_Country"
+      ]
+     ],
+     "note": "CICPA has a tax address, not a billing address"
+    },
+    {
+     "position": 17,
+     "name": "Active_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Created_Date"
+      ]
+     ],
+     "note": "CICPA records creation and inactive dates only"
+    },
+    {
+     "position": 18,
+     "name": "Inactive_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Inactive_Date"
+      ]
+     ]
+    },
+    {
+     "position": 19,
+     "name": "Transaction_Credit_Limit",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Transaction_Credit_Limit"
+      ]
+     ]
+    },
+    {
+     "position": 20,
+     "name": "Overall_Credit_Limit",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Total_Credit_Limit"
+      ]
+     ]
+    },
+    {
+     "position": 21,
+     "name": "Terms_Discount_Percentage",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Terms_Discount_Percentage"
+      ]
+     ]
+    },
+    {
+     "position": 22,
+     "name": "Terms_Discount_Days",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Terms_Discount_Days"
+      ]
+     ]
+    },
+    {
+     "position": 23,
+     "name": "Terms_Due_Days",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Terms_Due_Days"
+      ]
+     ]
+    },
+    {
+     "position": 24,
+     "name": "Entered_By",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Created_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 25,
+     "name": "Entered_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Created_Date"
+      ]
+     ]
+    },
+    {
+     "position": 26,
+     "name": "Entered_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Created_Time"
+      ]
+     ]
+    },
+    {
+     "position": 27,
+     "name": "Approved_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Approved_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 28,
+     "name": "Approved_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Approved_Date"
+      ]
+     ]
+    },
+    {
+     "position": 29,
+     "name": "Approved_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Approved_Time"
+      ]
+     ]
+    },
+    {
+     "position": 30,
+     "name": "Last_Modified_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Last_Modified_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 31,
+     "name": "Last_Modified_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Last_Modified_Date"
+      ]
+     ]
+    },
+    {
+     "position": 32,
+     "name": "Last_Modified_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Last_Modified_Time"
+      ]
+     ]
+    },
+    {
+     "position": 33,
+     "name": "PrimaryContact_Name",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Primary_Contact_Name"
+      ]
+     ]
+    },
+    {
+     "position": 34,
+     "name": "PrimaryContact_Phone",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Primary_Contact_Telephone_Number"
+      ]
+     ]
+    },
+    {
+     "position": 35,
+     "name": "PrimaryContact_Email",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_customer",
+       "Primary_Contact_Email"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

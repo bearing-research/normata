@@ -15,9 +15,10 @@ of their PDFs (fetched by hash like CICPA's files), written XSDs and a validator
 is not free. The same rules apply: no prose, no PDFs or schemas in the repository, and the list is changed only by
 `normata gbt build` (`--check` must pass).
 
-And a crosswalk from the AICPA Audit Data Standards' GL fields to CICPA's (`normata.crosswalk`,
-`src/normata/data/crosswalk-ads-gl.json`, written by hand; `normata crosswalk`): field names, levels, types and
-lengths only, never the ADS document's text (its licence allows personal and internal copies only).
+And crosswalks from the AICPA Audit Data Standards' GL, Order to Cash and Procure to Pay fields to CICPA's
+(`normata.crosswalk`, `src/normata/data/crosswalk-ads-{gl,o2c,p2p}.json`, edited by hand; `normata crosswalk`):
+field names, levels, types and lengths only, never the ADS documents' text (their licence allows personal and
+internal copies only; the owner agreed on 18 December 2026 that names and facts may be published here).
 
 ## Rules
 

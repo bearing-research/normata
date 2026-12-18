@@ -7,8 +7,38 @@ from normata import crosswalk
 from normata.cli import app
 
 
-def test_ads_gl_is_sound():
-    assert crosswalk.check("ads-gl") == []
+@pytest.mark.parametrize("name", crosswalk.NAMES)
+def test_every_crosswalk_is_sound(name):
+    assert crosswalk.check(name) == []
+    rows = crosswalk.rows(name)
+    for table in {r.table for r in rows}:
+        assert [r.position for r in rows if r.table == table] == list(range(1, sum(r.table == table for r in rows) + 1))
+    assert all(len(r.note) < 250 for r in rows)
+
+
+def test_ads_o2c_and_p2p():
+    o2c, p2p = crosswalk.rows("ads-o2c"), crosswalk.rows("ads-p2p")
+    assert (len(o2c), len({r.table for r in o2c})) == (379, 14)
+    assert (len(p2p), len({r.table for r in p2p})) == (365, 14)
+    # level 1 fields without a CICPA counterpart: reporting-currency invoice amounts and the adjustment-type lists
+    for rows, kind in ((o2c, "AR"), (p2p, "AP")):
+        assert {r.name for r in rows if r.level == 1 and r.relation == "none"} == {
+            "Invoice_Amount_Reporting",
+            "Invoice_Reporting_Currency",
+            "Invoice_Line_Amount_Reporting",
+            "Invoice_Line_Reporting_Currency",
+            f"{kind}_Adjustment_Type",
+            f"{kind}_Adjustment_Type_Description",
+        }
+    # the ADS prints Receipt_Amount_Local twice; the second is its currency
+    twice = [r for r in p2p if r.table == "Goods_Received" and r.name == "Receipt_Amount_Local"]
+    assert [(r.type, r.cicpa) for r in twice] == [
+        ("NUMERIC", (("purchase.purchase_materials_received", "Receipt_Transaction_Amount"),)),
+        ("TEXT", (("purchase.purchase_materials_received", "Receipt_Transaction_Currency_Code"),)),
+    ]
+
+
+def test_ads_gl():
     rows = crosswalk.rows("ads-gl")
     by_table = {}
     for r in rows:
@@ -19,8 +49,6 @@ def test_ads_gl_is_sound():
         "Chart_Of_Accounts": 13,
         "Source_Listing": 6,
     }
-    for v in by_table.values():
-        assert [r.position for r in v] == list(range(1, len(v) + 1))
     # level 1 fields of the journal all have a CICPA counterpart
     assert all(r.cicpa for r in by_table["GL_Detail"] if r.level == 1)
     assert {r.name for r in rows if r.relation == "none"} == {"Last_Modified_By", "Last_Modified_Date"}
@@ -56,7 +84,7 @@ def test_unmapped():
 
 def test_unknown_crosswalk():
     with pytest.raises(crosswalk.CrosswalkError, match="no crosswalk"):
-        crosswalk.load("ads-p2p")
+        crosswalk.load("ads-inventory")
 
 
 def test_cli():

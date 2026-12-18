@@ -69,23 +69,35 @@ dots, since the text loses the other punctuation (`:` and `/`).
 
 ### AICPA Audit Data Standards
 
-T/CICPA 0101 and 0102 follow the AICPA Audit Data Standards (ADS) closely: many element names are the same. normata
-ships a crosswalk from the ADS General Ledger standard (July 2015: GL_Detail, Trial_Balance, Chart_Of_Accounts,
-Source_Listing, 69 fields) to CICPA's fields, so a file in one can be read for the other and a reader of either can
-see what the other has:
+The CICPA standards follow the AICPA Audit Data Standards (ADS) closely: many element names are the same. normata
+ships crosswalks from three ADS standards (July 2015) to CICPA's fields, so a file in one can be read for the other
+and a reader of either can see what the other has:
+
+| Crosswalk | ADS standard | Tables | Fields | same | renamed | partial | none | CICPA |
+|---|---|---|---|---|---|---|---|---|
+| `ads-gl` | General Ledger | 4 | 69 | 25 | 24 | 18 | 2 | 0101, 0102 |
+| `ads-o2c` | Order to Cash | 14 | 379 | 88 | 112 | 168 | 11 | 0101, 0103, 0106 |
+| `ads-p2p` | Procure to Pay | 14 | 365 | 75 | 115 | 167 | 8 | 0101, 0105, 0107 |
 
 ```
-normata crosswalk ads-gl              # each ADS field: level, relation (same, renamed, partial, none), CICPA fields
-normata crosswalk ads-gl --unmapped   # CICPA fields of those tables that no ADS field maps to (34)
+normata crosswalk ads-o2c              # each ADS field: level, relation, CICPA fields, a note
+normata crosswalk ads-o2c --unmapped   # CICPA fields of the tables it reaches that no ADS field maps to
 ```
 
-Of the 69 fields, 25 have the same name and meaning, 24 the same meaning under another name, 18 part of it (ADS's
-business unit and free segments against CICPA's named business segments and auxiliary items), and 2 none
-(Last_Modified_By and Last_Modified_Date in the journal). Every level-1 journal field has a counterpart. The crosswalk
-keeps ADS's field names, positions, levels, types and suggested lengths, and normata's own short notes, never the
-ADS document's text; the ADS PDF is free with an AICPA account and is not downloaded by normata. Code values (debit
-and credit, reversal, account types) were not compared, since CICPA's lists are in its prose. Not yet tried on a real
-ADS extract. The ADS Order to Cash and Procure to Pay standards against 0103 and 0105–0107 are not done yet.
+`same` is the same meaning and name, `renamed` the same meaning under another name, `partial` part of it or one of
+several CICPA elements, `none` no CICPA element. Most partial matches come from a few differences of design: ADS
+gives order, shipment, receipt and invoice amounts in the functional, reporting and local currencies, CICPA in the
+transaction currency (the same only where the currencies agree); ADS has three taxes per row, CICPA one; ADS's
+business unit and free segments against CICPA's named business segments; product descriptions and groups, which
+CICPA keeps in its product list; billing addresses against CICPA's tax-registration address, and the physical address
+read as CICPA's office address. Every level-1 GL journal field has a counterpart; in O2C and P2P the level-1 fields
+without one are the invoice amounts in the reporting currency and the adjustment-type lists.
+
+The crosswalks keep ADS's field names, positions, levels, types and suggested lengths, and normata's own short notes,
+never the ADS documents' text; the ADS PDFs are free with an AICPA account and are not downloaded by normata. Where
+the ADS misprints (a field number repeated or skipped; P2P's Goods_Received prints Receipt_Amount_Local twice, the
+second being its currency), the note says so. Code values (debit and credit, reversal, account types, posting status)
+were not compared, since CICPA's lists are in its prose. Not yet tried on a real ADS extract.
 
 ### What normata ships, and what it downloads
 
