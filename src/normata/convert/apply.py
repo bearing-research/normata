@@ -162,13 +162,30 @@ def typed(f: xsd.Field, v: object, date_formats: list[str]) -> str | None:
 # -- tables -------------------------------------------------------------------------------------------------------------
 
 
-def _columns(sheet: Sheet, header: list[str], names: set[str], where: str) -> dict[str, int]:
-    """Each column the table names, to its index: by header text, else by letter."""
+def _merged_over(sheet: Sheet, header_rows: list[int], cols: list[int]) -> bool:
+    """Whether one merged header cell covers exactly these columns (项目 over C:D)."""
+    first, last = min(cols), max(cols)
+    if cols != list(range(first, last + 1)):
+        return False
+    return any(
+        c1 == first and c2 == last and any(r1 <= r <= r2 for r in header_rows) for r1, c1, r2, c2 in sheet.merged
+    )
+
+
+def _columns(sheet: Sheet, header: list[str], header_rows: list[int], names: set[str], where: str) -> dict[str, int]:
+    """Each column the table names, to its index: by header text, else by letter. A header that covers several
+    columns (one merged cell, or equal text) is refused: which column holds the values is the mapping's to say."""
     out = {}
     for n in names:
         key = re.sub(r"\s+", "", n)
         hits = [i for i, h in enumerate(header) if h == key]
         if len(hits) > 1:
+            letters = ", ".join(col_letter(i) for i in hits)
+            if _merged_over(sheet, header_rows, hits):
+                raise MappingError(
+                    f"{where}: header {n!r} is one cell merged over columns {letters}; name the column that holds the "
+                    f"values by its letter"
+                )
             raise MappingError(f"{where}: header {n!r} is in columns {', '.join(col_letter(i) for i in hits)}")
         if hits:
             out[n] = hits[0]
@@ -245,6 +262,8 @@ def _value(src: Source, get: Callable[[str], object], counters: dict) -> object:
         if m is None and t is not None:
             raise ValueError(f"{t!r} does not match the pattern {src.pattern!r}")
         v = (m.group(1) if m.groups() else m.group(0)) if m else None
+        if m is not None and v is None:
+            raise ValueError(f"{t!r} matches the pattern {src.pattern!r}, but its first group is empty")
     if src.map and _text(v) in src.map:
         v = src.map[_text(v) or ""]
     if src.negate and v is not None:
@@ -267,7 +286,7 @@ def _table(t: Table, books: list[Workbook], schema: xsd.Schema, res: Result) -> 
     for book, sheet in _sheets(books, t):
         where = f"{book.file_name}/{sheet.name}"
         header = sheet.header_text(t.header_rows)
-        cols = _columns(sheet, header, _needed(t), where)
+        cols = _columns(sheet, header, t.header_rows, _needed(t), where)
         start = t.data_start or max(t.header_rows) + 1
         above: dict[str, object] = {}
         for e in per_sheet:
@@ -278,15 +297,17 @@ def _table(t: Table, books: list[Workbook], schema: xsd.Schema, res: Result) -> 
             if all(c is None for c in cells):
                 continue
             row = {n: sheet.cell(r, i) for n, i in cols.items()}
+            given = {}
             for n in t.fill_down:
                 if row[n] is None or (isinstance(row[n], str) and not str(row[n]).strip()):
                     row[n] = above.get(n)
                 else:
-                    above[n] = row[n]
+                    given[n] = row[n]
             hit = next((c for c, p in skips if p.search(_text(row[c]) or "")), None)
             if hit is not None:
                 res.skipped.append(Skipped(ref, f"{hit}: {_text(row[hit])}"))
-                continue
+                continue  # a skipped row (a subtotal) gives nothing to the rows below
+            above.update(given)
             values: dict[str, str | None] = {}
             for e, src in sources.items():
                 try:
