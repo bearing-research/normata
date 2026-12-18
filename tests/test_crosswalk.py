@@ -97,3 +97,70 @@ def test_cli():
     r = runner.invoke(app, ["crosswalk", "ads-gl", "--unmapped"])
     assert r.exit_code == 0 and "gl.gl_details\tJournal_Number" in r.output.splitlines()
     assert runner.invoke(app, ["crosswalk", "nope"]).exit_code == 2
+
+
+def test_mappings_from_a_crosswalk():
+    maps, notes = crosswalk.mappings("ads-o2c")
+    assert sorted(maps) == ["BAS", "RECEIVABLE", "SALE"]
+    (orders,) = [t for t in maps["SALE"]["tables"] if t["entity"] == "Sales_Order"]
+    assert orders["file"] == "Sales_Orders_[0-9]*" and orders["optional"]
+    assert orders["elements"]["Sales_Order_Number"] == "Sales_Order_Document_ID"
+    assert orders["elements"]["Customer_ID"] == "Customer_Account_ID"
+    # partial matches are left to a person
+    assert "Business_Segment_X" not in orders["elements"]
+    # two ADS fields for one CICPA element: the first is kept, the other noted
+    assert any(n.startswith("Open_Accounts_Receivable.Amount_Currency:") for n in notes)
+
+
+GL_DETAIL = """\
+Journal_ID|Journal_ID_Line_Number|JE_Header_Description|Effective_Date|Fiscal_Year|Period|GL_Account_Number|Amount|Amount_Credit_Debit_Indicator|Amount_Currency
+J1|1|Sale|2026-01-05|2026|M1|1001|100.00|D|CNY
+J1|2|Sale|2026-01-05|2026|M1|6001|100.00|C|CNY
+"""
+
+
+@pytest.mark.usefixtures("official")
+def test_ads_flat_file_converts(tmp_path):
+    out = tmp_path / "maps"
+    r = CliRunner().invoke(app, ["crosswalk", "ads-gl", "--mapping", str(out)])
+    assert r.exit_code == 0, r.output
+    assert sorted(p.name for p in out.iterdir()) == ["ads-gl-BAS.json", "ads-gl-GL.json"]
+    # a pipe-delimited .txt file, as the ADS flat files are; the mapping is used as written
+    gl = tmp_path / "GL_Detail_20260101_20261231.txt"
+    gl.write_text(GL_DETAIL, encoding="utf-8")
+    from normata.convert import apply, mapping
+
+    res = apply.convert(mapping.load(out / "ads-gl-GL.json"), [gl])
+    assert res.issues == []
+    # the trial balance has no file, and the journal lacks some ADS fields: both said, neither fatal
+    assert "GL_Trial_Balance: no file matches 'Trial_Balance_[0-9]*'; left out" in res.notes
+    assert any(n.startswith("GL_Details.Created_User_ID: no column 'Entered_By'") for n in res.notes)
+    rows = [v for e, v in res.rows if e == "GL_Details"]
+    assert [(v["Journal_ID"], v["Journal_Line_Number"], v["Functional_Amount"]) for v in rows] == [
+        ("J1", "1", "100"),
+        ("J1", "2", "100"),
+    ]
+
+
+@pytest.mark.usefixtures("official")
+def test_no_file_for_any_table_is_refused(tmp_path):
+    from normata.convert import apply, mapping
+
+    maps, _ = crosswalk.mappings("ads-gl")
+    other = tmp_path / "Something_Else.txt"
+    other.write_text("a|b\n1|2\n", encoding="utf-8")
+    with pytest.raises(apply.MappingError, match="no table"):
+        apply.convert(mapping.Mapping.model_validate(maps["GL"]), [other])
+
+
+def test_file_patterns_do_not_overlap():
+    import fnmatch
+
+    for name in crosswalk.NAMES:
+        tables = crosswalk.load(name)["tables"]
+        files = {
+            t["name"]: t["name"] + ("_20260101_20261231.txt" if "YYYYMMDD" in t["file"] else ".txt") for t in tables
+        }
+        for t in tables:
+            pattern = crosswalk._file_pattern(t)
+            assert [n for n, f in files.items() if fnmatch.fnmatch(f, pattern)] == [t["name"]]

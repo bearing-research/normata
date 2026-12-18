@@ -56,6 +56,7 @@ class Result:
     lineage: list[tuple[str, int, str]] = field(default_factory=list)  # entity, row number, source rows
     issues: list[Issue] = field(default_factory=list)
     skipped: list[Skipped] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)  # optional tables with no file, columns left out
 
 
 # -- values -------------------------------------------------------------------------------------------------------------
@@ -216,6 +217,16 @@ def _needed(t: Table) -> set[str]:
     return names
 
 
+def _present(header: list[str], t: Table) -> set[str]:
+    """The columns of the table's elements that the header has, by text or letter."""
+    have = set(header)
+    return {
+        s.column
+        for s in t.sources().values()
+        if s.column is not None and (re.sub(r"\s+", "", s.column) in have or is_letters(s.column))
+    }
+
+
 def _sheets(books: list[Workbook], t: Table) -> list[tuple[Workbook, Sheet]]:
     if t.file is None:
         if len(books) != 1:
@@ -223,6 +234,8 @@ def _sheets(books: list[Workbook], t: Table) -> list[tuple[Workbook, Sheet]]:
         chosen = books
     else:
         chosen = [b for b in books if fnmatch.fnmatch(b.file_name, t.file)]
+        if not chosen and t.optional:
+            return []
         if not chosen:
             raise MappingError(f"{t.entity}: no file matches {t.file!r}")
     out = [(b, s) for b in chosen for s in b.sheets if any(fnmatch.fnmatch(s.name, p) for p in t.sheets)]
@@ -279,11 +292,23 @@ def _table(t: Table, books: list[Workbook], schema: xsd.Schema, res: Result) -> 
     unknown = [e for e in sources if e not in fields]
     if unknown:
         raise MappingError(f"{t.entity} has no element {', '.join(unknown)}")
+    sheets = _sheets(books, t)
+    if not sheets:
+        res.notes.append(f"{t.entity}: no file matches {t.file!r}; left out")
+        return
     skips = [(r.column, re.compile(r.pattern)) for r in t.skip]
     counters: dict[str, dict] = {e: {} for e in sources}
     per_sheet = [e for e, s in sources.items() if s.line_number and s.line_number.per_sheet]
     number_in_entity = sum(1 for e, _ in res.rows if e == t.entity)
-    for book, sheet in _sheets(books, t):
+    if t.drop_missing:
+        book, sheet = sheets[0]
+        present = _present(sheet.header_text(t.header_rows), t)
+        for e, src in list(sources.items()):
+            if src.column is not None and src.column not in present:
+                res.notes.append(f"{t.entity}.{e}: no column {src.column!r} in {book.file_name}; left out")
+                del sources[e]
+        t = t.model_copy(update={"elements": dict(sources)})
+    for book, sheet in sheets:
         where = f"{book.file_name}/{sheet.name}"
         header = sheet.header_text(t.header_rows)
         cols = _columns(sheet, header, t.header_rows, _needed(t), where)
@@ -329,8 +354,11 @@ def convert(mapping: Mapping, files: Sequence[str | Path]) -> Result:
     books = [workbook.read(str(p)) for p in files]
     res = Result(schema.name)
     order = {e: i for i, e in enumerate(schema.order)}
-    for t in sorted(mapping.tables, key=lambda t: order.get(t.entity, -1)):
+    tables = sorted(mapping.tables, key=lambda t: order.get(t.entity, -1))
+    for t in tables:
         _table(t, books, schema, res)
+    if sum(": no file matches " in n for n in res.notes) == len(tables):
+        raise MappingError("no table of the mapping matches any of the files given")
     return res
 
 

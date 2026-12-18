@@ -22,7 +22,7 @@ from decimal import Decimal
 
 import python_calamine as pc
 
-SPREADSHEET_EXT = (".xlsx", ".xlsm", ".xls", ".xlsb", ".ods", ".csv")
+SPREADSHEET_EXT = (".xlsx", ".xlsm", ".xls", ".xlsb", ".ods", ".csv", ".txt")  # .txt: delimited text, as .csv
 _LETTERS = re.compile(r"[A-Z]{1,3}")
 
 
@@ -142,7 +142,7 @@ def read(path: str, file_name: str | None = None) -> Workbook:
     ext = os.path.splitext(name)[1].lower()
     if ext not in SPREADSHEET_EXT:
         raise UnreadableWorkbook(f"not a spreadsheet: {name} (readable: {', '.join(SPREADSHEET_EXT)})")
-    if ext == ".csv":
+    if ext in (".csv", ".txt"):
         with open(path, "rb") as f:
             return Workbook(name, [_csv(f.read(), os.path.splitext(name)[0])])
     try:
@@ -173,7 +173,9 @@ def _csv(data: bytes, name: str) -> Sheet:
     else:
         raise UnreadableWorkbook("CSV file is neither UTF-8 nor GB18030")
     try:
-        dialect = csv.Sniffer().sniff(text[:4096], delimiters=",\t;")
+        dialect = csv.Sniffer().sniff(
+            text[:4096], delimiters=",\t;|"
+        )  # | for the AICPA Audit Data Standards' flat files
     except csv.Error:
         dialect = csv.excel
     rows = [[_value(v) for v in r] for r in csv.reader(io.StringIO(text), dialect)]

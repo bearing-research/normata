@@ -88,3 +88,45 @@ def unmapped(name: str) -> list[tuple[str, str]]:
         for f in r["schema"]["fields"]
         if (r["name"], f["name"]) not in used
     ]
+
+
+def _file_pattern(table: dict) -> str:
+    """The ADS file name for a table: its name, then its dates (Sales_Orders_20260101_20261231.txt), or a dot or
+    underscore for a table without dates (Chart_Of_Accounts.txt), so that Sales_Orders does not also match
+    Sales_Orders_Lines."""
+    return f"{table['name']}_[0-9]*" if "YYYYMMDD" in table["file"] else f"{table['name']}[._]*"
+
+
+def mappings(name: str) -> tuple[dict[str, dict], list[str]]:
+    """Convert mappings (`normata.convert`) that read ADS flat files into CICPA's formats, one per format, from the
+        crosswalk's `same` and `renamed` fields; and notes on what was left out. A table whose file is not given, and a
+    field its file lacks, are left out when converting, and the conversion's notes say so. Each ADS field becomes the column of
+        the CICPA element it corresponds to; partial matches are left to a person. Code values (debit and credit, for
+        one) are copied as ADS writes them."""
+    res = {r["name"]: r for r in package.descriptor()["resources"]}
+    out: dict[str, dict] = {}
+    notes: list[str] = []
+    for t in load(name)["tables"]:
+        by_resource: dict[str, dict[str, str]] = {}
+        for f in t["fields"]:
+            if f["relation"] not in ("same", "renamed") or len(f["cicpa"]) != 1:
+                continue
+            (r, c) = f["cicpa"][0]
+            elements = by_resource.setdefault(r, {})
+            if c in elements:
+                notes.append(f"{t['name']}.{f['name']}: {r}.{c} already comes from {elements[c]}; left out")
+                continue
+            elements[c] = f["name"]
+        for r, elements in by_resource.items():
+            fmt, entity = res[r]["cicpa:format"], res[r]["cicpa:entity"]
+            m = out.setdefault(fmt, {"format": fmt, "name": f"{name} to {fmt}", "tables": []})
+            m["tables"].append(
+                {
+                    "entity": entity,
+                    "file": _file_pattern(t),
+                    "optional": True,
+                    "drop_missing": True,
+                    "elements": elements,
+                }
+            )
+    return out, notes

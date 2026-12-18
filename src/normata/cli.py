@@ -279,6 +279,8 @@ def convert(
     except (ValidationError, apply.MappingError, workbook.UnreadableWorkbook, sources.SourceError, OSError) as e:
         _fail(str(e))
     typer.echo(f"{len(res.rows)} rows read, {len(res.skipped)} rows skipped, {len(res.issues)} cells not read")
+    for n in res.notes:
+        typer.echo(f"  {n}")
     for i in res.issues[:50]:
         typer.echo(f"  {i.ref} {i.entity}.{i.element}: {i.message}")
     if len(res.issues) > 50:
@@ -424,6 +426,10 @@ def crosswalk_cmd(
     unmapped: Annotated[
         bool, typer.Option(help="List instead the CICPA fields of the tables it reaches that nothing maps to")
     ] = False,
+    mapping: Annotated[
+        Path | None,
+        typer.Option(help="Write instead, into this folder, a convert mapping per CICPA format for the ADS flat files"),
+    ] = None,
 ) -> None:
     """Print a crosswalk from another standard's fields to CICPA's, tab-separated."""
     try:
@@ -433,6 +439,17 @@ def crosswalk_cmd(
         _fail(str(e))
     if problems:
         _fail("\n".join(problems), 1)
+    if mapping is not None:
+        maps, notes = crosswalk.mappings(name)
+        mapping.mkdir(parents=True, exist_ok=True)
+        for fmt, m in maps.items():
+            (mapping / f"{name}-{fmt}.json").write_text(
+                json.dumps(m, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+            )
+        for n in notes:
+            typer.echo(n)
+        typer.echo(f"{len(maps)} mappings written to {mapping} ({', '.join(maps)}); partial matches are left out")
+        return
     if unmapped:
         for r, f in crosswalk.unmapped(name):
             typer.echo(f"{r}\t{f}")

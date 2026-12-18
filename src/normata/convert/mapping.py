@@ -91,6 +91,10 @@ class Source(Strict):
 class Table(Strict):
     entity: str = Field(description="The CICPA entity these rows become, e.g. GL_Details")
     file: str | None = Field(None, description="File name pattern ('*序时账*'); may be left out if only one file")
+    optional: bool = Field(False, description="Leave the table out, rather than fail, when no file matches")
+    drop_missing: bool = Field(
+        False, description="Leave out elements whose column is not in the header, rather than fail (said in the notes)"
+    )
     sheets: list[str] = Field(["*"], description="Sheet name patterns, in workbook order")
     header_rows: list[Annotated[int, Field(ge=1)]] = Field(
         [1], min_length=1, description="Header row numbers (from 1); [3, 4] for a two-row header"
