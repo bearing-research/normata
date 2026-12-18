@@ -12,7 +12,7 @@ from typing import Annotated
 
 import typer
 
-from normata import build, policy, registry, report, sources, spec, validate, xsd
+from normata import build, crosswalk, gbt, policy, registry, report, sources, spec, validate, xsd
 
 app = typer.Typer(no_args_is_help=True, add_completion=False, help=__doc__)
 
@@ -27,6 +27,7 @@ class Kind(StrEnum):
     xsd = "xsd"
     example = "example"
     standard = "standard"
+    gbt = "gbt"
     all = "all"
 
 
@@ -47,15 +48,18 @@ def fetch(
     kind: Annotated[
         Kind | None,
         typer.Option(
-            help="Which official files to fetch (default: XSDs and examples; standard: the PDFs; all: every one)"
+            help=(
+                "Which official files to fetch (default: XSDs and examples; standard: the PDFs; gbt: the GB/T 24589.2 "
+                "and .4 PDFs, from another server; all: every CICPA file)"
+            )
         ),
     ] = None,
     from_dir: Annotated[
         Path | None, typer.Option("--from", help="Take the files from this directory instead of cicpa.org.cn")
     ] = None,
 ) -> None:
-    """Download CICPA's official files, check their SHA-256 and keep them in the cache."""
-    kinds = {None: ("xsd", "example"), Kind.all: sources.KINDS}.get(kind) or (str(kind),)
+    """Download the official files, check their SHA-256 and keep them in the cache."""
+    kinds = {None: ("xsd", "example"), Kind.all: sources.CICPA_KINDS}.get(kind) or (str(kind),)
     try:
         written = sources.fetch(kinds, from_dir)
     except sources.SourceError as e:
@@ -410,6 +414,122 @@ def build_cmd(
         if registry.package_text() != text:
             _fail("differs from the shipped package", 1)
         typer.echo("same as the shipped package")
+
+
+@app.command("crosswalk")
+def crosswalk_cmd(
+    name: Annotated[
+        str, typer.Argument(help="Which crosswalk: ads-gl, ads-o2c or ads-p2p (AICPA Audit Data Standards, July 2015)")
+    ],
+    unmapped: Annotated[
+        bool, typer.Option(help="List instead the CICPA fields of the tables it reaches that nothing maps to")
+    ] = False,
+) -> None:
+    """Print a crosswalk from another standard's fields to CICPA's, tab-separated."""
+    try:
+        problems = crosswalk.check(name)
+        rows = crosswalk.rows(name)
+    except crosswalk.CrosswalkError as e:
+        _fail(str(e))
+    if problems:
+        _fail("\n".join(problems), 1)
+    if unmapped:
+        for r, f in crosswalk.unmapped(name):
+            typer.echo(f"{r}\t{f}")
+        return
+    typer.echo("table\tposition\tfield\tlevel\trelation\tcicpa\tnote")
+    for row in rows:
+        to = ", ".join(f"{r}.{c}" for r, c in row.cicpa)
+        typer.echo(f"{row.table}\t{row.position}\t{row.name}\t{row.level}\t{row.relation}\t{to}\t{row.note}")
+
+
+gbt_app = typer.Typer(
+    no_args_is_help=True,
+    help="GB/T 24589.2—2010 (行政事业单位) and 24589.4—2011 (商业银行): check files, write their schemas.",
+)
+app.add_typer(gbt_app, name="gbt")
+
+
+@gbt_app.command("validate")
+def gbt_validate(
+    files: Annotated[list[Path], typer.Argument(help="XML files in a GB/T 24589.2 or 24589.4 output format")],
+) -> None:
+    """Check each file against the schema of its part and output file (told by its root's namespace and name). Exits
+    1 if any file has findings."""
+    bad = False
+    for f in files:
+        try:
+            key, fmt, findings = gbt.validate(f)
+        except gbt.GbtError as e:
+            _fail(str(e))
+        part = gbt.PARTS[key].standard
+        typer.echo(f"{f}: {part} {fmt}: " + ("conforms" if not findings else f"{len(findings)} findings"))
+        for x in findings:
+            typer.echo(f"  line {x.line}: {x.message}")
+        bad = bad or bool(findings)
+    if bad:
+        raise typer.Exit(1)
+
+
+@gbt_app.command("xsd")
+def gbt_xsd(
+    output: Annotated[Path, typer.Option("--output", "-o", help="Directory to write the schemas into")],
+) -> None:
+    """Write each output file's schema, made from the element list (one self-contained file each)."""
+    from lxml import etree
+
+    n = 0
+    for key in gbt.PARTS:
+        d = output / f"GBT{key}"
+        d.mkdir(parents=True, exist_ok=True)
+        for fmt in gbt.formats(key):
+            (d / f"{fmt}.xsd").write_bytes(
+                etree.tostring(gbt.xsd(key, fmt), pretty_print=True, xml_declaration=True, encoding="UTF-8")
+            )
+            n += 1
+    typer.echo(f"{n} schemas written to {output}")
+
+
+@gbt_app.command("build")
+def gbt_build(
+    output: Annotated[Path | None, typer.Option("--output", "-o", help="Write gbt24589.json here")] = None,
+    check: Annotated[
+        bool,
+        typer.Option(
+            help="Compare with the list this normata ships, and its schemas with Annex A and B; exit 1 if not"
+        ),
+    ] = False,
+) -> None:
+    """Rebuild the GB/T 24589 element list from the PDFs (maintainers; needs `normata fetch --kind gbt` and
+    pdfplumber)."""
+    if output is None and not check:
+        _fail("give --output FILE, --check, or both")
+    try:
+        if check:
+            res = gbt.check()
+            text = None
+        else:
+            text, notes = gbt.build()
+    except (gbt.GbtError, sources.SourceError) as e:
+        _fail(str(e))
+    if check:
+        for n in res.notes:
+            typer.echo(f"note: {n}")
+        for d in res.differences:
+            typer.echo(d)
+        typer.echo(f"{res.examples} of Annex B's examples accepted by the written schemas")
+        if output is not None:
+            text, _ = gbt.build()
+    if output is not None and text is not None:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(text, encoding="utf-8")
+    if check:
+        if not res.same_text or res.differences:
+            _fail("differs from the shipped list" if not res.same_text else "the written schemas differ", 1)
+        typer.echo("same as the shipped list")
+    else:
+        for n in notes:
+            typer.echo(f"note: {n}")
 
 
 def main() -> None:

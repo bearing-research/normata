@@ -1,0 +1,1028 @@
+{
+ "name": "ads-gl",
+ "title": "AICPA Audit Data Standards, General Ledger (July 2015) to T/CICPA 0101 and 0102",
+ "source": {
+  "standard": "AICPA Audit Data Standards: General Ledger Standard",
+  "version": "July 2015",
+  "file": "auditdatastandards.gl.july2015.pdf",
+  "sha256": "fed9f5df5241a3bb6a0bc077f56b3ffba63e4a18d7d221c3722dbaad4e9c9833"
+ },
+ "relations": {
+  "same": "same meaning and name",
+  "renamed": "same meaning, another name",
+  "partial": "part of the meaning, or one of several CICPA elements",
+  "none": "no CICPA element"
+ },
+ "tables": [
+  {
+   "name": "GL_Detail",
+   "file": "GL_Detail_YYYYMMDD_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Journal_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Journal_ID"
+      ]
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Journal_ID_Line_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Journal_Line_Number"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "JE_Header_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 256,
+     "relation": "same",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "JE_Header_Description"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "JE_Line_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 256,
+     "relation": "same",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "JE_Line_Description"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Source",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Source_Code"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "one of CICPA's business-segment pairs; CICPA has no single business-unit code"
+    },
+    {
+     "position": 7,
+     "name": "Effective_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Effective_Date"
+      ]
+     ]
+    },
+    {
+     "position": 8,
+     "name": "Fiscal_Year",
+     "level": 1,
+     "type": "TEXT",
+     "length": 4,
+     "relation": "same",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Fiscal_Year"
+      ]
+     ]
+    },
+    {
+     "position": 9,
+     "name": "Period",
+     "level": 1,
+     "type": "TEXT",
+     "length": 10,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Accounting_Period"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "GL_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "GL_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 11,
+     "name": "Amount",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Functional_Amount"
+      ]
+     ],
+     "note": "ADS gives one amount and a debit/credit indicator; values not compared"
+    },
+    {
+     "position": 12,
+     "name": "Amount_Credit_Debit_Indicator",
+     "level": 1,
+     "type": "TEXT",
+     "length": 1,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Credit_Debit_Indicator"
+      ]
+     ],
+     "note": "ADS codes C and D; CICPA's codes not compared"
+    },
+    {
+     "position": 13,
+     "name": "Amount_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Functional_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 14,
+     "name": "Entered_By",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Created_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 15,
+     "name": "Entered_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Created_Date"
+      ]
+     ],
+     "note": "printed as field 24 in the ADS table; its place is 15"
+    },
+    {
+     "position": 16,
+     "name": "Entered_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Created_Time"
+      ]
+     ],
+     "note": "ADS hhmm; CICPA hh:mm:ss"
+    },
+    {
+     "position": 17,
+     "name": "Approved_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Approved_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 18,
+     "name": "Approved_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Approved_Date"
+      ]
+     ]
+    },
+    {
+     "position": 19,
+     "name": "Last_Modified_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "none",
+     "cicpa": []
+    },
+    {
+     "position": 20,
+     "name": "Last_Modified_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "none",
+     "cicpa": []
+    },
+    {
+     "position": 21,
+     "name": "Reporting_Amount",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "same",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Reporting_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 22,
+     "name": "Reporting_Amount_Currency",
+     "level": 2,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Reporting_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 23,
+     "name": "Local_Amount",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "same",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Local_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 24,
+     "name": "Local_Amount_Currency",
+     "level": 2,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Local_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 25,
+     "name": "Reversal_Indicator",
+     "level": 1,
+     "type": "TEXT",
+     "length": 1,
+     "relation": "same",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Reversal_Indicator"
+      ]
+     ],
+     "note": "ADS codes 1 and 2; CICPA's codes not compared"
+    },
+    {
+     "position": 26,
+     "name": "Reversal_Journal_ID",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Reversal_Journal_ID"
+      ]
+     ]
+    },
+    {
+     "position": 27,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Account_Segment_X"
+      ],
+      [
+       "gl.gl_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its segments: business segments (业务部门-X) and auxiliary accounting items (辅助核算项-X, or the named employee, project and bank-account items)"
+    },
+    {
+     "position": 28,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Account_Segment_X"
+      ],
+      [
+       "gl.gl_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its segments: business segments (业务部门-X) and auxiliary accounting items (辅助核算项-X, or the named employee, project and bank-account items)"
+    },
+    {
+     "position": 29,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Account_Segment_X"
+      ],
+      [
+       "gl.gl_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its segments: business segments (业务部门-X) and auxiliary accounting items (辅助核算项-X, or the named employee, project and bank-account items)"
+    },
+    {
+     "position": 30,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Account_Segment_X"
+      ],
+      [
+       "gl.gl_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its segments: business segments (业务部门-X) and auxiliary accounting items (辅助核算项-X, or the named employee, project and bank-account items)"
+    },
+    {
+     "position": 31,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "gl.gl_details",
+       "Account_Segment_X"
+      ],
+      [
+       "gl.gl_details",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its segments: business segments (业务部门-X) and auxiliary accounting items (辅助核算项-X, or the named employee, project and bank-account items)"
+    }
+   ]
+  },
+  {
+   "name": "Trial_Balance",
+   "file": "Trial_Balance_YYYYMMDD_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "GL_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "gl.gl_trial_balance",
+       "GL_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "gl.gl_trial_balance",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "one of CICPA's business-segment pairs; CICPA has no single business-unit code"
+    },
+    {
+     "position": 3,
+     "name": "Balance_AsOf_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_trial_balance",
+       "Balance_As_Of_Date"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Fiscal_Year",
+     "level": 1,
+     "type": "TEXT",
+     "length": 4,
+     "relation": "same",
+     "cicpa": [
+      [
+       "gl.gl_trial_balance",
+       "Fiscal_Year"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Period",
+     "level": 1,
+     "type": "TEXT",
+     "length": 10,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_trial_balance",
+       "Accounting_Period"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Amount_Beginning",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_trial_balance",
+       "Beginning_Functional_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Amount_Beginning_Reporting",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_trial_balance",
+       "Beginning_Reporting_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 8,
+     "name": "Amount_Beginning_Local",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_trial_balance",
+       "Beginning_Local_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 9,
+     "name": "Amount_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_trial_balance",
+       "Functional_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "Amount_Reporting_Currency",
+     "level": 2,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_trial_balance",
+       "Reporting_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 11,
+     "name": "Amount_Local_Currency",
+     "level": 2,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_trial_balance",
+       "Local_Currency_Code"
+      ]
+     ]
+    },
+    {
+     "position": 12,
+     "name": "Amount_Ending",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_trial_balance",
+       "Ending_Functional_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 13,
+     "name": "Amount_Ending_Reporting",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_trial_balance",
+       "Ending_Reporting_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 14,
+     "name": "Amount_Ending_Local",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_trial_balance",
+       "Ending_Local_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 15,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "gl.gl_trial_balance",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its segments: business segments (业务部门-X) and auxiliary accounting items (辅助核算项-X, or the named employee, project and bank-account items)"
+    },
+    {
+     "position": 16,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "gl.gl_trial_balance",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its segments: business segments (业务部门-X) and auxiliary accounting items (辅助核算项-X, or the named employee, project and bank-account items)"
+    },
+    {
+     "position": 17,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "gl.gl_trial_balance",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its segments: business segments (业务部门-X) and auxiliary accounting items (辅助核算项-X, or the named employee, project and bank-account items)"
+    },
+    {
+     "position": 18,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "gl.gl_trial_balance",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its segments: business segments (业务部门-X) and auxiliary accounting items (辅助核算项-X, or the named employee, project and bank-account items)"
+    },
+    {
+     "position": 19,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "gl.gl_trial_balance",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its segments: business segments (业务部门-X) and auxiliary accounting items (辅助核算项-X, or the named employee, project and bank-account items)"
+    }
+   ]
+  },
+  {
+   "name": "Chart_Of_Accounts",
+   "file": "Chart_Of_Accounts",
+   "fields": [
+    {
+     "position": 1,
+     "name": "GL_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_chart_of_accounts",
+       "GL_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 2,
+     "name": "GL_Account_Name",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_chart_of_accounts",
+       "GL_Account_Name"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Account_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_chart_of_accounts",
+       "Account_Type"
+      ]
+     ],
+     "note": "value lists not compared"
+    },
+    {
+     "position": 4,
+     "name": "Account_Subtype",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_chart_of_accounts",
+       "Account_Subtype"
+      ]
+     ],
+     "note": "value lists not compared"
+    },
+    {
+     "position": 5,
+     "name": "FS_Caption",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_chart_of_accounts",
+       "FS_Caption"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "GL_Account_Description",
+     "level": 2,
+     "type": "TEXT",
+     "length": 256,
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_chart_of_accounts",
+       "GL_Account_Description"
+      ]
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_chart_of_accounts",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "one of CICPA's business-segment pairs; CICPA has no single business-unit code"
+    },
+    {
+     "position": 8,
+     "name": "Parent_GL_Account_Number",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_chart_of_accounts",
+       "Parent_GL_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 9,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_chart_of_accounts",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its segments: business segments (业务部门-X) and auxiliary accounting items (辅助核算项-X, or the named employee, project and bank-account items)"
+    },
+    {
+     "position": 10,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_chart_of_accounts",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its segments: business segments (业务部门-X) and auxiliary accounting items (辅助核算项-X, or the named employee, project and bank-account items)"
+    },
+    {
+     "position": 11,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_chart_of_accounts",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its segments: business segments (业务部门-X) and auxiliary accounting items (辅助核算项-X, or the named employee, project and bank-account items)"
+    },
+    {
+     "position": 12,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_chart_of_accounts",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its segments: business segments (业务部门-X) and auxiliary accounting items (辅助核算项-X, or the named employee, project and bank-account items)"
+    },
+    {
+     "position": 13,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_chart_of_accounts",
+       "Business_Segment_X"
+      ]
+     ],
+     "note": "a free segment; CICPA names its segments: business segments (业务部门-X) and auxiliary accounting items (辅助核算项-X, or the named employee, project and bank-account items)"
+    }
+   ]
+  },
+  {
+   "name": "Source_Listing",
+   "file": "Source_Listing",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Source",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "gl.gl_source",
+       "Source_Code"
+      ]
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Source_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "gl.gl_source",
+       "Source_Description"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "ERP_Subledger_Module",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "gl.gl_source",
+       "ERP_Subledger_Module"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "System_Manual_Identifier",
+     "level": 2,
+     "type": "TEXT",
+     "length": 1,
+     "relation": "same",
+     "cicpa": [
+      [
+       "gl.gl_source",
+       "System_Manual_Identifier"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Business_Process_Major",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "gl.gl_source",
+       "Business_Process_Major"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Business_Process_Minor",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "gl.gl_source",
+       "Business_Process_Minor"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

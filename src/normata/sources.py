@@ -1,4 +1,5 @@
-"""CICPA's official files: the XSDs ("文件输出格式"), example XML files ("实例") and the standards' PDFs.
+"""CICPA's official files: the XSDs ("文件输出格式"), example XML files ("实例") and the standards' PDFs; and the PDFs of
+GB/T 24589.2 and 24589.4 from the national standards portal (kind `gbt`, normata.gbt).
 
 normata does not ship them. `fetch` downloads each package from cicpa.org.cn, checks the archive and every file in it
 against the SHA-256 recorded in data/sources.json, and keeps the files in a cache directory (NORMATA_CACHE, else the
@@ -9,7 +10,9 @@ files after the element list has been compared with them.
 Where the machine cannot reach cicpa.org.cn, `fetch(from_dir=...)` takes the same files downloaded by hand.
 
 The PDFs (kind `standard`) are only needed to rebuild the element list (`normata.build`); a package of that kind is
-the PDF itself, not a zip.
+the PDF itself, not a zip. So are the GB/T PDFs (`normata.gbt`). The portal serves those only to a request that
+comes from the standard's page (`referer`), and names them otherwise than their address does (`file_name`): the
+name to give a hand-downloaded copy in `fetch(from_dir=...)`.
 """
 
 from __future__ import annotations
@@ -49,10 +52,12 @@ class Package:
     url: str
     sha256: str
     files: tuple[OfficialFile, ...]
+    local_name: str = ""  # the file's name where it is not the last part of its URL
+    referer: bool = False  # the server serves it only to a request from the notice page
 
     @property
     def file_name(self) -> str:
-        return PurePosixPath(self.url).name
+        return self.local_name or PurePosixPath(self.url).name
 
 
 @functools.cache
@@ -67,6 +72,8 @@ def packages() -> tuple[Package, ...]:
             url=p["url"],
             sha256=p["sha256"],
             files=tuple(OfficialFile(n, f["member"], f["sha256"]) for n, f in p["files"].items()),
+            local_name=p.get("file_name", ""),
+            referer=p.get("referer", False),
         )
         for p in data["packages"]
     )
@@ -88,8 +95,9 @@ def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-KINDS = ("xsd", "example", "standard")
-_SUFFIX = {"xsd": "xsd", "example": "xml", "standard": "pdf"}
+CICPA_KINDS = ("xsd", "example", "standard")
+KINDS = (*CICPA_KINDS, "gbt")  # gbt is fetched only when asked for: it comes from another server
+_SUFFIX = {"xsd": "xsd", "example": "xml", "standard": "pdf", "gbt": "pdf"}
 
 
 def _path(kind: str, name: str, root: Path | None = None) -> Path:
@@ -108,8 +116,11 @@ def _write(path: Path, data: bytes) -> None:
         raise
 
 
-def _download(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+def _download(url: str, referer: str = "") -> bytes:
+    headers = {"User-Agent": USER_AGENT}
+    if referer:
+        headers["Referer"] = referer
+    req = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             return r.read()
@@ -120,7 +131,7 @@ def _download(url: str) -> bytes:
 def _unpack(pkg: Package, data: bytes, root: Path | None) -> list[Path]:
     if _sha256(data) != pkg.sha256:
         raise SourceError(
-            f"{pkg.file_name} ({pkg.id}) does not match its recorded SHA-256; CICPA may have reissued it "
+            f"{pkg.file_name} ({pkg.id}) does not match its recorded SHA-256; its issuer may have reissued it "
             f"(see {pkg.notice}). This normata release only uses the files it was checked against."
         )
     if not pkg.files[0].member:  # the package is the file
@@ -161,7 +172,7 @@ def fetch(
                 raise SourceError(f"{local} not found (download {pkg.url}, linked from {pkg.notice})")
             data = local.read_bytes()
         else:
-            data = _download(pkg.url)
+            data = _download(pkg.url, pkg.notice if pkg.referer else "")
         written += _unpack(pkg, data, root)
     return written
 

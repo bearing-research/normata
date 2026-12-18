@@ -62,10 +62,14 @@ def test_missing_from_cache(tmp_path, toy):
 
 def test_recorded_packages():
     pkgs = sources.packages()
-    assert {p.kind for p in pkgs} == {"xsd", "example", "standard"}
+    assert {p.kind for p in pkgs} == {"xsd", "example", "standard", "gbt"}
     assert len(sources.names("xsd")) == 17
     assert sources.names("standard") == [f"01{n:02d}" for n in range(1, 15)]
-    assert all(p.url.startswith("https://www.cicpa.org.cn/") for p in pkgs)
+    assert sources.names("gbt") == ["24589.2", "24589.4"]
+    assert all(p.url.startswith("https://www.cicpa.org.cn/") for p in pkgs if p.kind != "gbt")
+    gbt = [p for p in pkgs if p.kind == "gbt"]
+    assert all(p.referer and p.notice.startswith("https://openstd.samr.gov.cn/") for p in gbt)
+    assert [p.file_name for p in gbt] == ["GBT+24589.2-2010.pdf", "GBT+24589.4-2011.pdf"]
 
 
 def test_single_file_package(tmp_path, monkeypatch):
