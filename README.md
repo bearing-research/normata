@@ -61,8 +61,9 @@ missing from chapter 4, and, in every 核心会计 file, 050202 and 050203 swapp
 and ASCII characters comes out of the PDF with its Chinese part first; the examples are only used to test the
 schemas, so this does not reach the element list.
 
-Not yet shown: that the PDFs' hashes are stable across downloads (one download each, 18 December 2026); that a CI
-runner can reach the download server (CI tolerates a failed fetch); and anything on a file exported by real
+Not yet shown: that the PDFs' hashes are stable across downloads (one download each, 18 December 2026; a GitHub
+Actions runner fetching them got bytes with another hash, not examined, so CI skips the rebuild test and runs the
+rest on the shipped list); and anything on a file exported by real
 accounting or banking software. The namespaces are checked against the PDF's text only by their letters, digits and
 dots, since the text loses the other punctuation (`:` and `/`).
 
