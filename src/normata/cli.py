@@ -12,7 +12,7 @@ from typing import Annotated
 
 import typer
 
-from normata import build, gbt, policy, registry, report, sources, spec, validate, xsd
+from normata import build, crosswalk, gbt, policy, registry, report, sources, spec, validate, xsd
 
 app = typer.Typer(no_args_is_help=True, add_completion=False, help=__doc__)
 
@@ -414,6 +414,31 @@ def build_cmd(
         if registry.package_text() != text:
             _fail("differs from the shipped package", 1)
         typer.echo("same as the shipped package")
+
+
+@app.command("crosswalk")
+def crosswalk_cmd(
+    name: Annotated[str, typer.Argument(help="Which crosswalk (ads-gl: AICPA Audit Data Standards, GL, July 2015)")],
+    unmapped: Annotated[
+        bool, typer.Option(help="List instead the CICPA fields of the tables it reaches that nothing maps to")
+    ] = False,
+) -> None:
+    """Print a crosswalk from another standard's fields to CICPA's, tab-separated."""
+    try:
+        problems = crosswalk.check(name)
+        rows = crosswalk.rows(name)
+    except crosswalk.CrosswalkError as e:
+        _fail(str(e))
+    if problems:
+        _fail("\n".join(problems), 1)
+    if unmapped:
+        for r, f in crosswalk.unmapped(name):
+            typer.echo(f"{r}\t{f}")
+        return
+    typer.echo("table\tposition\tfield\tlevel\trelation\tcicpa\tnote")
+    for row in rows:
+        to = ", ".join(f"{r}.{c}" for r, c in row.cicpa)
+        typer.echo(f"{row.table}\t{row.position}\t{row.name}\t{row.level}\t{row.relation}\t{to}\t{row.note}")
 
 
 gbt_app = typer.Typer(

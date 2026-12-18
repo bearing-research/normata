@@ -66,6 +66,26 @@ runner can reach the download server (CI tolerates a failed fetch); and anything
 accounting or banking software. The namespaces are checked against the PDF's text only by their letters, digits and
 dots, since the text loses the other punctuation (`:` and `/`).
 
+### AICPA Audit Data Standards
+
+T/CICPA 0101 and 0102 follow the AICPA Audit Data Standards (ADS) closely: many element names are the same. normata
+ships a crosswalk from the ADS General Ledger standard (July 2015: GL_Detail, Trial_Balance, Chart_Of_Accounts,
+Source_Listing, 69 fields) to CICPA's fields, so a file in one can be read for the other and a reader of either can
+see what the other has:
+
+```
+normata crosswalk ads-gl              # each ADS field: level, relation (same, renamed, partial, none), CICPA fields
+normata crosswalk ads-gl --unmapped   # CICPA fields of those tables that no ADS field maps to (34)
+```
+
+Of the 69 fields, 25 have the same name and meaning, 24 the same meaning under another name, 18 part of it (ADS's
+business unit and free segments against CICPA's named business segments and auxiliary items), and 2 none
+(Last_Modified_By and Last_Modified_Date in the journal). Every level-1 journal field has a counterpart. The crosswalk
+keeps ADS's field names, positions, levels, types and suggested lengths, and normata's own short notes, never the
+ADS document's text; the ADS PDF is free with an AICPA account and is not downloaded by normata. Code values (debit
+and credit, reversal, account types) were not compared, since CICPA's lists are in its prose. Not yet tried on a real
+ADS extract. The ADS Order to Cash and Procure to Pay standards against 0103 and 0105–0107 are not done yet.
+
 ### What normata ships, and what it downloads
 
 normata ships the **element list** only: each data element's identifier, Chinese and English name, data type,
