@@ -82,7 +82,15 @@ and a reader of either can see what the other has:
 ```
 normata crosswalk ads-o2c              # each ADS field: level, relation, CICPA fields, a note
 normata crosswalk ads-o2c --unmapped   # CICPA fields of the tables it reaches that no ADS field maps to
+normata crosswalk ads-gl --mapping maps/   # convert mappings for ADS flat files: maps/ads-gl-GL.json, -BAS.json
+normata convert maps/ads-gl-GL.json GL_Detail_20260101_20261231.txt Trial_Balance_20260101_20261231.txt -o GL.xml
 ```
+
+`--mapping` writes, per CICPA format, a mapping for `normata convert` that reads the ADS flat files (pipe-delimited
+`.txt`, named as ADS names them) from the `same` and `renamed` fields; partial matches are left out for a person to
+add; a table whose file is not given, and a field a file lacks, are left out, and `convert` lists them. The converted file is then validated as usual, so the report
+says which of CICPA's required elements the ADS extract did not supply. Code values are copied as ADS writes them
+(`D` and `C`, for one), not translated. Tried on made-up files only.
 
 `same` is the same meaning and name, `renamed` the same meaning under another name, `partial` part of it or one of
 several CICPA elements, `none` no CICPA element. Most partial matches come from a few differences of design: ADS
