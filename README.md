@@ -70,18 +70,26 @@ dots, since the text loses the other punctuation (`:` and `/`).
 ### AICPA Audit Data Standards
 
 The CICPA standards follow the AICPA Audit Data Standards (ADS) closely: many element names are the same. normata
-ships crosswalks from five ADS standards to CICPA's fields, so a file in one can be read for the other
+ships crosswalks from six ADS standards to CICPA's fields, so a file in one can be read for the other
 and a reader of either can see what the other has:
 
 | Crosswalk | ADS standard | Tables | Fields | same | renamed | partial | none | CICPA |
 |---|---|---|---|---|---|---|---|---|
+| `ads-base` | Base | 4 | 28 | 9 | 9 | 10 | 0 | 0101 |
 | `ads-gl` | General Ledger | 4 | 69 | 25 | 24 | 18 | 2 | 0101, 0102 |
 | `ads-o2c` | Order to Cash | 14 | 379 | 88 | 112 | 168 | 11 | 0101, 0103, 0106 |
 | `ads-p2p` | Procure to Pay | 14 | 365 | 75 | 115 | 167 | 8 | 0101, 0105, 0107 |
 | `ads-inventory` | Inventory Subledger | 8 | 174 | 31 | 54 | 63 | 26 | 0109 |
 | `ads-fa` | Fixed Asset Subledger | 4 | 117 | 1 | 65 | 47 | 4 | 0110 |
 
-GL, O2C and P2P are the July 2015 editions, Inventory March 2017, Fixed Asset December 2017.
+Base, GL, O2C and P2P are the July 2015 editions, Inventory March 2017, Fixed Asset December 2017. The Base
+Standard (users, business units, segments, tax authorities, and the flat-file format the others share) is no longer
+published by the AICPA; its crosswalk is read from XBRL Japan's Japanese translation (June 2019), which prints the
+field names, levels, types and lengths in English, and records that PDF's hash. Its business units become CICPA
+business segments without the type name CICPA requires; its users' first and last names, one CICPA name; its
+department name, CICPA's department code (both partial); its segment listings, CICPA's business segments or
+customized accounting items (partial). Where ADS fixes a field's codes and CICPA writes them otherwise, the crosswalk
+lists both and the mapping translates them (the user's `Active` and `Inactive`, CICPA's `true` and `false`).
 
 ```
 normata crosswalk ads-o2c              # each ADS field: level, relation, CICPA fields, a note
@@ -94,7 +102,20 @@ normata convert maps/ads-gl-GL.json GL_Detail_20260101_20261231.txt Trial_Balanc
 `.txt`, named as ADS names them) from the `same` and `renamed` fields; partial matches are left out for a person to
 add; a table whose file is not given, and a field a file lacks, are left out, and `convert` lists them. The converted file is then validated as usual, so the report
 says which of CICPA's required elements the ADS extract did not supply. Code values are copied as ADS writes them
-(`D` and `C`, for one), not translated. Tried on made-up files only.
+(`D` and `C`, for one), not translated, except the few the crosswalk lists. Times are read as ADS writes them, HHMM
+(`1012` is 10:12).
+
+Tried on one extract normata did not make (20 December 2026): the GL_Detail and Trial_Balance files the AICPA's
+audit data analytics group published with its Python examples (GitHub, `AICPA-AuditDataAnalytics2018`, Apache-2.0),
+made from SAP demonstration data, not a company's books: 28,160 journal lines and 319,140 balance rows. Both converted
+with no unreadable cell, and the files validated in 99 seconds. What it showed: the extract is not quite ADS (comma-delimited
+rather than pipe-delimited, which the reader detects; `JE_Header_ Description` with a space, which header matching
+ignores; `Balance_As_Of_Date` for ADS's `Balance_AsOf_Date`, holding the balance, so it is left out with a note; no
+opening or closing amounts or currencies); SAP's debit and credit codes `S` and `H` are copied as they stand; 23,137
+lines carry 19000101 as their effective date, which is a valid date and so not reported; and the balances are kept by
+business unit and ledger, which CICPA's trial balance holds in its business segments, a partial match the mapping
+leaves out, so 290,796 rows repeat the key of account, year and period (warnings). Still not tried: an ADS extract
+from a company's own system, and the subledger crosswalks on any extract.
 
 `same` is the same meaning and name, `renamed` the same meaning under another name, `partial` part of it or one of
 several CICPA elements, `none` no CICPA element. Most partial matches come from a few differences of design: ADS
@@ -212,7 +233,9 @@ it).
 everything the XSD requires while it reads the file, so files of any size fit in memory: the root element and its
 namespace, the order of the entities, each row's elements (missing, unexpected, repeated, out of order), `xsi:nil`,
 and each value's type, length, total digits and decimal places. It then validates the whole file with lxml against
-the same XSD (`--no-lxml` skips this for very large files); an lxml error on a line where normata found none is
+the same XSD (`--no-lxml` skips this), a thousand rows at a time where the XSD makes rows independent, as all 17 of
+CICPA's do, since libxml2's time grows with the square of the rows when many have errors (28,160 rows with errors took 261 seconds
+whole, 347,300 rows take 99 seconds in slices); an lxml error on a line where normata found none is
 reported as it stands (code `xsd`), so a gap in normata's own checks cannot pass a file the XSD rejects.
 
 **The standard's text adds warnings.** The text and the XSDs do not always agree (`normata conflicts` lists 363

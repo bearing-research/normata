@@ -6,7 +6,10 @@ Ledger, Order to Cash and Procure to Pay standards (July 2015) to the CICPA elem
 (December 2017) subledger standards to T/CICPA 0109 and 0110. For each ADS field: its place, name, level, type and suggested length, and the CICPA fields it
 corresponds to, with a relation (`same`, `renamed`, `partial`, `none`) and a short note written for normata. No text
 of the ADS documents is kept. The files are the source and are edited by hand; the mapping was made by reading both
-standards' element names and meanings and has not been tried on a real ADS extract.
+standards' element names and meanings. `-ads-base.json` maps the Base Standard (July 2015: users, business units,
+segments, tax authorities) to T/CICPA 0101, read from XBRL Japan's translation, which prints the English field names,
+since the AICPA no longer publishes the English edition. A field may list `values`, ADS's fixed codes and what CICPA
+writes for them; the convert mappings translate those.
 """
 
 from __future__ import annotations
@@ -19,7 +22,7 @@ from importlib import resources
 from normata import package
 
 RELATIONS = ("same", "renamed", "partial", "none")
-NAMES = ("ads-gl", "ads-o2c", "ads-p2p", "ads-inventory", "ads-fa")
+NAMES = ("ads-base", "ads-gl", "ads-o2c", "ads-p2p", "ads-inventory", "ads-fa")
 
 
 class CrosswalkError(ValueError):
@@ -121,7 +124,7 @@ def mappings(name: str) -> tuple[dict[str, dict], list[str]]:
     out: dict[str, dict] = {}
     notes: list[str] = []
     for t in load(name)["tables"]:
-        by_resource: dict[str, dict[str, str]] = {}
+        by_resource: dict[str, dict[str, str | dict]] = {}
         for f in t["fields"]:
             if f["relation"] not in ("same", "renamed") or len(f["cicpa"]) != 1:
                 continue
@@ -130,7 +133,8 @@ def mappings(name: str) -> tuple[dict[str, dict], list[str]]:
             if c in elements:
                 notes.append(f"{t['name']}.{f['name']}: {r}.{c} already comes from {elements[c]}; left out")
                 continue
-            elements[c] = f["name"]
+            # a field whose values ADS fixes and CICPA writes otherwise carries them: {"Active": "true", ...}
+            elements[c] = {"column": f["name"], "map": f["values"]} if f.get("values") else f["name"]
         for r, elements in by_resource.items():
             fmt, entity = res[r]["cicpa:format"], res[r]["cicpa:entity"]
             m = out.setdefault(fmt, {"format": fmt, "name": f"{name} to {fmt}", "tables": []})

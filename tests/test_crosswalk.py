@@ -54,6 +54,72 @@ def test_ads_gl():
     assert {r.name for r in rows if r.relation == "none"} == {"Last_Modified_By", "Last_Modified_Date"}
 
 
+USERS = """\
+User_ID|User_Active_Status|User_Active_Modified_Date|First_Name|Last_Name|Title|Department|Role_Responsibility
+U1|Active|20260105|Ming|Li|Accountant|Finance|AP clerk
+U2|Inactive|20260301|Hua|Wang|Manager|Finance|Controller
+"""
+
+TAX = """\
+Regulator_Code|Regulator_Country|Regulator_Region|Regulator_Name|Regulator_Role|Regulator_Default_Payable_GL_Account_Number|Regulator_Default_Accrual_GL_Account_Number|Regulator_Default_Expense_GL_Account_Number|Regulator_Identifier|Regulator_Reporting_Organization|Regulator_Active_Flag
+T1|CHN|31|Tax office|Local|2221|2241|6403|91310000X|HQ|true
+"""
+
+
+def test_ads_base():
+    rows = crosswalk.rows("ads-base")
+    assert [(t, sum(r.table == t for r in rows)) for t in dict.fromkeys(r.table for r in rows)] == [
+        ("User_Listing", 8),
+        ("Business_Unit_Listing", 7),
+        ("Segment0X_Listing", 2),
+        ("Tax_Table", 11),
+    ]
+    assert {r for row in rows for r, _ in row.cicpa} == {
+        "bas.bas_user",
+        "bas.bas_business_segment",
+        "bas.bas_business_segment_hierarchy",
+        "bas.bas_customized_account_value",
+        "bas.bas_tax_regulatory",
+    }
+    # every field of the tax table has a CICPA field of its own
+    assert all(r.relation in ("same", "renamed") for r in rows if r.table == "Tax_Table")
+    src = crosswalk.load("ads-base")["source"]
+    assert src["version"] == "July 2015" and "XBRL Japan" in src["translation"]
+    maps, notes = crosswalk.mappings("ads-base")
+    assert sorted(maps) == ["BAS"] and notes == []
+    assert sorted(t["entity"] for t in maps["BAS"]["tables"]) == [
+        "BAS_Business_Segment",
+        "BAS_Tax_Regulatory",
+        "BAS_User",
+    ]
+
+
+@pytest.mark.usefixtures("official")
+def test_ads_base_files_convert(tmp_path):
+    """ADS's Active and Inactive become CICPA's booleans; the tax table fills every column it has."""
+    from normata.convert import apply, mapping
+
+    maps, _ = crosswalk.mappings("ads-base")
+    (tmp_path / "User_Listing.txt").write_text(USERS, encoding="utf-8")
+    (tmp_path / "Tax_Table_20261231.txt").write_text(TAX, encoding="utf-8")
+    res = apply.convert(
+        mapping.Mapping.model_validate(maps["BAS"]),
+        [tmp_path / "User_Listing.txt", tmp_path / "Tax_Table_20261231.txt"],
+    )
+    assert res.issues == []
+    users = [v for e, v in res.rows if e == "BAS_User"]
+    assert [(u["User_ID"], u["User_Active_Status"], u["User_Status_Modified_Date"]) for u in users] == [
+        ("U1", "true", "2026-01-05"),
+        ("U2", "false", "2026-03-01"),
+    ]
+    (tax,) = [v for e, v in res.rows if e == "BAS_Tax_Regulatory"]
+    assert (tax["Regulator_ID"], tax["Regulator_Payable_Account_Number"], tax["Regulator_Active_Flag"]) == (
+        "91310000X",
+        "2221",
+        "true",
+    )
+
+
 def test_ads_subledgers():
     inv, fa = crosswalk.rows("ads-inventory"), crosswalk.rows("ads-fa")
     assert (len(inv), len({r.table for r in inv})) == (174, 8)
