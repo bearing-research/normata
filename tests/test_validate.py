@@ -260,3 +260,68 @@ def test_many_bad_rows_stay_linear(tmp_path):
     assert time.perf_counter() - start < 10
     assert r.files[0].errors == 4000
     assert not [f for f in r.findings if f.code == "xsd"]
+
+
+def test_rows_apart_in_every_official_xsd():
+    assert all(validate._rows_apart(name) for name in sources.names("xsd"))
+
+
+def test_large_files_are_validated_in_slices(tmp_path, monkeypatch):
+    """A file of more rows than a slice gets the verdict and errors lxml gives the whole file, line for line, an entity
+    out of order across two slices included."""
+    text = sources.read("example", "GL").decode("utf-8")
+    details = re.search(r"<GL_Details>.*?</GL_Details>", text, re.S)
+    balance = re.search(r"<GL_Trial_Balance>.*?</GL_Trial_Balance>", text, re.S)
+    assert details and balance
+    bad = re.sub(r"<Bill_Date>[^<]*</Bill_Date>", "", details.group(0), count=1)
+    rows = [details.group(0) if i % 3 else bad for i in range(10)] + [balance.group(0)] + [details.group(0)] * 3
+    p = tmp_path / "GL.xml"
+    p.write_text(text.replace(details.group(0), "".join(rows), 1), encoding="utf-8")
+    parser = etree.XMLParser(huge_tree=True)
+    schema = etree.XMLSchema(etree.fromstring(sources.read("xsd", "GL")))
+    whole = schema.validate(etree.parse(str(p), parser))
+    expected = sorted((e.line, e.message) for e in schema.error_log)
+    assert any("GL_Trial_Balance" in m and "not expected" in m for _, m in expected)  # the TB row after the details
+    rows_in_file = len(etree.parse(str(p), parser).getroot())
+    for size in (2, 4, 5, rows_in_file):
+        monkeypatch.setattr(validate, "SLICE", size)
+        valid, log = validate._lxml_log(schema, etree.parse(str(p), parser).getroot(), "GL")
+        assert (valid, sorted(log)) == (whole, expected), size
+    r = validate.validate([p])
+    assert r.files[0].xsd_valid is False and not [f for f in r.findings if f.code == "xsd"]
+
+
+def test_slices_keep_root_text_and_skip_comments(monkeypatch):
+    """Text before the first row and a comment at a slice's edge give the errors lxml gives the whole file."""
+    text = sources.read("example", "GL").decode("utf-8")
+    details = re.search(r"<GL_Details>.*?</GL_Details>", text, re.S)
+    balance = re.search(r"<GL_Trial_Balance>.*?</GL_Trial_Balance>", text, re.S)
+    assert details and balance
+    rows = [details.group(0)] * 3 + ["<!-- x -->", balance.group(0)] + [details.group(0)] * 3
+    root = re.search(r"<GL\b[^>]*>", text)
+    assert root
+    text = text.replace(root.group(0), root.group(0) + "junk", 1).replace(details.group(0), "".join(rows), 1)
+    schema = etree.XMLSchema(etree.fromstring(sources.read("xsd", "GL")))
+    whole = schema.validate(etree.fromstring(text.encode()))
+    expected = sorted((e.line, e.message) for e in schema.error_log)
+    assert any("Character content" in m for _, m in expected)
+    monkeypatch.setattr(validate, "SLICE", 4)
+    valid, log = validate._lxml_log(schema, etree.fromstring(text.encode()), "GL")
+    assert (valid, sorted(log)) == (whole, expected)
+
+
+def test_slices_count_errors_on_one_line(monkeypatch):
+    """A file without line breaks: each row's error is on line 1 with the same message, and the slices count all."""
+    text = sources.read("example", "GL").decode("utf-8")
+    details = re.search(r"<GL_Details>.*?</GL_Details>", text, re.S)
+    assert details
+    bad = re.sub(r"<Bill_Date>[^<]*</Bill_Date>", "", details.group(0), count=1)
+    text = re.sub(r">\s+<", "><", text.replace(details.group(0), bad * 7, 1))
+    schema = etree.XMLSchema(etree.fromstring(sources.read("xsd", "GL")))
+    whole = schema.validate(etree.fromstring(text.encode()))
+    expected = sorted((e.line, e.message) for e in schema.error_log)
+    assert len(expected) == 7
+    for size in (2, 3):
+        monkeypatch.setattr(validate, "SLICE", size)
+        valid, log = validate._lxml_log(schema, etree.fromstring(text.encode()), "GL")
+        assert (valid, sorted(log)) == (whole, expected), size

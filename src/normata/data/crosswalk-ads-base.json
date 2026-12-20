@@ -1,0 +1,462 @@
+{
+ "name": "ads-base",
+ "title": "AICPA Audit Data Standards, Base Standard (July 2015) to T/CICPA 0101",
+ "source": {
+  "standard": "AICPA Audit Data Standards: Base Standard",
+  "version": "July 2015",
+  "file": "AuditDataStandards_Base(JP).pdf",
+  "sha256": "39e85eb5a668f9a31e5ba89466ceb099634dbc1f0a208b0325b850a8ccb12919",
+  "translation": "XBRL Japan's Japanese translation (June 2019); the AICPA no longer publishes the English edition. Field names, levels, types and lengths are printed as in the English"
+ },
+ "relations": {
+  "same": "same meaning and name",
+  "renamed": "same meaning, another name",
+  "partial": "part of the meaning, or one of several CICPA elements",
+  "none": "no CICPA element"
+ },
+ "tables": [
+  {
+   "name": "User_Listing",
+   "file": "User_Listing",
+   "fields": [
+    {
+     "position": 1,
+     "name": "User_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_user",
+       "User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 2,
+     "name": "User_Active_Status",
+     "level": 2,
+     "type": "TEXT",
+     "length": 10,
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_user",
+       "User_Active_Status"
+      ]
+     ],
+     "note": "ADS writes Active or Inactive in a flat file (true or false in XBRL GL); CICPA's is a boolean, so the convert mapping translates them",
+     "values": {
+      "Active": "true",
+      "Inactive": "false"
+     }
+    },
+    {
+     "position": 3,
+     "name": "User_Active_Modified_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_user",
+       "User_Status_Modified_Date"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "First_Name",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_user",
+       "User_Name"
+      ]
+     ],
+     "note": "CICPA keeps one full name"
+    },
+    {
+     "position": 5,
+     "name": "Last_Name",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_user",
+       "User_Name"
+      ]
+     ],
+     "note": "CICPA keeps one full name"
+    },
+    {
+     "position": 6,
+     "name": "Title",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_user",
+       "User_Job_Title"
+      ]
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Department",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_user",
+       "Department_Code"
+      ]
+     ],
+     "note": "ADS gives the department's name, CICPA its code"
+    },
+    {
+     "position": 8,
+     "name": "Role_Responsibility",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_user",
+       "User_Role_Responsibility"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Business_Unit_Listing",
+   "file": "Business_Unit_Listing",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_business_segment",
+       "Business_Segment_Code"
+      ]
+     ],
+     "note": "a business unit is a CICPA business segment of one type; ADS has no type name (Business_Segment_Type_Name)"
+    },
+    {
+     "position": 2,
+     "name": "Business_Unit_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_business_segment",
+       "Business_Segment_Name"
+      ]
+     ],
+     "note": "ADS suggests 100 characters, CICPA allows 25"
+    },
+    {
+     "position": 3,
+     "name": "Business_Unit_Hierarchy1",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_business_segment_hierarchy",
+       "Parent_Segment_Code"
+      ]
+     ],
+     "note": "ADS names the unit's ancestors level by level on its row; CICPA lists parent and child segment codes in pairs"
+    },
+    {
+     "position": 4,
+     "name": "Business_Unit_Hierarchy2",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_business_segment_hierarchy",
+       "Parent_Segment_Code"
+      ]
+     ],
+     "note": "ADS names the unit's ancestors level by level on its row; CICPA lists parent and child segment codes in pairs"
+    },
+    {
+     "position": 5,
+     "name": "Business_Unit_Hierarchy3",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_business_segment_hierarchy",
+       "Parent_Segment_Code"
+      ]
+     ],
+     "note": "ADS names the unit's ancestors level by level on its row; CICPA lists parent and child segment codes in pairs"
+    },
+    {
+     "position": 6,
+     "name": "Business_Unit_Hierarchy4",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_business_segment_hierarchy",
+       "Parent_Segment_Code"
+      ]
+     ],
+     "note": "ADS names the unit's ancestors level by level on its row; CICPA lists parent and child segment codes in pairs"
+    },
+    {
+     "position": 7,
+     "name": "Business_Unit_Hierarchy5",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_business_segment_hierarchy",
+       "Parent_Segment_Code"
+      ]
+     ],
+     "note": "ADS names the unit's ancestors level by level on its row; CICPA lists parent and child segment codes in pairs"
+    }
+   ]
+  },
+  {
+   "name": "Segment0X_Listing",
+   "file": "Segment0X_Listing",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Segment0X_Value",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_business_segment",
+       "Business_Segment_Code"
+      ],
+      [
+       "bas.bas_customized_account_value",
+       "Customized_ACC_Value_Code"
+      ]
+     ],
+     "note": "a free segment; CICPA names its segments: business segments (业务部门) and customized accounting items (自定义字段); X is 1 to 5, one table per segment"
+    },
+    {
+     "position": 2,
+     "name": "Segment0X_Description",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "bas.bas_business_segment",
+       "Business_Segment_Name"
+      ],
+      [
+       "bas.bas_customized_account_value",
+       "Customized_ACC_Value_Name"
+      ]
+     ],
+     "note": "a free segment; CICPA names its segments: business segments (业务部门) and customized accounting items (自定义字段)"
+    }
+   ]
+  },
+  {
+   "name": "Tax_Table",
+   "file": "Tax_Table_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Regulator_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_tax_regulatory",
+       "Regulator_Code"
+      ]
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Regulator_Country",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_tax_regulatory",
+       "Regulator_Country"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Regulator_Region",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_tax_regulatory",
+       "Regulator_Region"
+      ]
+     ],
+     "note": "its level is printed as \"1?\""
+    },
+    {
+     "position": 4,
+     "name": "Regulator_Name",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_tax_regulatory",
+       "Regulator_Name"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Regulator_Role",
+     "level": 1,
+     "type": "TEXT",
+     "length": 20,
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_tax_regulatory",
+       "Regulator_Role"
+      ]
+     ],
+     "note": "ADS lists Federal, Regional and Local; CICPA's values are in its prose"
+    },
+    {
+     "position": 6,
+     "name": "Regulator_Default_Payable_GL_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_tax_regulatory",
+       "Regulator_Payable_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Regulator_Default_Accrual_GL_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_tax_regulatory",
+       "Regulator_Accrual_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 8,
+     "name": "Regulator_Default_Expense_GL_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_tax_regulatory",
+       "Regulator_Expense_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 9,
+     "name": "Regulator_Identifier",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "bas.bas_tax_regulatory",
+       "Regulator_ID"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "Regulator_Reporting_Organization",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_tax_regulatory",
+       "Regulator_Reporting_Organization"
+      ]
+     ],
+     "note": "ADS suggests 100 characters, CICPA allows 25"
+    },
+    {
+     "position": 11,
+     "name": "Regulator_Active_Flag",
+     "level": 1,
+     "type": "BOOLEAN",
+     "length": 1,
+     "relation": "same",
+     "cicpa": [
+      [
+       "bas.bas_tax_regulatory",
+       "Regulator_Active_Flag"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

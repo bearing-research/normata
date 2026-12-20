@@ -423,8 +423,8 @@ def crosswalk_cmd(
     name: Annotated[
         str,
         typer.Argument(
-            help="Which crosswalk (AICPA Audit Data Standards): ads-gl, ads-o2c, ads-p2p (July 2015), ads-inventory"
-            " (March 2017) or ads-fa (December 2017)"
+            help="Which crosswalk (AICPA Audit Data Standards): ads-base, ads-gl, ads-o2c, ads-p2p (July 2015),"
+            " ads-inventory (March 2017) or ads-fa (December 2017)"
         ),
     ],
     unmapped: Annotated[

@@ -7,8 +7,8 @@ A breach is an error. What the standard text adds is a warning: a 必选 element
 with more digits than the text's representation allows, a primary key repeated, a foreign key with no row to refer
 to among the files given. Column-level differences between text and XSD are listed once, as notes.
 
-Then, unless asked not to, the whole file is validated with lxml against the same XSD, and the file's XSD verdict is
-lxml's: an lxml error on a line where normata found none is reported as it stands (code xsd), so a gap in normata's
+Then, unless asked not to, the whole file is validated with lxml against the same XSD (a slice of rows at a time in a
+large file, with the same result: see _lxml_log), and the file's XSD verdict is lxml's: an lxml error on a line where normata found none is reported as it stands (code xsd), so a gap in normata's
 own checks shows up rather than passing a file the XSD rejects.
 
 Findings are counted in full; each (file, entity, element, code) keeps its first `examples` findings for the report.
@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import bisect
 import collections
+import functools
 from collections.abc import Iterable, Iterator
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -33,6 +34,7 @@ XSI_NIL = f"{{{XSI}}}nil"
 XS = "http://www.w3.org/2001/XMLSchema"
 
 ERROR, WARNING, NOTE = "error", "warning", "note"
+SLICE = 1000  # rows lxml validates at a time in a large file (see _lxml_log)
 
 
 @dataclass
@@ -566,14 +568,13 @@ class Validator:
         except etree.XMLSyntaxError:
             res.xsd_valid = False
             return
-        res.xsd_valid = schema.validate(doc)
+        res.xsd_valid, log = _lxml_log(schema, doc.getroot(), res.format or "")
         starts = [a for a, _ in spans]  # rows come in file order, so their spans are sorted
-        for e in schema.error_log:
-            line = e.line
+        for line, message in log:
             i = bisect.bisect_right(starts, line) - 1
             if line in error_lines or (i >= 0 and line <= spans[i][1]):
                 continue
-            self._add(res, Finding(ERROR, "xsd", e.message, str(path), line))
+            self._add(res, Finding(ERROR, "xsd", message, str(path), line))
 
     def _check_foreign_keys(self) -> None:
         by_file = {r.file: r for r in self.report.files}
@@ -624,6 +625,73 @@ class Validator:
                     fld,
                 )
             )
+
+
+@functools.cache
+def _rows_apart(fmt: str) -> bool:
+    """Whether a format's rows can be validated a slice at a time with the same verdict and errors as the whole file:
+    the XSD's root holds a sequence of row elements each allowed any number of times, and no identity constraint
+    (unique, key, keyref) ties one row to another. True of all 17 official XSDs; the errata change neither."""
+    tree = etree.fromstring(sources.read("xsd", fmt), xsd.PARSER)
+    if tree.find(f".//{{{XS}}}unique") is not None or tree.find(f".//{{{XS}}}key") is not None:
+        return False
+    if tree.find(f".//{{{XS}}}keyref") is not None:
+        return False
+    roots = [e for e in tree.findall(f"{{{XS}}}element") if e.get("name") == fmt]
+    model = roots[0].find(f"{{{XS}}}complexType/{{{XS}}}sequence") if len(roots) == 1 else None
+    if model is None or len(model) == 0:
+        return False
+    return all(
+        p.tag == f"{{{XS}}}element" and p.get("minOccurs") == "0" and p.get("maxOccurs") == "unbounded" for p in model
+    )
+
+
+def _lxml_log(schema: etree.XMLSchema, root: etree._Element, fmt: str) -> tuple[bool, list[tuple[int, str]]]:
+    """lxml's verdict on a file and its errors (line, message). libxml2 names each error's node by its path, which
+    counts the node's siblings, so a file of n rows with errors in each costs time in n²: 28,160 rows took four
+    minutes. Where the rows are independent (_rows_apart), they are validated SLICE at a time: each slice's rows are
+    moved under a new root (moved, not copied, so they keep their line numbers past 65,535), with the previous slice's
+    last row in front (the last element, past any comment), so an entity out of order across two slices is still
+    caught. Each new root carries the file root's line and its text before the first row, so an error on the root
+    itself is reported as in the whole file. The row carried over is validated again alone, in front as it was, and
+    its errors are taken off the slice's once each, so they are reported once while two rows on one line with the same
+    error (a file without line breaks) are still counted apart. The rows are taken out of `root`."""
+    rows = list(root)
+    if len(rows) <= SLICE or not (fmt in sources.names("xsd") and _rows_apart(fmt)):
+        valid = schema.validate(root.getroottree())
+        return valid, [(e.line, e.message) for e in schema.error_log]
+
+    def new_root() -> etree._Element:
+        part = etree.Element(root.tag, dict(root.attrib), nsmap=root.nsmap)
+        part.text = root.text
+        if root.sourceline is not None:
+            part.sourceline = root.sourceline  # ty: ignore[invalid-assignment]  # settable; the stubs omit it
+        return part
+
+    valid, log = True, []
+    last_row = -1  # index of the last element (not a comment or processing instruction) before the slice
+    for start in range(0, len(rows), SLICE):
+        carried = rows[last_row] if last_row >= 0 else None
+        part = new_root()
+        part.extend(rows[last_row if last_row >= 0 else start : start + SLICE])
+        last_row = next(
+            (i for i in range(min(start + SLICE, len(rows)) - 1, -1, -1) if isinstance(rows[i].tag, str)), last_row
+        )
+        valid = schema.validate(part) and valid
+        found = [(e.line, e.message) for e in schema.error_log]
+        if carried is not None:  # its errors, and the root's, were reported with the slice before
+            alone = new_root()
+            alone.append(carried)
+            schema.validate(alone)
+            again = collections.Counter((e.line, e.message) for e in schema.error_log)
+            for err in found:
+                if again[err] > 0:
+                    again[err] -= 1
+                else:
+                    log.append(err)
+        else:
+            log += found
+    return valid, log
 
 
 def validate(
