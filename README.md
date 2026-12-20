@@ -247,14 +247,23 @@ disagree, each with a fix, the side it changes, whether it is an obvious correct
 drafting group (建议, 197), the rule and the reason. **These are normata's proposals, not CICPA's, and CICPA has not
 reviewed them.** Without `--errata`, nothing changes.
 
-What can be applied mechanically is applied: 125 operations on the downloaded XSDs (nillable, type and facets, two
-renames; in memory, CICPA's files are never rewritten) and 204 of the 221 text fixes (a per-table 必选/可选, a
+What can be applied mechanically is applied: 133 operations on the downloaded XSDs (nillable, type and facets, two
+renames; in memory, CICPA's files are never rewritten) and 196 of the 213 text fixes (a per-table 必选/可选, a
 representation, a data type, an English name, a column's element, one missing definition; `src/normata/errata.py`
 lists what is not). With them, `normata conflicts --errata` leaves 135 of the 363 differences: 130 are C..ul against
 the XSDs' maxLength 2000, a series-wide question not among the 246, and 5 are named in the tests (three in 0108's
 restated SALE tables, one table missing a column, one name differing in case). 15 of the 17 official examples
 conform under the errata; SALE and ECSALE do not, only where an element is renamed (Invoice_date, Marketing_ID) or
 retyped (Payment_Time, a time where the fix asks for a date and time).
+
+Each entry also lists the AICPA Audit Data Standards fields that the crosswalks map to the same element in the same
+table (`ads`). ADS marks each field level 1 (required where the system has it) or level 2 (recommended). Where text
+and XSD disagree on 必选/可选 in a table and ADS has a field with the same meaning there, its level decides (rule R7):
+in 7 entries it agrees with the XSD; in 8 it sides with the text, so the XSD changes: the functional-currency amount
+becomes 必选 in the receivable and payable balance, receipt, payment and application tables (whose XSDs otherwise
+require no amount at all; the official examples fill it), and the entry date and time of fixed-asset depreciation
+become 可选. Partial matches, and ADS's suggested lengths, settle nothing. ADS and CICPA are different standards, so
+this is evidence for the drafting group, not proof.
 
 ## Status
 

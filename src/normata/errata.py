@@ -7,14 +7,22 @@ them, and without `--errata` normata checks against the standards and XSDs as pu
 
 What can be applied mechanically is in two lists per entry:
 
-- `xsd_ops` (125): `nillable` (an element's nillable), `type` (its base type and facets), `rename` (its name). They
+- `xsd_ops` (133): `nillable` (an element's nillable), `type` (its base type and facets), `rename` (its name). They
   are applied to the official XSDs as downloaded, both to the facts normata reads from them (`schema`) and to the XSD
   lxml validates with (`validator`).
-- `text_ops` (204 of the 221 text fixes): `table_constraint` (必选/可选 for an element in one table, the per-table
+- `text_ops` (196 of the 213 text fixes): `table_constraint` (必选/可选 for an element in one table, the per-table
   constraint column the errata propose for chapter 7), `repr`, `type`, `en` (an element's representation, data type,
   English name), `column_id` (a table column's element), `define` (a missing definition). Fixes to wording, to
   table names and to the 0108 restatements change nothing normata checks, nor does E231 (a spelling that differs only
   in case, which normata ignores when it matches names); adding a missing column to a table (E226) is not applied.
+
+Each entry also lists, under `ads`, the fields of the AICPA Audit Data Standards that normata's crosswalks map to the
+same element in the same table (`normata.crosswalk.counterparts`). ADS marks a field level 1 (required where the
+system has it) or level 2 (recommended). Where a table's 必选/可选 differs between text and XSD and ADS has a field
+with the same meaning there (relation `same` or `renamed`), rule R7 takes its level: level 1 is 必选, level 2 可选.
+That settles 15 entries: it agrees with the XSD in 7, and in 8 it chose the text instead (the functional-currency
+amount in six receivable and payable tables, the entry date and time of fixed-asset depreciation), so the XSD
+changes. `partial` matches are listed and settle nothing; ADS's lengths are suggestions and do not override R3.
 
 normata.spec.ERRATA bundles the corrected element list and XSDs; normata.spec.OFFICIAL is the published ones.
 """
@@ -60,6 +68,7 @@ class Erratum:
     reason: str
     xsd_ops: tuple[dict, ...]
     text_ops: tuple[dict, ...]
+    ads: tuple[dict, ...]  # the AICPA ADS fields mapped to this element in this table (crosswalk.counterparts)
 
 
 @functools.cache
@@ -89,6 +98,7 @@ def _erratum(r: dict) -> Erratum:
         reason=r["reason"],
         xsd_ops=tuple(r["xsd_ops"]),
         text_ops=tuple(r["text_ops"]),
+        ads=tuple(r["ads"]),
     )
 
 

@@ -91,6 +91,19 @@ def unmapped(name: str) -> list[tuple[str, str]]:
     ]
 
 
+def counterparts(fmt: str, entity: str, element: str) -> list[dict]:
+    """The ADS fields every crosswalk maps to one CICPA element in one table: crosswalk, ADS table and field, level
+    (1: required where the system has it, 2: recommended) and relation. Used as evidence in normata's errata."""
+    res = {(r["cicpa:format"], r["cicpa:entity"]): r["name"] for r in package.descriptor()["resources"]}
+    target = (res.get((fmt, entity)), element)
+    return [
+        {"crosswalk": name, "table": row.table, "field": row.name, "level": row.level, "relation": row.relation}
+        for name in NAMES
+        for row in rows(name)
+        if target in row.cicpa
+    ]
+
+
 def _file_pattern(table: dict) -> str:
     """The ADS file name for a table: its name, then its dates (Sales_Orders_20260101_20261231.txt), or a dot or
     underscore for a table without dates (Chart_Of_Accounts.txt), so that Sales_Orders does not also match

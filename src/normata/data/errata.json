@@ -26,7 +26,8 @@
     "id": "010312029",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1a",
@@ -55,7 +56,8 @@
    }
   ],
   "n": "E002",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "1a",
@@ -84,7 +86,8 @@
    }
   ],
   "n": "E003",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "1a",
@@ -113,7 +116,8 @@
    }
   ],
   "n": "E004",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "1a",
@@ -142,7 +146,8 @@
    }
   ],
   "n": "E005",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "1a",
@@ -171,7 +176,8 @@
    }
   ],
   "n": "E006",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "1a",
@@ -200,7 +206,8 @@
    }
   ],
   "n": "E007",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "1a",
@@ -229,7 +236,8 @@
    }
   ],
   "n": "E008",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "1a",
@@ -258,7 +266,8 @@
    }
   ],
   "n": "E009",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -287,7 +296,8 @@
     "id": "010105036",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -316,7 +326,8 @@
     "id": "010118001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -345,7 +356,8 @@
     "id": "010111001",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -374,7 +386,8 @@
     "id": "010114001",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -403,7 +416,8 @@
     "id": "010120017",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -432,7 +446,8 @@
     "id": "010118001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -461,7 +476,8 @@
     "id": "010111001",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -489,6 +505,29 @@
     "entity": "Purchase_Invoice",
     "id": "010504011",
     "value": "必选"
+   }
+  ],
+  "ads": [
+   {
+    "crosswalk": "ads-p2p",
+    "table": "Invoices_Received",
+    "field": "Tax1_Local",
+    "level": 2,
+    "relation": "partial"
+   },
+   {
+    "crosswalk": "ads-p2p",
+    "table": "Invoices_Received",
+    "field": "Tax2_Local",
+    "level": 2,
+    "relation": "partial"
+   },
+   {
+    "crosswalk": "ads-p2p",
+    "table": "Invoices_Received",
+    "field": "Tax3_Local",
+    "level": 2,
+    "relation": "partial"
    }
   ]
  },
@@ -519,7 +558,8 @@
     "id": "010501007",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -547,6 +587,29 @@
     "entity": "Purchase_Invoice_Details",
     "id": "010504011",
     "value": "必选"
+   }
+  ],
+  "ads": [
+   {
+    "crosswalk": "ads-p2p",
+    "table": "Invoices_Received_Lines",
+    "field": "Tax1_Local",
+    "level": 2,
+    "relation": "partial"
+   },
+   {
+    "crosswalk": "ads-p2p",
+    "table": "Invoices_Received_Lines",
+    "field": "Tax2_Local",
+    "level": 2,
+    "relation": "partial"
+   },
+   {
+    "crosswalk": "ads-p2p",
+    "table": "Invoices_Received_Lines",
+    "field": "Tax3_Local",
+    "level": 2,
+    "relation": "partial"
    }
   ]
  },
@@ -577,7 +640,8 @@
     "id": "010118005",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -595,7 +659,7 @@
   "fix_xsd": false,
   "cls": "建议",
   "rule": "R2",
-  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。AICPA审计数据标准（ADS）中对应字段（Purchase_Order_Quantity）为第2级（建议），与此一致。",
   "xsd_ops": [],
   "n": "E021",
   "text_ops": [
@@ -605,6 +669,15 @@
     "entity": "Purchase_Materials_Received_Details",
     "id": "010506006",
     "value": "可选"
+   }
+  ],
+  "ads": [
+   {
+    "crosswalk": "ads-p2p",
+    "table": "Goods_Received_Lines",
+    "field": "Purchase_Order_Quantity",
+    "level": 2,
+    "relation": "renamed"
    }
   ]
  },
@@ -635,6 +708,15 @@
     "id": "010506008",
     "value": "可选"
    }
+  ],
+  "ads": [
+   {
+    "crosswalk": "ads-p2p",
+    "table": "Goods_Received_Lines",
+    "field": "Purchase_Order_Line_Amount_Local",
+    "level": 1,
+    "relation": "partial"
+   }
   ]
  },
  {
@@ -664,7 +746,8 @@
     "id": "010508002",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -693,7 +776,8 @@
     "id": "010118005",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -722,7 +806,8 @@
     "id": "010505001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -751,7 +836,8 @@
     "id": "010506001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -780,7 +866,8 @@
     "id": "010501007",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -809,7 +896,8 @@
     "id": "010505001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -838,7 +926,8 @@
     "id": "010506001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -867,7 +956,8 @@
     "id": "010501007",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -896,7 +986,8 @@
     "id": "010506001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -925,7 +1016,8 @@
     "id": "010501007",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -954,7 +1046,8 @@
     "id": "010511014",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -983,7 +1076,8 @@
     "id": "010505001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1012,7 +1106,8 @@
     "id": "010506001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1041,7 +1136,8 @@
     "id": "010105044",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1070,7 +1166,8 @@
     "id": "010120001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1099,7 +1196,8 @@
     "id": "010505001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1128,7 +1226,8 @@
     "id": "010506001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1157,7 +1256,8 @@
     "id": "010501007",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1186,7 +1286,8 @@
     "id": "010108001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1215,7 +1316,8 @@
     "id": "010108002",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1244,7 +1346,8 @@
     "id": "010120001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1273,7 +1376,8 @@
     "id": "010505001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1302,7 +1406,8 @@
     "id": "010506001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1331,7 +1436,8 @@
     "id": "010106001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1360,7 +1466,8 @@
     "id": "010107011",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1389,7 +1496,8 @@
     "id": "010113001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1402,21 +1510,30 @@
   "en": "Functional_Amount",
   "text_now": "必选",
   "xsd_now": "可选（nillable=true）",
-  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
-  "fix_text": true,
-  "fix_xsd": false,
+  "fix": "定为必选；改XSD",
+  "fix_text": false,
+  "fix_xsd": true,
   "cls": "建议",
-  "rule": "R2",
-  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
-  "xsd_ops": [],
-  "n": "E049",
-  "text_ops": [
+  "rule": "R7",
+  "reason": "AICPA审计数据标准（ADS）中对应字段（Original_Balance_Amount，记账本位币金额）为第1级（必需）；该表XSD中四种币别的金额均为可选，本位币金额若也可选，一行可以一个金额都没有。官方实例文件中均有值。",
+  "xsd_ops": [
    {
-    "op": "table_constraint",
+    "op": "nillable",
     "xsd": "RECEIVABLE",
     "entity": "Accounts_Receivable_Balance",
-    "id": "010202013",
-    "value": "可选"
+    "element": "Functional_Amount",
+    "value": "false"
+   }
+  ],
+  "n": "E049",
+  "text_ops": [],
+  "ads": [
+   {
+    "crosswalk": "ads-o2c",
+    "table": "Open_Accounts_Receivable",
+    "field": "Original_Balance_Amount",
+    "level": 1,
+    "relation": "renamed"
    }
   ]
  },
@@ -1431,21 +1548,30 @@
   "en": "Functional_Amount",
   "text_now": "必选",
   "xsd_now": "可选（nillable=true）",
-  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
-  "fix_text": true,
-  "fix_xsd": false,
+  "fix": "定为必选；改XSD",
+  "fix_text": false,
+  "fix_xsd": true,
   "cls": "建议",
-  "rule": "R2",
-  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
-  "xsd_ops": [],
-  "n": "E050",
-  "text_ops": [
+  "rule": "R7",
+  "reason": "AICPA审计数据标准（ADS）中对应字段（Receipt_Amount，记账本位币金额）为第1级（必需）；该表XSD中四种币别的金额均为可选，本位币金额若也可选，一行可以一个金额都没有。官方实例文件中均有值。",
+  "xsd_ops": [
    {
-    "op": "table_constraint",
+    "op": "nillable",
     "xsd": "RECEIVABLE",
     "entity": "Accounts_Receivable_Cash_Received",
-    "id": "010202013",
-    "value": "可选"
+    "element": "Functional_Amount",
+    "value": "false"
+   }
+  ],
+  "n": "E050",
+  "text_ops": [],
+  "ads": [
+   {
+    "crosswalk": "ads-o2c",
+    "table": "Cash_Received",
+    "field": "Receipt_Amount",
+    "level": 1,
+    "relation": "renamed"
    }
   ]
  },
@@ -1460,21 +1586,30 @@
   "en": "Functional_Amount",
   "text_now": "必选",
   "xsd_now": "可选（nillable=true）",
-  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
-  "fix_text": true,
-  "fix_xsd": false,
+  "fix": "定为必选；改XSD",
+  "fix_text": false,
+  "fix_xsd": true,
   "cls": "建议",
-  "rule": "R2",
-  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
-  "xsd_ops": [],
-  "n": "E051",
-  "text_ops": [
+  "rule": "R7",
+  "reason": "AICPA审计数据标准（ADS）中对应字段（AR_Application_Amount，记账本位币金额）为第1级（必需）；该表XSD中四种币别的金额均为可选，本位币金额若也可选，一行可以一个金额都没有。官方实例文件中均有值。",
+  "xsd_ops": [
    {
-    "op": "table_constraint",
+    "op": "nillable",
     "xsd": "RECEIVABLE",
     "entity": "Accounts_Receivable_Cash_Application",
-    "id": "010202013",
-    "value": "可选"
+    "element": "Functional_Amount",
+    "value": "false"
+   }
+  ],
+  "n": "E051",
+  "text_ops": [],
+  "ads": [
+   {
+    "crosswalk": "ads-o2c",
+    "table": "AR_Cash_Application",
+    "field": "AR_Application_Amount",
+    "level": 1,
+    "relation": "renamed"
    }
   ]
  },
@@ -1505,7 +1640,8 @@
     "id": "010606001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1534,7 +1670,8 @@
     "id": "010606002",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1563,7 +1700,8 @@
     "id": "010607001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1592,7 +1730,8 @@
     "id": "010607002",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1605,21 +1744,30 @@
   "en": "Functional_Amount",
   "text_now": "必选",
   "xsd_now": "可选（nillable=true）",
-  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
-  "fix_text": true,
-  "fix_xsd": false,
+  "fix": "定为必选；改XSD",
+  "fix_text": false,
+  "fix_xsd": true,
   "cls": "建议",
-  "rule": "R2",
-  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
-  "xsd_ops": [],
-  "n": "E056",
-  "text_ops": [
+  "rule": "R7",
+  "reason": "AICPA审计数据标准（ADS）中对应字段（Original_Balance_Amount，记账本位币金额）为第1级（必需）；该表XSD中四种币别的金额均为可选，本位币金额若也可选，一行可以一个金额都没有。官方实例文件中均有值。",
+  "xsd_ops": [
    {
-    "op": "table_constraint",
+    "op": "nillable",
     "xsd": "PAYABLE",
     "entity": "Accounts_Payable_Balance",
-    "id": "010202013",
-    "value": "可选"
+    "element": "Functional_Amount",
+    "value": "false"
+   }
+  ],
+  "n": "E056",
+  "text_ops": [],
+  "ads": [
+   {
+    "crosswalk": "ads-p2p",
+    "table": "Open_Accounts_Payable",
+    "field": "Original_Balance_Amount",
+    "level": 1,
+    "relation": "renamed"
    }
   ]
  },
@@ -1634,21 +1782,30 @@
   "en": "Functional_Amount",
   "text_now": "必选",
   "xsd_now": "可选（nillable=true）",
-  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
-  "fix_text": true,
-  "fix_xsd": false,
+  "fix": "定为必选；改XSD",
+  "fix_text": false,
+  "fix_xsd": true,
   "cls": "建议",
-  "rule": "R2",
-  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
-  "xsd_ops": [],
-  "n": "E057",
-  "text_ops": [
+  "rule": "R7",
+  "reason": "AICPA审计数据标准（ADS）中对应字段（Payment_Amount，记账本位币金额）为第1级（必需）；该表XSD中四种币别的金额均为可选，本位币金额若也可选，一行可以一个金额都没有。官方实例文件中均有值。",
+  "xsd_ops": [
    {
-    "op": "table_constraint",
+    "op": "nillable",
     "xsd": "PAYABLE",
     "entity": "Accounts_Payable_Payments_Made",
-    "id": "010202013",
-    "value": "可选"
+    "element": "Functional_Amount",
+    "value": "false"
+   }
+  ],
+  "n": "E057",
+  "text_ops": [],
+  "ads": [
+   {
+    "crosswalk": "ads-p2p",
+    "table": "Payments_Made",
+    "field": "Payment_Amount",
+    "level": 1,
+    "relation": "renamed"
    }
   ]
  },
@@ -1663,21 +1820,30 @@
   "en": "Functional_Amount",
   "text_now": "必选",
   "xsd_now": "可选（nillable=true）",
-  "fix": "第7章该表增设约束条件栏，本数据元填“可选”",
-  "fix_text": true,
-  "fix_xsd": false,
+  "fix": "定为必选；改XSD",
+  "fix_text": false,
+  "fix_xsd": true,
   "cls": "建议",
-  "rule": "R2",
-  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
-  "xsd_ops": [],
-  "n": "E058",
-  "text_ops": [
+  "rule": "R7",
+  "reason": "AICPA审计数据标准（ADS）中对应字段（AP_Application_Amount，记账本位币金额）为第1级（必需）；该表XSD中四种币别的金额均为可选，本位币金额若也可选，一行可以一个金额都没有。官方实例文件中均有值。",
+  "xsd_ops": [
    {
-    "op": "table_constraint",
+    "op": "nillable",
     "xsd": "PAYABLE",
     "entity": "Accounts_Payable_Cash_Application",
-    "id": "010202013",
-    "value": "可选"
+    "element": "Functional_Amount",
+    "value": "false"
+   }
+  ],
+  "n": "E058",
+  "text_ops": [],
+  "ads": [
+   {
+    "crosswalk": "ads-p2p",
+    "table": "AP_Cash_Application",
+    "field": "AP_Application_Amount",
+    "level": 1,
+    "relation": "renamed"
    }
   ]
  },
@@ -1708,7 +1874,8 @@
     "id": "010810001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1737,7 +1904,8 @@
     "id": "010312029",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1766,7 +1934,8 @@
    }
   ],
   "n": "E061",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1795,7 +1964,8 @@
     "id": "010813003",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1824,7 +1994,8 @@
     "id": "010105001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1842,7 +2013,7 @@
   "fix_xsd": false,
   "cls": "建议",
   "rule": "R2",
-  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。AICPA审计数据标准（ADS）中对应字段（Location_Code）为第1级（必需），与此一致。",
   "xsd_ops": [],
   "n": "E064",
   "text_ops": [
@@ -1852,6 +2023,15 @@
     "entity": "INV_Location",
     "id": "010121002",
     "value": "必选"
+   }
+  ],
+  "ads": [
+   {
+    "crosswalk": "ads-inventory",
+    "table": "Inventory_Location_Master_File",
+    "field": "Location_Code",
+    "level": 1,
+    "relation": "same"
    }
   ]
  },
@@ -1882,7 +2062,8 @@
     "id": "010120005",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1910,6 +2091,15 @@
     "entity": "INV_Product",
     "id": "010120002",
     "value": "可选"
+   }
+  ],
+  "ads": [
+   {
+    "crosswalk": "ads-inventory",
+    "table": "Inventory_Product_Master_File",
+    "field": "Inventory_Class",
+    "level": 1,
+    "relation": "partial"
    }
   ]
  },
@@ -1940,7 +2130,8 @@
     "id": "010115001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1969,7 +2160,8 @@
     "id": "010106001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -1998,7 +2190,8 @@
     "id": "010105001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2027,7 +2220,8 @@
     "id": "010904012",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2056,7 +2250,8 @@
     "id": "010904018",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2085,7 +2280,8 @@
     "id": "010120002",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2114,6 +2310,22 @@
     "id": "010901010",
     "value": "必选"
    }
+  ],
+  "ads": [
+   {
+    "crosswalk": "ads-inventory",
+    "table": "Physical_Inventory_File",
+    "field": "Business_Unit_Code",
+    "level": 1,
+    "relation": "partial"
+   },
+   {
+    "crosswalk": "ads-inventory",
+    "table": "Physical_Inventory_File_SerialLot",
+    "field": "Business_Unit_Code",
+    "level": 1,
+    "relation": "partial"
+   }
   ]
  },
  {
@@ -2132,7 +2344,7 @@
   "fix_xsd": false,
   "cls": "建议",
   "rule": "R2",
-  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。AICPA审计数据标准（ADS）中对应字段（Quantity_On_Hand_Physical）为第1级（必需），与此一致。",
   "xsd_ops": [],
   "n": "E074",
   "text_ops": [
@@ -2142,6 +2354,22 @@
     "entity": "INV_Physical_Inventory",
     "id": "010904015",
     "value": "必选"
+   }
+  ],
+  "ads": [
+   {
+    "crosswalk": "ads-inventory",
+    "table": "Physical_Inventory_File",
+    "field": "Quantity_On_Hand_Physical",
+    "level": 1,
+    "relation": "renamed"
+   },
+   {
+    "crosswalk": "ads-inventory",
+    "table": "Physical_Inventory_File_SerialLot",
+    "field": "Quantity_Counted",
+    "level": 1,
+    "relation": "partial"
    }
   ]
  },
@@ -2172,7 +2400,8 @@
     "id": "010904012",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2190,7 +2419,7 @@
   "fix_xsd": false,
   "cls": "建议",
   "rule": "R2",
-  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。AICPA审计数据标准（ADS）中对应字段（Vendor_ID）为第2级（建议），与此一致。",
   "xsd_ops": [],
   "n": "E076",
   "text_ops": [
@@ -2200,6 +2429,15 @@
     "entity": "PPE_Master",
     "id": "010106001",
     "value": "可选"
+   }
+  ],
+  "ads": [
+   {
+    "crosswalk": "ads-fa",
+    "table": "Fixed_Asset_Master_File",
+    "field": "Vendor_ID",
+    "level": 2,
+    "relation": "renamed"
    }
   ]
  },
@@ -2230,7 +2468,8 @@
     "id": "010105045",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2248,7 +2487,7 @@
   "fix_xsd": false,
   "cls": "建议",
   "rule": "R2",
-  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。AICPA审计数据标准（ADS）中对应字段（Approved_By）为第2级（建议），与此一致。",
   "xsd_ops": [],
   "n": "E078",
   "text_ops": [
@@ -2258,6 +2497,15 @@
     "entity": "PPE_Addition",
     "id": "010105045",
     "value": "可选"
+   }
+  ],
+  "ads": [
+   {
+    "crosswalk": "ads-fa",
+    "table": "Fixed_Asset_Additions",
+    "field": "Approved_By",
+    "level": 2,
+    "relation": "renamed"
    }
   ]
  },
@@ -2277,7 +2525,7 @@
   "fix_xsd": false,
   "cls": "建议",
   "rule": "R2",
-  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。AICPA审计数据标准（ADS）中对应字段（Approved_By）为第2级（建议），与此一致。",
   "xsd_ops": [],
   "n": "E079",
   "text_ops": [
@@ -2287,6 +2535,15 @@
     "entity": "PPE_Removal",
     "id": "010105045",
     "value": "可选"
+   }
+  ],
+  "ads": [
+   {
+    "crosswalk": "ads-fa",
+    "table": "Fixed_Asset_Removals",
+    "field": "Approved_By",
+    "level": 2,
+    "relation": "renamed"
    }
   ]
  },
@@ -2317,7 +2574,8 @@
     "id": "011002003",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2346,7 +2604,8 @@
     "id": "010105045",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2359,21 +2618,30 @@
   "en": "Created_Date",
   "text_now": "可选",
   "xsd_now": "必选（nillable=false）",
-  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
-  "fix_text": true,
-  "fix_xsd": false,
+  "fix": "定为可选；改XSD",
+  "fix_text": false,
+  "fix_xsd": true,
   "cls": "建议",
-  "rule": "R2",
-  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
-  "xsd_ops": [],
-  "n": "E082",
-  "text_ops": [
+  "rule": "R7",
+  "reason": "AICPA审计数据标准（ADS）中对应字段（Entered_Date）为第2级（建议）；CICPA其他各表中该数据元多为可选。放宽为可选，不会使原本有效的文件失效。",
+  "xsd_ops": [
    {
-    "op": "table_constraint",
+    "op": "nillable",
     "xsd": "PPE",
     "entity": "PPE_Depreciation",
-    "id": "010105036",
-    "value": "必选"
+    "element": "Created_Date",
+    "value": "true"
+   }
+  ],
+  "n": "E082",
+  "text_ops": [],
+  "ads": [
+   {
+    "crosswalk": "ads-fa",
+    "table": "Fixed_Asset_Depreciation",
+    "field": "Entered_Date",
+    "level": 2,
+    "relation": "renamed"
    }
   ]
  },
@@ -2388,21 +2656,30 @@
   "en": "Created_Time",
   "text_now": "可选",
   "xsd_now": "必选（nillable=false）",
-  "fix": "第7章该表增设约束条件栏，本数据元填“必选”",
-  "fix_text": true,
-  "fix_xsd": false,
+  "fix": "定为可选；改XSD",
+  "fix_text": false,
+  "fix_xsd": true,
   "cls": "建议",
-  "rule": "R2",
-  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
-  "xsd_ops": [],
-  "n": "E083",
-  "text_ops": [
+  "rule": "R7",
+  "reason": "AICPA审计数据标准（ADS）中对应字段（Entered_Time）为第2级（建议）；CICPA其他各表中该数据元多为可选。放宽为可选，不会使原本有效的文件失效。",
+  "xsd_ops": [
    {
-    "op": "table_constraint",
+    "op": "nillable",
     "xsd": "PPE",
     "entity": "PPE_Depreciation",
-    "id": "010105037",
-    "value": "必选"
+    "element": "Created_Time",
+    "value": "true"
+   }
+  ],
+  "n": "E083",
+  "text_ops": [],
+  "ads": [
+   {
+    "crosswalk": "ads-fa",
+    "table": "Fixed_Asset_Depreciation",
+    "field": "Entered_Time",
+    "level": 2,
+    "relation": "renamed"
    }
   ]
  },
@@ -2422,7 +2699,7 @@
   "fix_xsd": false,
   "cls": "建议",
   "rule": "R2",
-  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。",
+  "reason": "外键等引用数据元在不同表中可以有不同的约束；XSD已按表规定，正文补上依据即可，不改变任何文件的校验结果。AICPA审计数据标准（ADS）中对应字段（Approved_By）为第2级（建议），与此一致。",
   "xsd_ops": [],
   "n": "E084",
   "text_ops": [
@@ -2432,6 +2709,15 @@
     "entity": "PPE_Depreciation",
     "id": "010105045",
     "value": "可选"
+   }
+  ],
+  "ads": [
+   {
+    "crosswalk": "ads-fa",
+    "table": "Fixed_Asset_Depreciation",
+    "field": "Approved_By",
+    "level": 2,
+    "relation": "renamed"
    }
   ]
  },
@@ -2462,7 +2748,8 @@
     "id": "010105036",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2491,7 +2778,8 @@
     "id": "010105037",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2520,7 +2808,8 @@
     "id": "010105045",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2549,7 +2838,8 @@
     "id": "010906007",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2578,7 +2868,8 @@
     "id": "010110001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2607,7 +2898,8 @@
     "id": "010110002",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2636,7 +2928,8 @@
     "id": "010110001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2665,7 +2958,8 @@
     "id": "010110002",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2694,7 +2988,8 @@
     "id": "010110001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2723,7 +3018,8 @@
     "id": "010110002",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2752,7 +3048,8 @@
     "id": "010116001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2781,7 +3078,8 @@
     "id": "011002001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2810,7 +3108,8 @@
     "id": "010116001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2839,7 +3138,8 @@
     "id": "011316010",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2868,7 +3168,8 @@
     "id": "011316012",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2897,7 +3198,8 @@
     "id": "011316015",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2926,7 +3228,8 @@
     "id": "011316017",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2955,7 +3258,8 @@
     "id": "011317045",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -2984,7 +3288,8 @@
     "id": "011318001",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3013,7 +3318,8 @@
     "id": "011318002",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3042,7 +3348,8 @@
     "id": "011318003",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3071,7 +3378,8 @@
     "id": "011318004",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3100,7 +3408,8 @@
     "id": "011318005",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3129,7 +3438,8 @@
     "id": "011318006",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3158,7 +3468,8 @@
     "id": "011318007",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3187,7 +3498,8 @@
     "id": "011316013",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3216,7 +3528,8 @@
     "id": "011318008",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3245,7 +3558,8 @@
     "id": "011318009",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3274,7 +3588,8 @@
     "id": "011318010",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3303,7 +3618,8 @@
     "id": "011318011",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3332,7 +3648,8 @@
     "id": "011318013",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3361,7 +3678,8 @@
     "id": "011318014",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3390,7 +3708,8 @@
     "id": "011318015",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3419,7 +3738,8 @@
     "id": "011318017",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3448,7 +3768,8 @@
     "id": "011318018",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3477,7 +3798,8 @@
     "id": "011318019",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3506,7 +3828,8 @@
     "id": "011318020",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3535,7 +3858,8 @@
     "id": "011318022",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3564,7 +3888,8 @@
     "id": "011318023",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3593,7 +3918,8 @@
     "id": "011318024",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3622,7 +3948,8 @@
     "id": "011318025",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3651,7 +3978,8 @@
     "id": "011318027",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3680,7 +4008,8 @@
     "id": "011318028",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3709,7 +4038,8 @@
     "id": "011318029",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3738,7 +4068,8 @@
     "id": "011318030",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3767,7 +4098,8 @@
     "id": "011318031",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3796,7 +4128,8 @@
     "id": "011318032",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3825,7 +4158,8 @@
     "id": "011318033",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3854,7 +4188,8 @@
     "id": "011318034",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3883,7 +4218,8 @@
     "id": "011318035",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3912,7 +4248,8 @@
     "id": "011318036",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3941,7 +4278,8 @@
     "id": "011318037",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3970,7 +4308,8 @@
     "id": "011318038",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -3999,7 +4338,8 @@
     "id": "011318039",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4028,7 +4368,8 @@
     "id": "011318040",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4057,7 +4398,8 @@
     "id": "011318041",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4086,7 +4428,8 @@
     "id": "011318042",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4115,7 +4458,8 @@
     "id": "011314005",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4144,7 +4488,8 @@
     "id": "011320008",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4173,7 +4518,8 @@
     "id": "011325001",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4202,7 +4548,8 @@
     "id": "011325003",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4231,7 +4578,8 @@
     "id": "011325004",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4260,7 +4608,8 @@
     "id": "011325005",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4289,7 +4638,8 @@
     "id": "011325007",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4318,7 +4668,8 @@
     "id": "011325008",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4347,7 +4698,8 @@
     "id": "011325009",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4376,7 +4728,8 @@
     "id": "011325010",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4405,7 +4758,8 @@
     "id": "011325011",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4434,7 +4788,8 @@
     "id": "011325012",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4463,7 +4818,8 @@
     "id": "011325013",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4492,7 +4848,8 @@
     "id": "011325017",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4521,7 +4878,8 @@
     "id": "011314004",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4550,7 +4908,8 @@
     "id": "011401014",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4579,7 +4938,8 @@
     "id": "010106035",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4608,7 +4968,8 @@
     "id": "010106036",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4637,7 +4998,8 @@
     "id": "011401016",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4666,7 +5028,8 @@
     "id": "011401016",
     "value": "可选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "1b",
@@ -4695,7 +5058,8 @@
     "id": "010315001",
     "value": "必选"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2c",
@@ -4722,7 +5086,8 @@
     "id": "010312027",
     "value": "N..19"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2c",
@@ -4758,7 +5123,8 @@
     "id": "010314010",
     "value": "YYYY-MM-DDThh:mm:ss"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2b",
@@ -4788,7 +5154,8 @@
    }
   ],
   "n": "E165",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "2b",
@@ -4818,7 +5185,8 @@
    }
   ],
   "n": "E166",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "2b",
@@ -4848,7 +5216,8 @@
    }
   ],
   "n": "E167",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "2b",
@@ -4878,7 +5247,8 @@
    }
   ],
   "n": "E168",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "2b",
@@ -4908,7 +5278,8 @@
    }
   ],
   "n": "E169",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "2b",
@@ -4938,7 +5309,8 @@
    }
   ],
   "n": "E170",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "2b",
@@ -4968,7 +5340,8 @@
    }
   ],
   "n": "E171",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "2c",
@@ -4995,7 +5368,8 @@
     "id": "011321013",
     "value": "YYYY-MM-DDThh:mm:ss"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2c",
@@ -5022,7 +5396,8 @@
     "id": "011321015",
     "value": "YYYY-MM-DDThh:mm:ss"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2c",
@@ -5049,7 +5424,8 @@
     "id": "011321017",
     "value": "YYYY-MM-DDThh:mm:ss"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2c",
@@ -5076,7 +5452,8 @@
     "id": "010312027",
     "value": "N..19"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2c",
@@ -5103,7 +5480,8 @@
     "id": "010314010",
     "value": "YYYY-MM-DDThh:mm:ss"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2b",
@@ -5133,7 +5511,8 @@
    }
   ],
   "n": "E177",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "2b",
@@ -5163,7 +5542,8 @@
    }
   ],
   "n": "E178",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "2b",
@@ -5193,7 +5573,8 @@
    }
   ],
   "n": "E179",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "2c",
@@ -5220,7 +5601,8 @@
     "id": "011321013",
     "value": "YYYY-MM-DDThh:mm:ss"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2c",
@@ -5247,7 +5629,8 @@
     "id": "011321015",
     "value": "YYYY-MM-DDThh:mm:ss"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2c",
@@ -5274,7 +5657,8 @@
     "id": "011321017",
     "value": "YYYY-MM-DDThh:mm:ss"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2c",
@@ -5301,7 +5685,8 @@
     "id": "011321013",
     "value": "YYYY-MM-DDThh:mm:ss"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2c",
@@ -5328,7 +5713,8 @@
     "id": "011321015",
     "value": "YYYY-MM-DDThh:mm:ss"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2c",
@@ -5355,7 +5741,8 @@
     "id": "011321017",
     "value": "YYYY-MM-DDThh:mm:ss"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2c",
@@ -5382,7 +5769,8 @@
     "id": "011321013",
     "value": "YYYY-MM-DDThh:mm:ss"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2c",
@@ -5409,7 +5797,8 @@
     "id": "011321015",
     "value": "YYYY-MM-DDThh:mm:ss"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2c",
@@ -5436,7 +5825,8 @@
     "id": "011321017",
     "value": "YYYY-MM-DDThh:mm:ss"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2c",
@@ -5463,7 +5853,8 @@
     "id": "011321013",
     "value": "YYYY-MM-DDThh:mm:ss"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2c",
@@ -5490,7 +5881,8 @@
     "id": "011321015",
     "value": "YYYY-MM-DDThh:mm:ss"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2c",
@@ -5517,7 +5909,8 @@
     "id": "011321017",
     "value": "YYYY-MM-DDThh:mm:ss"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -5544,7 +5937,8 @@
     "id": "011211001",
     "value": "C..80"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -5571,7 +5965,8 @@
     "id": "011211001",
     "value": "C..80"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -5598,7 +5993,8 @@
     "id": "011216005",
     "value": "C..2000"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -5786,7 +6182,8 @@
     "id": "010301011",
     "value": "C..500"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -5813,7 +6210,8 @@
     "id": "010301011",
     "value": "C..500"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -5840,7 +6238,8 @@
     "id": "010301011",
     "value": "C..500"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -5867,7 +6266,8 @@
     "id": "010301011",
     "value": "C..500"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -5894,7 +6294,8 @@
     "id": "010301011",
     "value": "C..500"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -5921,7 +6322,8 @@
     "id": "010301011",
     "value": "C..500"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -5948,7 +6350,8 @@
     "id": "010301011",
     "value": "C..500"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -5975,7 +6378,8 @@
     "id": "010301011",
     "value": "C..500"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -6002,7 +6406,8 @@
     "id": "010301011",
     "value": "C..500"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -6029,7 +6434,8 @@
     "id": "010301011",
     "value": "C..500"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -6056,7 +6462,8 @@
     "id": "010301011",
     "value": "C..500"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -6083,7 +6490,8 @@
     "id": "010301011",
     "value": "C..500"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -6110,7 +6518,8 @@
     "id": "010301011",
     "value": "C..500"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -6137,7 +6546,8 @@
     "id": "010301011",
     "value": "C..500"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -6164,7 +6574,8 @@
     "id": "010301011",
     "value": "C..500"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -6191,7 +6602,8 @@
     "id": "010301011",
     "value": "C..500"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -6218,7 +6630,8 @@
     "id": "010301011",
     "value": "C..500"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -6336,7 +6749,8 @@
     "id": "010121001",
     "value": "C..128"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -6564,7 +6978,8 @@
     "id": "010304001",
     "value": "C..128"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -6596,7 +7011,8 @@
    }
   ],
   "n": "E214",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -6844,7 +7260,8 @@
     "id": "010303001",
     "value": "C..128"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -6876,7 +7293,8 @@
    }
   ],
   "n": "E216",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -6908,7 +7326,16 @@
    }
   ],
   "n": "E217",
-  "text_ops": []
+  "text_ops": [],
+  "ads": [
+   {
+    "crosswalk": "ads-inventory",
+    "table": "Inventory_Product_Master_File",
+    "field": "Inventory_Description",
+    "level": 1,
+    "relation": "renamed"
+   }
+  ]
  },
  {
   "problem": "2a",
@@ -6940,7 +7367,8 @@
    }
   ],
   "n": "E218",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -7238,7 +7666,8 @@
     "id": "010120001",
     "value": "C..75"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -7271,7 +7700,8 @@
    }
   ],
   "n": "E220",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "2a",
@@ -7339,7 +7769,8 @@
     "id": "010103012",
     "value": "C..60"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2d",
@@ -7366,7 +7797,8 @@
     "id": "010313006",
     "value": "数值型"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "2d",
@@ -7393,7 +7825,8 @@
     "id": "010105003",
     "value": "字符型"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "3",
@@ -7422,7 +7855,8 @@
     "from": "010908004",
     "to": "010906007"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "3",
@@ -7455,7 +7889,8 @@
     "source": "",
     "standard": "T/CICPA 0112"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "3",
@@ -7476,7 +7911,8 @@
   "reason": "该数据元定义在6.3节建筑服务下，XSD也在建筑服务表中包含它。",
   "xsd_ops": [],
   "n": "E226",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "3",
@@ -7505,7 +7941,8 @@
     "from": "011211002",
     "to": "011210002"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "3",
@@ -7532,7 +7969,8 @@
     "id": "011104001",
     "value": "Payslip_Line_ID"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "3",
@@ -7561,7 +7999,8 @@
    }
   ],
   "n": "E229",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "3",
@@ -7596,7 +8035,8 @@
     "id": "010309008",
     "value": "Issue_Date"
    }
-  ]
+  ],
+  "ads": []
  },
  {
   "problem": "3",
@@ -7617,7 +8057,8 @@
   "reason": "按R5保留XSD名称，现有文件不受影响；若起草组更重视命名一致，也可反过来改XSD。",
   "xsd_ops": [],
   "n": "E231",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "3",
@@ -7638,7 +8079,8 @@
   "reason": "表格自身错误。",
   "xsd_ops": [],
   "n": "E232",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "3",
@@ -7659,7 +8101,8 @@
   "reason": "表格自身错误。",
   "xsd_ops": [],
   "n": "E233",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "4",
@@ -7680,7 +8123,8 @@
   "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
   "xsd_ops": [],
   "n": "E234",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "4",
@@ -7701,7 +8145,8 @@
   "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
   "xsd_ops": [],
   "n": "E235",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "4",
@@ -7722,7 +8167,8 @@
   "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
   "xsd_ops": [],
   "n": "E236",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "4",
@@ -7743,7 +8189,8 @@
   "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
   "xsd_ops": [],
   "n": "E237",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "4",
@@ -7764,7 +8211,8 @@
   "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
   "xsd_ops": [],
   "n": "E238",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "4",
@@ -7785,7 +8233,8 @@
   "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
   "xsd_ops": [],
   "n": "E239",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "4",
@@ -7806,7 +8255,8 @@
   "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
   "xsd_ops": [],
   "n": "E240",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "4",
@@ -7827,7 +8277,8 @@
   "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
   "xsd_ops": [],
   "n": "E241",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "4",
@@ -7848,7 +8299,8 @@
   "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
   "xsd_ops": [],
   "n": "E242",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "4",
@@ -7869,7 +8321,8 @@
   "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
   "xsd_ops": [],
   "n": "E243",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "4",
@@ -7890,7 +8343,8 @@
   "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
   "xsd_ops": [],
   "n": "E244",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "4",
@@ -7911,7 +8365,8 @@
   "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
   "xsd_ops": [],
   "n": "E245",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  },
  {
   "problem": "4",
@@ -7932,6 +8387,7 @@
   "reason": "0108的改动均为更正（标点、用字、类型），应回到原标准，使一个标识符只有一种定义。",
   "xsd_ops": [],
   "n": "E246",
-  "text_ops": []
+  "text_ops": [],
+  "ads": []
  }
 ]
