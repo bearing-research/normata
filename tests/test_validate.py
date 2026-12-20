@@ -308,3 +308,20 @@ def test_slices_keep_root_text_and_skip_comments(monkeypatch):
     monkeypatch.setattr(validate, "SLICE", 4)
     valid, log = validate._lxml_log(schema, etree.fromstring(text.encode()), "GL")
     assert (valid, sorted(log)) == (whole, expected)
+
+
+def test_slices_count_errors_on_one_line(monkeypatch):
+    """A file without line breaks: each row's error is on line 1 with the same message, and the slices count all."""
+    text = sources.read("example", "GL").decode("utf-8")
+    details = re.search(r"<GL_Details>.*?</GL_Details>", text, re.S)
+    assert details
+    bad = re.sub(r"<Bill_Date>[^<]*</Bill_Date>", "", details.group(0), count=1)
+    text = re.sub(r">\s+<", "><", text.replace(details.group(0), bad * 7, 1))
+    schema = etree.XMLSchema(etree.fromstring(sources.read("xsd", "GL")))
+    whole = schema.validate(etree.fromstring(text.encode()))
+    expected = sorted((e.line, e.message) for e in schema.error_log)
+    assert len(expected) == 7
+    for size in (2, 3):
+        monkeypatch.setattr(validate, "SLICE", size)
+        valid, log = validate._lxml_log(schema, etree.fromstring(text.encode()), "GL")
+        assert (valid, sorted(log)) == (whole, expected), size

@@ -653,27 +653,44 @@ def _lxml_log(schema: etree.XMLSchema, root: etree._Element, fmt: str) -> tuple[
     moved under a new root (moved, not copied, so they keep their line numbers past 65,535), with the previous slice's
     last row in front (the last element, past any comment), so an entity out of order across two slices is still
     caught. Each new root carries the file root's line and its text before the first row, so an error on the root
-    itself is reported as in the whole file. An error seen twice is kept once. The rows are taken out of `root`."""
+    itself is reported as in the whole file. The row carried over is validated again alone, in front as it was, and
+    its errors are taken off the slice's once each, so they are reported once while two rows on one line with the same
+    error (a file without line breaks) are still counted apart. The rows are taken out of `root`."""
     rows = list(root)
     if len(rows) <= SLICE or not (fmt in sources.names("xsd") and _rows_apart(fmt)):
         valid = schema.validate(root.getroottree())
         return valid, [(e.line, e.message) for e in schema.error_log]
-    valid, seen, log = True, set(), []
-    last_row = -1  # index of the last element (not a comment or processing instruction) before the slice
-    for start in range(0, len(rows), SLICE):
+
+    def new_root() -> etree._Element:
         part = etree.Element(root.tag, dict(root.attrib), nsmap=root.nsmap)
         part.text = root.text
         if root.sourceline is not None:
             part.sourceline = root.sourceline  # ty: ignore[invalid-assignment]  # settable; the stubs omit it
+        return part
+
+    valid, log = True, []
+    last_row = -1  # index of the last element (not a comment or processing instruction) before the slice
+    for start in range(0, len(rows), SLICE):
+        carried = rows[last_row] if last_row >= 0 else None
+        part = new_root()
         part.extend(rows[last_row if last_row >= 0 else start : start + SLICE])
         last_row = next(
             (i for i in range(min(start + SLICE, len(rows)) - 1, -1, -1) if isinstance(rows[i].tag, str)), last_row
         )
         valid = schema.validate(part) and valid
-        for e in schema.error_log:
-            if (e.line, e.message) not in seen:
-                seen.add((e.line, e.message))
-                log.append((e.line, e.message))
+        found = [(e.line, e.message) for e in schema.error_log]
+        if carried is not None:  # its errors, and the root's, were reported with the slice before
+            alone = new_root()
+            alone.append(carried)
+            schema.validate(alone)
+            again = collections.Counter((e.line, e.message) for e in schema.error_log)
+            for err in found:
+                if again[err] > 0:
+                    again[err] -= 1
+                else:
+                    log.append(err)
+        else:
+            log += found
     return valid, log
 
 

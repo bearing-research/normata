@@ -148,6 +148,8 @@ def typed(f: xsd.Field, v: object, date_formats: list[str]) -> str | None:
         if isinstance(v, dt.time):
             return v.isoformat()
         if s is not None:
+            if s.isdigit() and len(s) in (3, 5):  # a leading zero lost (930, 91205): HMM or HMMSS, not HHM or HHMMS
+                s = "0" + s
             return _parse(s, TIME_FORMATS, "time").isoformat()
     if f.base == "xs:dateTime":
         if isinstance(v, dt.datetime):

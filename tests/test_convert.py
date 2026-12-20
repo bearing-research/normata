@@ -171,6 +171,8 @@ def test_mapping_refused():
         ("xs:time", "1012", "10:12:00"),  # ADS's HHMM, not 10:01:02
         ("xs:time", "101205", "10:12:05"),
         ("xs:time", "91205", "09:12:05"),
+        ("xs:time", "930", "09:30:00"),
+        ("xs:time", "120", "01:20:00"),  # HMM with its zero lost, not 12:00
         ("xs:boolean", "否", "false"),
         ("xs:string", Decimal("1001"), "1001"),
         ("xs:string", "  x  ", "x"),
