@@ -70,7 +70,7 @@ dots, since the text loses the other punctuation (`:` and `/`).
 ### AICPA Audit Data Standards
 
 The CICPA standards follow the AICPA Audit Data Standards (ADS) closely: many element names are the same. normata
-ships crosswalks from three ADS standards (July 2015) to CICPA's fields, so a file in one can be read for the other
+ships crosswalks from five ADS standards to CICPA's fields, so a file in one can be read for the other
 and a reader of either can see what the other has:
 
 | Crosswalk | ADS standard | Tables | Fields | same | renamed | partial | none | CICPA |
@@ -78,6 +78,10 @@ and a reader of either can see what the other has:
 | `ads-gl` | General Ledger | 4 | 69 | 25 | 24 | 18 | 2 | 0101, 0102 |
 | `ads-o2c` | Order to Cash | 14 | 379 | 88 | 112 | 168 | 11 | 0101, 0103, 0106 |
 | `ads-p2p` | Procure to Pay | 14 | 365 | 75 | 115 | 167 | 8 | 0101, 0105, 0107 |
+| `ads-inventory` | Inventory Subledger | 8 | 174 | 31 | 54 | 63 | 26 | 0109 |
+| `ads-fa` | Fixed Asset Subledger | 4 | 117 | 1 | 65 | 47 | 4 | 0110 |
+
+GL, O2C and P2P are the July 2015 editions, Inventory March 2017, Fixed Asset December 2017.
 
 ```
 normata crosswalk ads-o2c              # each ADS field: level, relation, CICPA fields, a note
@@ -98,12 +102,16 @@ gives order, shipment, receipt and invoice amounts in the functional, reporting 
 transaction currency (the same only where the currencies agree); ADS has three taxes per row, CICPA one; ADS's
 business unit and free segments against CICPA's named business segments; product descriptions and groups, which
 CICPA keeps in its product list; billing addresses against CICPA's tax-registration address, and the physical address
-read as CICPA's office address. Every level-1 GL journal field has a counterpart; in O2C and P2P the level-1 fields
+read as CICPA's office address. In the subledgers: ADS's serial and lot detail tables, which CICPA folds into the
+on-hand and count rows (one row per lot or serial number), and ADS's material cost table, which CICPA has not (its
+costs are on the on-hand rows), have no field CICPA holds as such (each is partial or none) and so give no convert table; ADS's fixed-asset register
+carries the depreciation and gain or loss accounts and the retirement and disposal dates that CICPA keeps in its
+depreciation and removal tables; ADS marks serial and lot tracking with flags where CICPA holds the numbers. Every level-1 GL journal field has a counterpart; in O2C and P2P the level-1 fields
 without one are the invoice amounts in the reporting currency and the adjustment-type lists.
 
 The crosswalks keep ADS's field names, positions, levels, types and suggested lengths, and normata's own short notes,
 never the ADS documents' text; the ADS PDFs are free with an AICPA account and are not downloaded by normata. Where
-the ADS misprints (a field number repeated or skipped; P2P's Goods_Received prints Receipt_Amount_Local twice, the
+the ADS misprints (a field number repeated or skipped, or numbered 9.5 and 15.5 in Inventory; names printed with spaces; P2P's Goods_Received prints Receipt_Amount_Local twice, the
 second being its currency), the note says so. Code values (debit and credit, reversal, account types, posting status)
 were not compared, since CICPA's lists are in its prose. Not yet tried on a real ADS extract.
 

@@ -421,7 +421,11 @@ def build_cmd(
 @app.command("crosswalk")
 def crosswalk_cmd(
     name: Annotated[
-        str, typer.Argument(help="Which crosswalk: ads-gl, ads-o2c or ads-p2p (AICPA Audit Data Standards, July 2015)")
+        str,
+        typer.Argument(
+            help="Which crosswalk (AICPA Audit Data Standards): ads-gl, ads-o2c, ads-p2p (July 2015), ads-inventory"
+            " (March 2017) or ads-fa (December 2017)"
+        ),
     ],
     unmapped: Annotated[
         bool, typer.Option(help="List instead the CICPA fields of the tables it reaches that nothing maps to")
