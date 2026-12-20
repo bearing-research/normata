@@ -1,0 +1,2443 @@
+{
+ "name": "ads-inventory",
+ "title": "AICPA Audit Data Standards, Inventory Subledger (March 2017) to T/CICPA 0109",
+ "source": {
+  "standard": "AICPA Audit Data Standards: Inventory Subledger Standard",
+  "version": "March 2017",
+  "file": "auditdatastandardsinventory.march2017.pdf",
+  "sha256": "7792d2836012d0516cbde6097b609659e5e89f1a8c32528501427ebc95d082b8"
+ },
+ "relations": {
+  "same": "same meaning and name",
+  "renamed": "same meaning, another name",
+  "partial": "part of the meaning, or one of several CICPA elements",
+  "none": "no CICPA element"
+ },
+ "tables": [
+  {
+   "name": "Inventory_Location_Master_File",
+   "file": "Inventory_Location_Master_File_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 50,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_location",
+       "Inventory_Organization_Code"
+      ]
+     ],
+     "note": "CICPA's inventory organisation; CICPA has no single business-unit code"
+    },
+    {
+     "position": 2,
+     "name": "Location_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_location",
+       "Location_ID"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Location_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_location",
+       "Location_Code"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Location_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_location",
+       "Location_Description"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Location_Street",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_location",
+       "Location_Street_Address1"
+      ]
+     ],
+     "note": "CICPA has a second street line"
+    },
+    {
+     "position": 6,
+     "name": "Location_City",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_location",
+       "Location_City"
+      ]
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Location_State_Province",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_location",
+       "Location_State_Province"
+      ]
+     ]
+    },
+    {
+     "position": 8,
+     "name": "Location_Country",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_location",
+       "Location_Country"
+      ]
+     ]
+    },
+    {
+     "position": 9,
+     "name": "Location_Zip_PostalCode",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_location",
+       "Location_Postal_Code"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "Location_Active_Flag",
+     "level": 1,
+     "type": "BOOLEAN",
+     "length": 5,
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_location",
+       "Location_Active_Flag"
+      ]
+     ]
+    },
+    {
+     "position": 11,
+     "name": "Location_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 12,
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_location",
+       "Location_Type"
+      ]
+     ]
+    },
+    {
+     "position": 12,
+     "name": "Location_Parent",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_location",
+       "Parent_Location_ID"
+      ]
+     ],
+     "note": "ADS gives the parent's location code; CICPA gives its ID"
+    },
+    {
+     "position": 13,
+     "name": "Location_Longitude",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA has no coordinates"
+    },
+    {
+     "position": 14,
+     "name": "Location_Latitude",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA has no coordinates"
+    },
+    {
+     "position": 15,
+     "name": "Third_Party_Facility",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA has no third-party facility"
+    },
+    {
+     "position": 16,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_location",
+       "Business_Segment_Code_1"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 17,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_location",
+       "Business_Segment_Code_2"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 18,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_location",
+       "Business_Segment_Code_3"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 19,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_location",
+       "Business_Segment_Code_4"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 20,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_location",
+       "Business_Segment_Code_5"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    }
+   ]
+  },
+  {
+   "name": "Inventory_Product_Master_File",
+   "file": "Inventory_Product_Master_File_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 50,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_product",
+       "Business_Segment_Code_1"
+      ]
+     ],
+     "note": "one of CICPA's business-segment pairs; CICPA has no single business-unit code"
+    },
+    {
+     "position": 2,
+     "name": "Inventory_Product_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_product",
+       "Product_ID"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Default_Inventory_Method",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_product",
+       "Default_Costing_Method"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Preferred_Vendor",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_product",
+       "Preferred_Supplier_ID"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Inventory_Item_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_product",
+       "Product_Code"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Inventory_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_product",
+       "Product_Name"
+      ]
+     ],
+     "note": "CICPA also has the specification (Product_Specification)"
+    },
+    {
+     "position": 7,
+     "name": "Inventory_Bar_Code",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_product",
+       "Inventory_Bar_Code"
+      ]
+     ]
+    },
+    {
+     "position": 8,
+     "name": "Product_Group_01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_product",
+       "Product_Group1"
+      ]
+     ]
+    },
+    {
+     "position": 9,
+     "name": "Product_Group_02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_product",
+       "Product_Group2"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "Inventory_Class",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_product",
+       "Product_Type_ID"
+      ]
+     ],
+     "note": "CICPA lists its product types in INV_Product_Type"
+    },
+    {
+     "position": 11,
+     "name": "Serial_Number",
+     "level": 2,
+     "type": "BOOLEAN",
+     "length": 5,
+     "relation": "none",
+     "cicpa": [],
+     "note": "a flag in ADS, whether the product is tracked by serial number; CICPA has no such flag"
+    },
+    {
+     "position": 12,
+     "name": "Lot_Number",
+     "level": 2,
+     "type": "BOOLEAN",
+     "length": 5,
+     "relation": "none",
+     "cicpa": [],
+     "note": "a flag in ADS, whether the product is tracked by lot; CICPA has no such flag"
+    },
+    {
+     "position": 13,
+     "name": "Default_Stocking_Unit_of_Measure",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_product",
+       "Default_Stocking_UOM_Code"
+      ]
+     ]
+    },
+    {
+     "position": 14,
+     "name": "General_Ledger_Asset_Account",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_product",
+       "GL_Asset_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 15,
+     "name": "General_Ledger_Cost_Account",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_product",
+       "GL_Cost_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 16,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_product",
+       "Business_Segment_Code_1"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 17,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_product",
+       "Business_Segment_Code_2"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 18,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_product",
+       "Business_Segment_Code_3"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 19,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_product",
+       "Business_Segment_Code_4"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 20,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_product",
+       "Business_Segment_Code_5"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    }
+   ]
+  },
+  {
+   "name": "Inventory_On-Hand_File",
+   "file": "Inventory_On-Hand_File_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 50,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Inventory_Organization_Code"
+      ]
+     ],
+     "note": "CICPA's inventory organisation; CICPA has no single business-unit code"
+    },
+    {
+     "position": 2,
+     "name": "Unique_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Inventory_ID"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Inventory_Product_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Product_ID"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Location_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Location_ID"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Inventory_Held_For_Vendors",
+     "level": 2,
+     "type": "BOOLEAN",
+     "length": 5,
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA does not say for whom inventory is held"
+    },
+    {
+     "position": 6,
+     "name": "Inventory_Held_For Customers",
+     "level": 2,
+     "type": "BOOLEAN",
+     "length": 5,
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA does not say for whom inventory is held; printed with a space"
+    },
+    {
+     "position": 7,
+     "name": "Inventory_Held_For_Others",
+     "level": 2,
+     "type": "BOOLEAN",
+     "length": 5,
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA does not say for whom inventory is held"
+    },
+    {
+     "position": 8,
+     "name": "Obsolete_or_Damaged_Inventory",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA has no obsolete or damaged mark on an on-hand row"
+    },
+    {
+     "position": 9,
+     "name": "Bin_ID",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Bin_ID"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "Bin_Location",
+     "level": 2,
+     "type": "TEXT",
+     "length": 50,
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Bin_Location"
+      ]
+     ]
+    },
+    {
+     "position": 11,
+     "name": "Quantity",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Quantity"
+      ]
+     ]
+    },
+    {
+     "position": 12,
+     "name": "Inventory_Purchasing_UOM",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Inventory_Purchasing_UOM_Code"
+      ]
+     ]
+    },
+    {
+     "position": 13,
+     "name": "Inventory_Stocking_UOM",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Inventory_Stocking_UOM_Code"
+      ]
+     ]
+    },
+    {
+     "position": 14,
+     "name": "Inventory_Selling_UOM",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Inventory_Selling_UOM_Code"
+      ]
+     ]
+    },
+    {
+     "position": 15,
+     "name": "Inventory_Cost_Method",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Inventory_Cost_Method"
+      ]
+     ]
+    },
+    {
+     "position": 16,
+     "name": "Inventory_Cost",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Inventory_Cost"
+      ]
+     ],
+     "note": "a cost per unit in ADS; CICPA's 库存成本 appears to be the row's total cost, beside its unit costs (Average_Cost, Standard_Cost, Specific_Cost): not compared with CICPA's text; printed as field 15.5"
+    },
+    {
+     "position": 17,
+     "name": "Standard_Cost",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Standard_Cost"
+      ]
+     ],
+     "note": "printed as field 16"
+    },
+    {
+     "position": 18,
+     "name": "Average_Cost",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Average_Cost"
+      ]
+     ],
+     "note": "printed as field 17"
+    },
+    {
+     "position": 19,
+     "name": "Specific_Cost",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Specific_Cost"
+      ]
+     ],
+     "note": "printed as field 18"
+    },
+    {
+     "position": 20,
+     "name": "Quantity_On_Hand_System",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "System_Quantity"
+      ]
+     ],
+     "note": "printed as field 19"
+    },
+    {
+     "position": 21,
+     "name": "Quantity_On_Hand_Physical_Count",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Physical_Count_Quantity"
+      ]
+     ],
+     "note": "printed as field 20"
+    },
+    {
+     "position": 22,
+     "name": "Last_Count_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Last_Count_Date"
+      ]
+     ],
+     "note": "printed as field 21"
+    },
+    {
+     "position": 23,
+     "name": "Inventory_List_Price",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Inventory_List_Price"
+      ]
+     ],
+     "note": "printed as field 22"
+    },
+    {
+     "position": 24,
+     "name": "Inventory_Purchase_Year_To_Date",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "INV_PUR_YearToDate_Quantity"
+      ]
+     ],
+     "note": "printed as field 23"
+    },
+    {
+     "position": 25,
+     "name": "Inventory_Sold_Year_To_Date",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "INV_Sold_YearToDate_Quantity"
+      ]
+     ],
+     "note": "printed as field 24"
+    },
+    {
+     "position": 26,
+     "name": "Inventory_ABC_Code",
+     "level": 2,
+     "type": "TEXT",
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Inventory_ABC_Code"
+      ]
+     ],
+     "note": "printed as field 25"
+    },
+    {
+     "position": 27,
+     "name": "Primary_Vendor",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_product",
+       "Preferred_Supplier_ID"
+      ]
+     ],
+     "note": "CICPA gives a preferred supplier in its product list; printed as field 26"
+    },
+    {
+     "position": 28,
+     "name": "Primary_Vendor_Product_Code",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA has no supplier's product code; printed as field 27"
+    },
+    {
+     "position": 29,
+     "name": "Primary_Manufacturer",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA has no manufacturer for inventory; printed as field 28"
+    },
+    {
+     "position": 30,
+     "name": "Primary_Manufacturer_Product_Code",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA has no manufacturer's product code; printed as field 29"
+    },
+    {
+     "position": 31,
+     "name": "Location_Currency",
+     "level": 1,
+     "type": "TEXT",
+     "length": 3,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Functional_Currency_Code"
+      ]
+     ],
+     "note": "CICPA's amounts are in the functional currency; printed as field 30"
+    },
+    {
+     "position": 32,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Business_Segment_Code_1"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N); printed as field 31"
+    },
+    {
+     "position": 33,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Business_Segment_Code_2"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N); printed as field 32"
+    },
+    {
+     "position": 34,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Business_Segment_Code_3"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N); printed as field 33"
+    },
+    {
+     "position": 35,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Business_Segment_Code_4"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N); printed as field 34"
+    },
+    {
+     "position": 36,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Business_Segment_Code_5"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N); printed as field 35"
+    }
+   ]
+  },
+  {
+   "name": "Inventory_On_Hand_File_SerialLot_Detail",
+   "file": "Inventory_On_Hand_File_SerialLot_Detail_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 50,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Inventory_Organization_Code"
+      ]
+     ],
+     "note": "CICPA's inventory organisation; CICPA has no single business-unit code"
+    },
+    {
+     "position": 2,
+     "name": "On-Hand_Unique_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Inventory_ID"
+      ]
+     ],
+     "note": "CICPA has no serial or lot detail table: an on-hand row (INV_On_Hand) has its own lot and serial number; this names the on-hand row"
+    },
+    {
+     "position": 3,
+     "name": "Detail_Unique_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Inventory_ID"
+      ]
+     ],
+     "note": "CICPA has no serial or lot detail table: an on-hand row (INV_On_Hand) has its own lot and serial number"
+    },
+    {
+     "position": 4,
+     "name": "Quantity",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Quantity"
+      ]
+     ],
+     "note": "CICPA has no serial or lot detail table: an on-hand row (INV_On_Hand) has its own lot and serial number"
+    },
+    {
+     "position": 5,
+     "name": "Serial Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Serial_Number"
+      ]
+     ],
+     "note": "CICPA has no serial or lot detail table: an on-hand row (INV_On_Hand) has its own lot and serial number; printed with a space"
+    },
+    {
+     "position": 6,
+     "name": "Lot Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Lot_Number"
+      ]
+     ],
+     "note": "CICPA has no serial or lot detail table: an on-hand row (INV_On_Hand) has its own lot and serial number; printed with a space"
+    },
+    {
+     "position": 7,
+     "name": "Expiration_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA has no expiry date"
+    },
+    {
+     "position": 8,
+     "name": "Comment",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA has no remarks on an on-hand row"
+    },
+    {
+     "position": 9,
+     "name": "Ownership",
+     "level": 2,
+     "type": "TEXT",
+     "length": 30,
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA does not say who owns the inventory"
+    },
+    {
+     "position": 10,
+     "name": "Date of last movement",
+     "level": 2,
+     "type": "DATE",
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA has no date of last movement; printed with spaces"
+    }
+   ]
+  },
+  {
+   "name": "Inventory_Transaction_File",
+   "file": "Inventory_Transaction_File_YYYYMMDD-YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 50,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Inventory_Organization_Code"
+      ]
+     ],
+     "note": "CICPA's inventory organisation; CICPA has no single business-unit code"
+    },
+    {
+     "position": 2,
+     "name": "Inventory_Product_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Product_ID"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Transaction_Type",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Transaction_Type"
+      ]
+     ],
+     "note": "ADS's type is agreed between client and auditor; CICPA's is the client's"
+    },
+    {
+     "position": 4,
+     "name": "Transaction_Type_System",
+     "level": 1,
+     "type": "TEXT",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Transaction_Type_Code"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Transaction_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Transaction_Date"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Transaction_Time",
+     "level": 1,
+     "type": "TIME",
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Transaction_Time"
+      ]
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Transaction_Quantity",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Transaction_Quantity"
+      ]
+     ]
+    },
+    {
+     "position": 8,
+     "name": "Transaction_Cost_Adjustment",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Transaction_Adjustment_Cost"
+      ]
+     ]
+    },
+    {
+     "position": 9,
+     "name": "Transaction_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Transaction_Description"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "Source_Ledger_Transaction_Associated_Order_ID",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA has no order ID from a source ledger; printed as field 9.5"
+    },
+    {
+     "position": 11,
+     "name": "Transaction_Associated_Order_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Transaction_Order_ID"
+      ]
+     ],
+     "note": "printed as field 10"
+    },
+    {
+     "position": 12,
+     "name": "Transaction_Associated_Order_Line_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Transaction_Order_Line_ID"
+      ]
+     ],
+     "note": "printed as field 11"
+    },
+    {
+     "position": 13,
+     "name": "Transaction_Associated_Document_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Transaction_Document_ID"
+      ]
+     ],
+     "note": "printed as field 12"
+    },
+    {
+     "position": 14,
+     "name": "Transaction_Associated_Document_Line_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Transaction_Document_Line_ID"
+      ]
+     ],
+     "note": "printed as field 13"
+    },
+    {
+     "position": 15,
+     "name": "Inventory_From_Location",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Inventory_From_Location_ID"
+      ]
+     ],
+     "note": "printed as field 14"
+    },
+    {
+     "position": 16,
+     "name": "Serial_Number",
+     "level": 2,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Serial_Number"
+      ]
+     ],
+     "note": "printed as field 15"
+    },
+    {
+     "position": 17,
+     "name": "Lot_Number",
+     "level": 2,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Lot_Number"
+      ]
+     ],
+     "note": "printed as field 16"
+    },
+    {
+     "position": 18,
+     "name": "Inventory_To_Location",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Inventory_To_Location_ID"
+      ]
+     ],
+     "note": "printed as field 17"
+    },
+    {
+     "position": 19,
+     "name": "Inventory_System_Or_External_Source",
+     "level": 1,
+     "type": "TEXT",
+     "length": 1,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "INV_System_Or_External_Source"
+      ]
+     ],
+     "note": "printed as field 18"
+    },
+    {
+     "position": 20,
+     "name": "Inventory_Transaction_Entered_By",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Created_User_ID"
+      ]
+     ],
+     "note": "printed as field 19"
+    },
+    {
+     "position": 21,
+     "name": "Inventory_Transaction_Entered_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Created_Date"
+      ]
+     ],
+     "note": "printed as field 20"
+    },
+    {
+     "position": 22,
+     "name": "Inventory_Transaction_Entered_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Created_Time"
+      ]
+     ],
+     "note": "printed as field 21"
+    },
+    {
+     "position": 23,
+     "name": "Inventory_Transaction_Approved_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Approved_User_ID"
+      ]
+     ],
+     "note": "printed as field 22"
+    },
+    {
+     "position": 24,
+     "name": "Inventory_Transaction_Approved_By_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Approved_Date"
+      ]
+     ],
+     "note": "printed as field 23"
+    },
+    {
+     "position": 25,
+     "name": "Inventory_Transaction_Approved_By_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Approved_Time"
+      ]
+     ],
+     "note": "printed as field 24"
+    },
+    {
+     "position": 26,
+     "name": "Inventory_Transaction_Last_Modified_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Last_Modified_User_ID"
+      ]
+     ],
+     "note": "printed as field 25"
+    },
+    {
+     "position": 27,
+     "name": "Inventory_Transaction_Last_Modified_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Last_Modified_Date"
+      ]
+     ],
+     "note": "printed as field 26"
+    },
+    {
+     "position": 28,
+     "name": "Inventory_Transaction_Last_Modified_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Last_Modified_Time"
+      ]
+     ],
+     "note": "printed as field 27"
+    },
+    {
+     "position": 29,
+     "name": "Inventory_GL_Line_Debit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "GL_Line_Debit_Account_Number"
+      ]
+     ],
+     "note": "printed as field 28"
+    },
+    {
+     "position": 30,
+     "name": "Inventory_GL_Line_Credit_Account_Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "GL_Line_Credit_Account_Number"
+      ]
+     ],
+     "note": "printed as field 29"
+    },
+    {
+     "position": 31,
+     "name": "Segment_01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Business_Segment_Code_1"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N); printed as field 30"
+    },
+    {
+     "position": 32,
+     "name": "Segment_02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Business_Segment_Code_2"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N); printed as field 31"
+    },
+    {
+     "position": 33,
+     "name": "Segment_03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Business_Segment_Code_3"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N); printed as field 32"
+    },
+    {
+     "position": 34,
+     "name": "Segment_04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Business_Segment_Code_4"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N); printed as field 33"
+    },
+    {
+     "position": 35,
+     "name": "Segment_05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_transaction",
+       "Business_Segment_Code_5"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N); printed as field 34"
+    }
+   ]
+  },
+  {
+   "name": "Physical_Inventory_File",
+   "file": "Physical_Inventory_File_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 50,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Inventory_Organization_Code"
+      ]
+     ],
+     "note": "CICPA's inventory organisation; CICPA has no single business-unit code"
+    },
+    {
+     "position": 2,
+     "name": "Inventory_Product_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Product_ID"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Location_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Location_ID"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Bin_ID",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Bin_ID"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Count_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Count_Date"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Inventory_Stocking_UOM",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Inventory_Stocking_UOM_Code"
+      ]
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Quantity_On_Hand_System",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "System_Quantity"
+      ]
+     ]
+    },
+    {
+     "position": 8,
+     "name": "Quantity_On_Hand_Physical",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Physical_Count_Quantity"
+      ]
+     ]
+    },
+    {
+     "position": 9,
+     "name": "Entered_By",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Created_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "Entered_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Created_Date"
+      ]
+     ]
+    },
+    {
+     "position": 11,
+     "name": "Entered_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Created_Time"
+      ]
+     ]
+    },
+    {
+     "position": 12,
+     "name": "Approved_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Approved_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 13,
+     "name": "Approved_By_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Approved_Date"
+      ]
+     ]
+    },
+    {
+     "position": 14,
+     "name": "Approved_By_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Approved_Time"
+      ]
+     ]
+    },
+    {
+     "position": 15,
+     "name": "Last_Modified_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Last_Modified_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 16,
+     "name": "Last_Modified_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Last_Modified_Date"
+      ]
+     ]
+    },
+    {
+     "position": 17,
+     "name": "Last_Modified_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "same",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Last_Modified_Time"
+      ]
+     ]
+    },
+    {
+     "position": 18,
+     "name": "Comment",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Remarks"
+      ]
+     ]
+    },
+    {
+     "position": 19,
+     "name": "Location_Longitude",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA has no coordinates"
+    },
+    {
+     "position": 20,
+     "name": "Location_Latitude",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA has no coordinates"
+    },
+    {
+     "position": 21,
+     "name": "Obsolete_or_Damaged_Inventory",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Inventories_Status"
+      ]
+     ],
+     "note": "CICPA gives the state of the counted inventory"
+    },
+    {
+     "position": 22,
+     "name": "Segment_01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Business_Segment_Code_1"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 23,
+     "name": "Segment_02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Business_Segment_Code_2"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 24,
+     "name": "Segment_03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Business_Segment_Code_3"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 25,
+     "name": "Segment_04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Business_Segment_Code_4"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 26,
+     "name": "Segment_05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Business_Segment_Code_5"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    }
+   ]
+  },
+  {
+   "name": "Physical_Inventory_File_SerialLot",
+   "file": "Physical_Inventory_File_SerialLot_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 50,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Inventory_Organization_Code"
+      ]
+     ],
+     "note": "CICPA's inventory organisation; CICPA has no single business-unit code"
+    },
+    {
+     "position": 2,
+     "name": "Physical_Count_Unique_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Inventory_Count_Sheet_Line_ID"
+      ]
+     ],
+     "note": "CICPA has no serial or lot detail table: a count row (INV_Physical_Inventory) has its own lot and serial number; this names the count row, which ADS's count file gives no ID and CICPA identifies by its count-sheet line"
+    },
+    {
+     "position": 3,
+     "name": "Detail_Unique_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Inventory_Count_Sheet_Line_ID"
+      ]
+     ],
+     "note": "CICPA has no serial or lot detail table: a count row (INV_Physical_Inventory) has its own lot and serial number"
+    },
+    {
+     "position": 4,
+     "name": "Quantity_Counted",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Physical_Count_Quantity"
+      ]
+     ],
+     "note": "CICPA has no serial or lot detail table: a count row (INV_Physical_Inventory) has its own lot and serial number"
+    },
+    {
+     "position": 5,
+     "name": "Quantity_per_System",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "System_Quantity"
+      ]
+     ],
+     "note": "CICPA has no serial or lot detail table: a count row (INV_Physical_Inventory) has its own lot and serial number"
+    },
+    {
+     "position": 6,
+     "name": "Serial Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Serial_Number"
+      ]
+     ],
+     "note": "CICPA has no serial or lot detail table: a count row (INV_Physical_Inventory) has its own lot and serial number; printed with a space"
+    },
+    {
+     "position": 7,
+     "name": "Lot Number",
+     "level": 1,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Lot_Number"
+      ]
+     ],
+     "note": "CICPA has no serial or lot detail table: a count row (INV_Physical_Inventory) has its own lot and serial number; printed with a space"
+    },
+    {
+     "position": 8,
+     "name": "Comment",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_physical_inventory",
+       "Remarks"
+      ]
+     ],
+     "note": "CICPA has no serial or lot detail table: a count row (INV_Physical_Inventory) has its own lot and serial number"
+    }
+   ]
+  },
+  {
+   "name": "Material_Cost_File",
+   "file": "Material_Cost_File_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Business_Unit",
+     "level": 1,
+     "type": "TEXT",
+     "length": 50,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Inventory_Organization_Code"
+      ]
+     ],
+     "note": "CICPA's inventory organisation; CICPA has no single business-unit code; CICPA has no cost table; costs are on the on-hand rows (INV_On_Hand)"
+    },
+    {
+     "position": 2,
+     "name": "Inventory_Product_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Product_ID"
+      ]
+     ],
+     "note": "CICPA has no cost table; costs are on the on-hand rows (INV_On_Hand)"
+    },
+    {
+     "position": 3,
+     "name": "Location_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Location_ID"
+      ]
+     ],
+     "note": "CICPA has no cost table; costs are on the on-hand rows (INV_On_Hand)"
+    },
+    {
+     "position": 4,
+     "name": "Costing_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Inventory_Cost_Method"
+      ]
+     ],
+     "note": "CICPA has no cost table; costs are on the on-hand rows (INV_On_Hand)"
+    },
+    {
+     "position": 5,
+     "name": "Total_Cost",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Standard_Cost"
+      ]
+     ],
+     "note": "CICPA has no cost table; costs are on the on-hand rows (INV_On_Hand); ADS gives the standard cost here"
+    },
+    {
+     "position": 6,
+     "name": "Other_Cost_1",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA does not split a cost into its components"
+    },
+    {
+     "position": 7,
+     "name": "Other_Cost_2",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA does not split a cost into its components"
+    },
+    {
+     "position": 8,
+     "name": "Other_Cost_3",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA does not split a cost into its components"
+    },
+    {
+     "position": 9,
+     "name": "Other_Cost_4",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA does not split a cost into its components"
+    },
+    {
+     "position": 10,
+     "name": "Other_Cost_5",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA does not split a cost into its components"
+    },
+    {
+     "position": 11,
+     "name": "Stocking_Unit_of_Measure",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Inventory_Stocking_UOM_Code"
+      ]
+     ],
+     "note": "CICPA has no cost table; costs are on the on-hand rows (INV_On_Hand)"
+    },
+    {
+     "position": 12,
+     "name": "Valid_From_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA has no validity dates for a cost"
+    },
+    {
+     "position": 13,
+     "name": "Valid_To_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA has no validity dates for a cost"
+    },
+    {
+     "position": 14,
+     "name": "Valuation_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Inventory_As_Of_Date"
+      ]
+     ],
+     "note": "CICPA has no cost table; costs are on the on-hand rows (INV_On_Hand)"
+    },
+    {
+     "position": 15,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Business_Segment_Code_1"
+      ]
+     ],
+     "note": "CICPA has no cost table; costs are on the on-hand rows (INV_On_Hand); a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 16,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Business_Segment_Code_2"
+      ]
+     ],
+     "note": "CICPA has no cost table; costs are on the on-hand rows (INV_On_Hand); a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 17,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Business_Segment_Code_3"
+      ]
+     ],
+     "note": "CICPA has no cost table; costs are on the on-hand rows (INV_On_Hand); a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 18,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Business_Segment_Code_4"
+      ]
+     ],
+     "note": "CICPA has no cost table; costs are on the on-hand rows (INV_On_Hand); a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 19,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "inventory.inv_on_hand",
+       "Business_Segment_Code_5"
+      ]
+     ],
+     "note": "CICPA has no cost table; costs are on the on-hand rows (INV_On_Hand); a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    }
+   ]
+  }
+ ]
+}

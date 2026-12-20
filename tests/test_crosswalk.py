@@ -54,6 +54,43 @@ def test_ads_gl():
     assert {r.name for r in rows if r.relation == "none"} == {"Last_Modified_By", "Last_Modified_Date"}
 
 
+def test_ads_subledgers():
+    inv, fa = crosswalk.rows("ads-inventory"), crosswalk.rows("ads-fa")
+    assert (len(inv), len({r.table for r in inv})) == (174, 8)
+    assert (len(fa), len({r.table for r in fa})) == (117, 4)
+    assert {r for row in inv for r, _ in row.cicpa} == {
+        "inventory.inv_location",
+        "inventory.inv_product",
+        "inventory.inv_on_hand",
+        "inventory.inv_transaction",
+        "inventory.inv_physical_inventory",
+    }
+    assert {r for row in fa for r, _ in row.cicpa} == {
+        "ppe.ppe_master",
+        "ppe.ppe_addition",
+        "ppe.ppe_removal",
+        "ppe.ppe_depreciation",
+    }
+    # fields numbered 9.5 and 15.5 keep their place, and the note gives the printed number
+    (half,) = [r for r in inv if r.name == "Source_Ledger_Transaction_Associated_Order_ID"]
+    assert half.position == 10 and "printed as field 9.5" in half.note
+    # the serial and lot detail tables, and material costs, have no CICPA table of their own: no convert table
+    maps, _ = crosswalk.mappings("ads-inventory")
+    assert sorted(maps) == ["INVENTORY"]
+    files = sorted(t["file"] for t in maps["INVENTORY"]["tables"])
+    assert files == [
+        "Inventory_Location_Master_File_[0-9]*",
+        "Inventory_On-Hand_File_[0-9]*",
+        "Inventory_Product_Master_File_[0-9]*",
+        "Inventory_Transaction_File_[0-9]*",
+        "Physical_Inventory_File_[0-9]*",
+    ]
+    maps, _ = crosswalk.mappings("ads-fa")
+    (master,) = [t for t in maps["PPE"]["tables"] if t["entity"] == "PPE_Master"]
+    assert master["elements"]["PPE_ID"] == "Fixed_Asset_ID"
+    assert "Serial_Number" not in master["elements"]  # a flag in ADS, a number in CICPA
+
+
 def test_no_prose_kept():
     text = json.dumps(crosswalk.load("ads-gl"), ensure_ascii=False)
     assert "Identifier that is unique" not in text
@@ -84,7 +121,7 @@ def test_unmapped():
 
 def test_unknown_crosswalk():
     with pytest.raises(crosswalk.CrosswalkError, match="no crosswalk"):
-        crosswalk.load("ads-inventory")
+        crosswalk.load("ads-ppe")
 
 
 def test_cli():

@@ -1,0 +1,1668 @@
+{
+ "name": "ads-fa",
+ "title": "AICPA Audit Data Standards, Fixed Asset Subledger (December 2017) to T/CICPA 0110",
+ "source": {
+  "standard": "AICPA Audit Data Standards: Fixed Asset Subledger Standard",
+  "version": "December 2017",
+  "file": "auditdatastandardsfixedasset-dec2017.pdf",
+  "sha256": "f51bddf3ed34b230e35e7fff8585b65c88982b0cb65a118f108541402d17fee6"
+ },
+ "relations": {
+  "same": "same meaning and name",
+  "renamed": "same meaning, another name",
+  "partial": "part of the meaning, or one of several CICPA elements",
+  "none": "no CICPA element"
+ },
+ "tables": [
+  {
+   "name": "Fixed_Asset_Master_File",
+   "file": "Fixed_Asset_Master_File_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Business_Segment_Code_1"
+      ]
+     ],
+     "note": "one of CICPA's business-segment pairs; CICPA has no single business-unit code"
+    },
+    {
+     "position": 2,
+     "name": "Location_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Location_Description"
+      ]
+     ],
+     "note": "CICPA describes the location in words and has no location ID"
+    },
+    {
+     "position": 3,
+     "name": "Location_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Location_Description"
+      ]
+     ],
+     "note": "CICPA describes the location in words and has no location code"
+    },
+    {
+     "position": 4,
+     "name": "Location_Description",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "same",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Location_Description"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Fixed_Asset_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "PPE_ID"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Fixed_Asset_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "PPE_Code"
+      ]
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Fixed_Asset_Description",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "PPE_Name"
+      ]
+     ],
+     "note": "CICPA also has the asset's features (PPE_Feature)"
+    },
+    {
+     "position": 8,
+     "name": "Fixed_Asset_Bar_Code",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Bar_Code"
+      ]
+     ]
+    },
+    {
+     "position": 9,
+     "name": "Serial_Number",
+     "level": 2,
+     "type": "BOOLEAN",
+     "length": 5,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Serial_Number"
+      ]
+     ],
+     "note": "a flag in ADS, whether the asset has a serial number; CICPA holds the number"
+    },
+    {
+     "position": 10,
+     "name": "Lot_Number",
+     "level": 2,
+     "type": "BOOLEAN",
+     "length": 5,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Lot_Number"
+      ]
+     ],
+     "note": "a flag in ADS, whether the asset has a lot number; CICPA holds the number"
+    },
+    {
+     "position": 11,
+     "name": "Manufacturer_ID",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Manufacturer"
+      ]
+     ],
+     "note": "CICPA gives the manufacturer's name"
+    },
+    {
+     "position": 12,
+     "name": "Vendor_ID",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Supplier_Account_ID"
+      ]
+     ]
+    },
+    {
+     "position": 13,
+     "name": "Fixed_Asset_Group_01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Type_Code"
+      ]
+     ],
+     "note": "CICPA has one classification, its asset types (PPE_Type)"
+    },
+    {
+     "position": 14,
+     "name": "Fixed_Asset_Group_02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Type_Code"
+      ]
+     ],
+     "note": "CICPA has one classification, its asset types (PPE_Type)"
+    },
+    {
+     "position": 15,
+     "name": "Fixed_Asset_Class",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Type_Code"
+      ]
+     ],
+     "note": "CICPA lists its types in PPE_Type"
+    },
+    {
+     "position": 16,
+     "name": "Fixed_Asset_Quantity_On_Hand",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Quantity_On_Hand"
+      ]
+     ]
+    },
+    {
+     "position": 17,
+     "name": "Fixed_Asset_Original_Cost",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Original_Cost"
+      ]
+     ]
+    },
+    {
+     "position": 18,
+     "name": "Fixed_Asset_Replacement_Cost",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Replacement_Cost"
+      ]
+     ]
+    },
+    {
+     "position": 19,
+     "name": "Fixed_Asset_Fair_Value",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Fair_Value"
+      ]
+     ]
+    },
+    {
+     "position": 20,
+     "name": "Fixed_Asset_Depreciable_Basis",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Depreciable_Basis"
+      ]
+     ],
+     "note": "in CICPA's depreciation table, by period"
+    },
+    {
+     "position": 21,
+     "name": "Fixed_Asset_Salvage_Value",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Residual_Value"
+      ]
+     ]
+    },
+    {
+     "position": 22,
+     "name": "Fixed_Asset_Net_Book_Value",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Net_Book_Value"
+      ]
+     ]
+    },
+    {
+     "position": 23,
+     "name": "Fixed_Asset_Accumulated_Depreciation",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Accumulated_Depreciation"
+      ]
+     ]
+    },
+    {
+     "position": 24,
+     "name": "Fixed_Asset_Useful_Life",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Useful_Life"
+      ]
+     ]
+    },
+    {
+     "position": 25,
+     "name": "Fixed_Asset_Useful_Life_Remaining",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Useful_Life_Remaining"
+      ]
+     ]
+    },
+    {
+     "position": 26,
+     "name": "Currency_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Functional_Currency_Code"
+      ]
+     ],
+     "note": "the currency of the amounts; CICPA's amounts are in the functional currency"
+    },
+    {
+     "position": 27,
+     "name": "Fixed_Asset_Acquisition_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Acquisition_Date"
+      ]
+     ]
+    },
+    {
+     "position": 28,
+     "name": "Fixed_Asset_Inactive_Flag",
+     "level": 2,
+     "type": "BOOLEAN",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Status"
+      ],
+      [
+       "ppe.ppe_master",
+       "Condition_Name"
+      ]
+     ],
+     "note": "CICPA has a status and a condition (Condition_Name), no flag"
+    },
+    {
+     "position": 29,
+     "name": "Fixed_Asset_In_Service_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Placed_Into_Service_Date"
+      ]
+     ]
+    },
+    {
+     "position": 30,
+     "name": "Fixed_Asset_Retirement_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Removal_Date"
+      ]
+     ],
+     "note": "CICPA gives the date of each removal, in its removals table"
+    },
+    {
+     "position": 31,
+     "name": "Fixed_Asset_Disposal_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Removal_Date"
+      ]
+     ],
+     "note": "CICPA gives the date of each removal, in its removals table"
+    },
+    {
+     "position": 32,
+     "name": "Fixed_Asset_Available_for_Sale_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA has no held-for-sale date"
+    },
+    {
+     "position": 33,
+     "name": "Fixed_Asset_to_be_Abandoned_or_Disposed_of",
+     "level": 2,
+     "type": "DATE",
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA has no date for an asset to be abandoned or disposed of"
+    },
+    {
+     "position": 34,
+     "name": "Fixed_Asset_Asset_Account",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "PPE_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 35,
+     "name": "Fixed_Asset_CIP_Account",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA 0110 has no construction-in-progress account"
+    },
+    {
+     "position": 36,
+     "name": "Fixed_Asset_CIP_Flag",
+     "level": 2,
+     "type": "BOOLEAN",
+     "relation": "none",
+     "cicpa": [],
+     "note": "CICPA 0110 has no construction-in-progress flag"
+    },
+    {
+     "position": 37,
+     "name": "Fixed_Asset_Depreciation_Account",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Depreciation_Account_Number"
+      ]
+     ],
+     "note": "in CICPA's depreciation table"
+    },
+    {
+     "position": 38,
+     "name": "Fixed_Asset_Accumulated_Depreciation_Account",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Accumulated_Depreciation_ACC_Number"
+      ]
+     ]
+    },
+    {
+     "position": 39,
+     "name": "Fixed_Asset_Unrealized_Gain_Loss_Account",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Unrealized_Gain_Loss_ACC_Number"
+      ]
+     ],
+     "note": "in CICPA's removals table"
+    },
+    {
+     "position": 40,
+     "name": "Fixed_Asset_Realized_Gain_Loss_Account",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Realized_Gain_Loss_Account_Number"
+      ]
+     ],
+     "note": "in CICPA's removals table"
+    },
+    {
+     "position": 41,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Business_Segment_Code_1"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 42,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Business_Segment_Code_2"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 43,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Business_Segment_Code_3"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 44,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Business_Segment_Code_4"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 45,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Business_Segment_Code_5"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    }
+   ]
+  },
+  {
+   "name": "Fixed_Asset_Additions",
+   "file": "Fixed_Asset_Additions_YYYYMMDD_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Business_Segment_Code_1"
+      ]
+     ],
+     "note": "one of CICPA's business-segment pairs; CICPA has no single business-unit code"
+    },
+    {
+     "position": 2,
+     "name": "Fixed_Asset_Unique_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Addition_ID"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Addition_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Addition_Type_Name"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Fixed_Asset_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "PPE_ID"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Fixed_Asset_Addition_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Addition_Date"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Fixed_Asset_Cost",
+     "level": 1,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Original_Cost"
+      ]
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Placed_In_Service",
+     "level": 1,
+     "type": "BOOLEAN",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Placed_Into_Service_Date"
+      ]
+     ],
+     "note": "a flag in ADS; CICPA gives the date the asset was placed in service, CICPA's register (PPE_Master), by PPE_ID"
+    },
+    {
+     "position": 8,
+     "name": "Entered_By",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Created_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 9,
+     "name": "Entered_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Created_Date"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "Entered_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Created_Time"
+      ]
+     ]
+    },
+    {
+     "position": 11,
+     "name": "Approved_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Approved_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 12,
+     "name": "Approved_By_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Approved_Date"
+      ]
+     ]
+    },
+    {
+     "position": 13,
+     "name": "Approved_By_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Approved_Time"
+      ]
+     ]
+    },
+    {
+     "position": 14,
+     "name": "Last_Modified_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Last_Modified_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 15,
+     "name": "Last_Modified_By_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Last_Modified_Date"
+      ]
+     ]
+    },
+    {
+     "position": 16,
+     "name": "Last_Modified_By_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Last_Modified_Time"
+      ]
+     ]
+    },
+    {
+     "position": 17,
+     "name": "Serial_Number",
+     "level": 2,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Serial_Number"
+      ]
+     ],
+     "note": "in CICPA's register (PPE_Master), by PPE_ID"
+    },
+    {
+     "position": 18,
+     "name": "Lot_Number",
+     "level": 2,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Lot_Number"
+      ]
+     ],
+     "note": "in CICPA's register (PPE_Master), by PPE_ID"
+    },
+    {
+     "position": 19,
+     "name": "Acquisition_Details",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Addition_Reason"
+      ]
+     ],
+     "note": "CICPA gives the reason for the addition"
+    },
+    {
+     "position": 20,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Business_Segment_Code_1"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 21,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Business_Segment_Code_2"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 22,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Business_Segment_Code_3"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 23,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Business_Segment_Code_4"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 24,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_addition",
+       "Business_Segment_Code_5"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    }
+   ]
+  },
+  {
+   "name": "Fixed_Asset_Removals",
+   "file": "Fixed_Asset_Removals_YYYYMMDD_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 50,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Business_Segment_Code_1"
+      ]
+     ],
+     "note": "one of CICPA's business-segment pairs; CICPA has no single business-unit code"
+    },
+    {
+     "position": 2,
+     "name": "Unique_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Removal_ID"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Removal_Type",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Removal_Type_Name"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Fixed_Asset_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "PPE_ID"
+      ]
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Fixed_Asset_Removal_Date",
+     "level": 1,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Removal_Date"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Fixed_Asset_Removal_Cash_Proceeds_Amount",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Removal_Cash_Proceeds_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Fixed_Asset_Removal_Non_Cash_Proceeds_Amount",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Removal_Non_Cash_Proceeds_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 8,
+     "name": "Fixed_Asset_Unrealized_Gain_Loss_Amount",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Unrealized_Gain_Loss_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 9,
+     "name": "Fixed_Asset_Realized_Gain_Loss_Amount",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Realized_Gain_Loss_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "Fixed_Asset_Unrealized_Gain_Loss_Account",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Unrealized_Gain_Loss_ACC_Number"
+      ]
+     ]
+    },
+    {
+     "position": 11,
+     "name": "Fixed_Asset_Realized_Gain_Loss_Account",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Realized_Gain_Loss_Account_Number"
+      ]
+     ]
+    },
+    {
+     "position": 12,
+     "name": "Entered_by",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Created_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 13,
+     "name": "Entered_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Created_Date"
+      ]
+     ]
+    },
+    {
+     "position": 14,
+     "name": "Entered_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Created_Time"
+      ]
+     ]
+    },
+    {
+     "position": 15,
+     "name": "Approved_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Approved_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 16,
+     "name": "Approved_By_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Approved_Date"
+      ]
+     ]
+    },
+    {
+     "position": 17,
+     "name": "Approved_By_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Approved_Time"
+      ]
+     ]
+    },
+    {
+     "position": 18,
+     "name": "Last_Modified_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Last_Modified_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 19,
+     "name": "Last_Modified_By_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Last_Modified_Date"
+      ]
+     ]
+    },
+    {
+     "position": 20,
+     "name": "Last_Modified_By_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Last_Modified_Time"
+      ]
+     ]
+    },
+    {
+     "position": 21,
+     "name": "Serial_Number",
+     "level": 2,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Serial_Number"
+      ]
+     ],
+     "note": "in CICPA's register (PPE_Master), by PPE_ID"
+    },
+    {
+     "position": 22,
+     "name": "Lot_Number",
+     "level": 2,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Lot_Number"
+      ]
+     ],
+     "note": "in CICPA's register (PPE_Master), by PPE_ID"
+    },
+    {
+     "position": 23,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Business_Segment_Code_1"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 24,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Business_Segment_Code_2"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 25,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Business_Segment_Code_3"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 26,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Business_Segment_Code_4"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 27,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_removal",
+       "Business_Segment_Code_5"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    }
+   ]
+  },
+  {
+   "name": "Fixed_Asset_Depreciation",
+   "file": "Fixed_Asset_Depreciation_YYYYMMDD_YYYYMMDD",
+   "fields": [
+    {
+     "position": 1,
+     "name": "Business_Unit_Code",
+     "level": 1,
+     "type": "TEXT",
+     "length": 50,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Business_Segment_Code_1"
+      ]
+     ],
+     "note": "one of CICPA's business-segment pairs; CICPA has no single business-unit code"
+    },
+    {
+     "position": 2,
+     "name": "Unique_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Depreciation_ID"
+      ]
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Fixed_Asset_ID",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "PPE_ID"
+      ]
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Fixed_Asset_Depreciation_Method",
+     "level": 1,
+     "type": "TEXT",
+     "length": 25,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Depreciation_Method_Code"
+      ]
+     ],
+     "note": "CICPA lists its methods in PPE_Depreciation_Method"
+    },
+    {
+     "position": 5,
+     "name": "Fixed_Asset_Depreciation_Amount",
+     "level": 2,
+     "type": "NUMERIC",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Depreciation_Amount"
+      ]
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Entered_by",
+     "level": 1,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Created_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Entered_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Created_Date"
+      ]
+     ]
+    },
+    {
+     "position": 8,
+     "name": "Entered_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Created_Time"
+      ]
+     ]
+    },
+    {
+     "position": 9,
+     "name": "Approved_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Approved_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 10,
+     "name": "Approved_By_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Approved_Date"
+      ]
+     ]
+    },
+    {
+     "position": 11,
+     "name": "Approved_By_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Approved_Time"
+      ]
+     ]
+    },
+    {
+     "position": 12,
+     "name": "Last_Modified_By",
+     "level": 2,
+     "type": "TEXT",
+     "length": 100,
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Last_Modified_User_ID"
+      ]
+     ]
+    },
+    {
+     "position": 13,
+     "name": "Last_Modified_By_Date",
+     "level": 2,
+     "type": "DATE",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Last_Modified_Date"
+      ]
+     ]
+    },
+    {
+     "position": 14,
+     "name": "Last_Modified_By_Time",
+     "level": 2,
+     "type": "TIME",
+     "relation": "renamed",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Last_Modified_Time"
+      ]
+     ]
+    },
+    {
+     "position": 15,
+     "name": "Serial_Number",
+     "level": 2,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Serial_Number"
+      ]
+     ],
+     "note": "in CICPA's register (PPE_Master), by PPE_ID"
+    },
+    {
+     "position": 16,
+     "name": "Lot_Number",
+     "level": 2,
+     "type": "TEXT",
+     "length": 75,
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_master",
+       "Lot_Number"
+      ]
+     ],
+     "note": "in CICPA's register (PPE_Master), by PPE_ID"
+    },
+    {
+     "position": 17,
+     "name": "Segment01",
+     "level": 2,
+     "type": "TEXT",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Business_Segment_Code_1"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 18,
+     "name": "Segment02",
+     "level": 2,
+     "type": "TEXT",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Business_Segment_Code_2"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 19,
+     "name": "Segment03",
+     "level": 2,
+     "type": "TEXT",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Business_Segment_Code_3"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 20,
+     "name": "Segment04",
+     "level": 2,
+     "type": "TEXT",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Business_Segment_Code_4"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    },
+    {
+     "position": 21,
+     "name": "Segment05",
+     "level": 2,
+     "type": "TEXT",
+     "relation": "partial",
+     "cicpa": [
+      [
+       "ppe.ppe_depreciation",
+       "Business_Segment_Code_5"
+      ]
+     ],
+     "note": "a free segment; CICPA's segments come in ten pairs, each business-segment code (业务部门-N) with the level it belongs to (Segment_Reference_Level_N)"
+    }
+   ]
+  }
+ ]
+}

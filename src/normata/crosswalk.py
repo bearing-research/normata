@@ -2,7 +2,8 @@
 
 `data/crosswalk-ads-gl.json`, `-ads-o2c.json` and `-ads-p2p.json` map the AICPA Audit Data Standards' General
 Ledger, Order to Cash and Procure to Pay standards (July 2015) to the CICPA element list (T/CICPA 0101, 0102, 0103,
-0105, 0106, 0107): for each ADS field, its place, name, level, type and suggested length, and the CICPA fields it
+0105, 0106, 0107); `-ads-inventory.json` and `-ads-fa.json` map its Inventory (March 2017) and Fixed Asset
+(December 2017) subledger standards to T/CICPA 0109 and 0110. For each ADS field: its place, name, level, type and suggested length, and the CICPA fields it
 corresponds to, with a relation (`same`, `renamed`, `partial`, `none`) and a short note written for normata. No text
 of the ADS documents is kept. The files are the source and are edited by hand; the mapping was made by reading both
 standards' element names and meanings and has not been tried on a real ADS extract.
@@ -18,7 +19,7 @@ from importlib import resources
 from normata import package
 
 RELATIONS = ("same", "renamed", "partial", "none")
-NAMES = ("ads-gl", "ads-o2c", "ads-p2p")
+NAMES = ("ads-gl", "ads-o2c", "ads-p2p", "ads-inventory", "ads-fa")
 
 
 class CrosswalkError(ValueError):
